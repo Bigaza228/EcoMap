@@ -439,6 +439,49 @@
       "note": "Заявлена утилизация оргтехники и прочей электроники. Приём конкретной модели телефона и условия для физлиц стоит уточнить заранее.",
       "source_url": "https://urbanplaces.su/ru_respublika-bashkortostan/ufa-gorodskoj-okrug-ufa/card-70000001030984442-ekotsentr",
       "checked_at": "2026-12-02"
+    },
+    {
+      "id": "ufa-bat-13",
+      "name": "Река Белая, летом там плавал",
+      "address": "Река Белая",
+      "lat": 54.717085,
+      "lon": 55.91423,
+      "categories": [
+        "batteries",
+        "electronics",
+        "recyclables",
+        "swap",
+        "monitoring"
+      ],
+      "note": "на воде",
+      "source_url": "",
+      "checked_at": "2026-12-02"
+    },
+    {
+      "id": "ufa-swap-02",
+      "name": "Остров",
+      "address": "Остров Атос",
+      "lat": 54.695117,
+      "lon": 55.962467,
+      "categories": [
+        "swap"
+      ],
+      "note": "вход через воду",
+      "source_url": "",
+      "checked_at": "2026-12-02"
+    },
+    {
+      "id": "ufa-mon-02",
+      "name": "Мост",
+      "address": "Мост Уфа",
+      "lat": 54.710045,
+      "lon": 55.954657,
+      "categories": [
+        "monitoring"
+      ],
+      "note": "с двух сторон",
+      "source_url": "",
+      "checked_at": "2026-12-02"
     }
   ]
 }
