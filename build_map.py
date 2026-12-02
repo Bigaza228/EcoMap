@@ -106,29 +106,52 @@ def inject_interactive_ui(city_map, data, marker_vars):
     marker_entries = [f"{json.dumps(pid)}: {mvar}" for pid, mvar in marker_vars.items()]
     marker_refs_js = "{\n      " + ",\n      ".join(marker_entries) + "\n    }"
 
+    short_names = {"batteries": "Батарейки", "electronics": "Телефоны",
+                   "recyclables": "Вторсырьё", "swap": "Обмен вещами", "monitoring": "Мониторинг"}
+    chips = '<button type="button" data-category="">Все</button>' + "".join(
+        f'<button type="button" data-category="{html_text(key)}">'
+        f'{html_text(short_names.get(key, style["label"]))}</button>'
+        for key, style in categories.items()
+    )
+
     ui_html = f"""
     <style>
       #eco-search-wrap {{
         position: fixed; top: 12px; left: 54px; z-index: 1001;
-        width: 310px; max-width: calc(100vw - 185px); font-family: sans-serif;
+        width: 368px; max-width: calc(100vw - 225px); box-sizing:border-box;
+        background:#fff; color:#25352e; font:14px/1.4 "Segoe UI",sans-serif;
+        border:1px solid #bec8c1; border-radius:8px; overflow:auto;
+        max-height:calc(100dvh - 40px); scrollbar-width:thin;
       }}
       #eco-search-box {{
         display: flex; align-items: center; background: #fff;
-        border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.22);
-        padding: 0 10px; height: 40px; border: 1px solid #e5e7eb;
+        padding:0 12px; height:44px; border-bottom:1px solid #dde3de;
       }}
       #eco-search-input {{
-        border: none; outline: none; flex: 1; font-size: 13px;
+        border: none; outline: none; flex: 1; font-size: 16px;
         background: transparent; color: #1f2937; min-width: 0;
       }}
       #eco-search-clear {{
         display: none; border: none; background: none; color: #9ca3af;
         font-size: 16px; cursor: pointer; padding: 0 4px; line-height: 1;
       }}
+      #eco-chips {{ display:flex; gap:5px; overflow-x:auto; padding:8px 10px 4px; scrollbar-width:thin; }}
+      #eco-chips button, #eco-near {{ border-radius:20px; border:1px solid #cbd5cf; background:white;
+        color:#173c31; padding:6px 12px; min-height:40px; white-space:nowrap; cursor:pointer; }}
+      #eco-chips button[aria-pressed="true"] {{ background:#17634a; color:white; }}
+      #eco-near {{ border:0; border-radius:4px; white-space:normal; color:#205540;
+        display:flex; align-items:center; gap:8px; padding:6px 10px; margin:0 2px 3px; font-weight:600; }}
+      #eco-near:hover, #eco-chips button:not([aria-pressed="true"]):hover {{ background:#edf3ee; }}
+      #eco-search-box:focus-within {{ box-shadow:inset 0 -2px #23734f; }}
+      #eco-search-wrap button:focus-visible {{ outline:2px solid #23734f; outline-offset:-3px; }}
+      #eco-near:disabled {{ color:#59675e; cursor:wait; }}
+      #eco-near-list:not(:empty) {{ background:white; padding:8px; border-radius:8px; max-height:32vh; overflow:auto; }}
+      #eco-near-list button {{ display:block; width:100%; text-align:left; padding:8px; border:0;
+        border-bottom:1px solid #ddd; background:white; cursor:pointer; }}
       #eco-search-results {{
-        display: none; margin-top: 6px; background: #fff; border-radius: 10px;
-        box-shadow: 0 6px 18px rgba(0,0,0,0.25); max-height: 280px;
-        overflow-y: auto; border: 1px solid #e5e7eb;
+        display: none; margin:0; background:#fff;
+        max-height:min(280px,38vh);
+        overflow-y:auto; border-top:1px solid #dde3de;
       }}
       .eco-sr-item {{
         padding: 9px 12px; border-bottom: 1px solid #f3f4f6; cursor: pointer;
@@ -137,19 +160,19 @@ def inject_interactive_ui(city_map, data, marker_vars):
       .eco-sr-item:last-child {{ border-bottom: none; }}
       .eco-sr-item:hover {{ background: #f0fdf4; }}
       .eco-sr-title {{ font-size: 13px; font-weight: 700; color: #111827; display: flex; align-items: center; gap: 6px; }}
-      .eco-sr-addr {{ font-size: 11px; color: #6b7280; margin-top: 2px; }}
+      .eco-sr-addr {{ font-size: 13px; color: #526059; margin-top: 3px; }}
       .eco-sr-empty {{ padding: 12px; font-size: 12px; color: #6b7280; text-align: center; }}
 
       #eco-add-btn {{
         position: fixed; top: 12px; right: 12px; z-index: 1001;
-        background: #10b981; color: #fff; border: none; border-radius: 10px;
+        background: #236449; color: #fff; border: none; border-radius: 10px;
         padding: 0 14px; height: 40px; font-size: 13px; font-weight: 700; cursor: pointer;
-        box-shadow: 0 3px 10px rgba(0,0,0,0.25); font-family: sans-serif;
+        font-family:"Segoe UI",sans-serif; border-radius:7px;
         display: flex; align-items: center; gap: 6px;
       }}
       #eco-add-btn.active {{ background: #ef4444; }}
       @media (max-width: 520px) {{
-        #eco-add-btn span.btn-label {{ display: none; }}
+        #eco-add-btn span.btn-label {{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }}
         #eco-search-wrap {{ max-width: calc(100vw - 115px); }}
       }}
 
@@ -175,18 +198,18 @@ def inject_interactive_ui(city_map, data, marker_vars):
       }}
       .eco-field {{ margin-bottom: 10px; }}
       .eco-field label {{ display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: #374151; }}
-      .eco-field input, .eco-field textarea {{
+      .eco-field input:not([type="checkbox"]), .eco-field textarea {{
         width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #d1d5db;
         border-radius: 8px; font-size: 13px;
       }}
       .eco-cats {{ display: flex; flex-direction: column; gap: 5px; }}
-      .eco-cat-opt {{
+      .eco-field .eco-cat-opt {{
         display: flex; align-items: center; gap: 8px; font-size: 12px; padding: 6px 8px;
         border: 1px solid #e5e7eb; border-radius: 8px; cursor: pointer;
       }}
       .eco-actions {{ display: flex; gap: 8px; margin-top: 12px; }}
       .eco-btn-save {{
-        flex: 1; background: #10b981; color: #fff; border: none; padding: 10px;
+        flex: 1; background: #236449; color: #fff; border: none; padding: 10px;
         border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer;
       }}
       .eco-btn-cancel {{
@@ -204,9 +227,12 @@ def inject_interactive_ui(city_map, data, marker_vars):
     <div id="eco-search-wrap">
       <div id="eco-search-box">
         <i class="fa fa-search" style="color:#9ca3af;margin-right:8px;font-size:13px;"></i>
-        <input id="eco-search-input" type="text" placeholder="Поиск: название, улица, батарейки..." autocomplete="off" />
+        <input id="eco-search-input" aria-label="Поиск пунктов на карте" type="text" placeholder="Поиск: название, улица, батарейки..." autocomplete="off" />
         <button id="eco-search-clear" type="button" title="Очистить">&times;</button>
       </div>
+      <div id="eco-chips" role="group" aria-label="Быстрые фильтры">{chips}</div>
+      <button id="eco-near" type="button"><i class="fa fa-location-arrow" aria-hidden="true"></i> Ближайший пункт ко мне</button>
+      <div id="eco-near-list" aria-live="polite"></div>
       <div id="eco-search-results"></div>
     </div>
 
@@ -253,6 +279,54 @@ def inject_interactive_ui(city_map, data, marker_vars):
         const categoryFilters = Array.from(document.querySelectorAll("#category-filters input"));
         let selectedCategories = readSelectedCategories();
 
+        const chips = document.querySelectorAll("#eco-chips button");
+        const near = document.getElementById("eco-near");
+        const nearby = document.getElementById("eco-near-list");
+        let origin = null;
+        chips.forEach(chip => chip.addEventListener("click", () => {{
+          const key = chip.dataset.category;
+          categoryFilters.forEach(input => {{ input.checked = !key || input.value === key; }});
+          updateMarkerVisibility();
+        }}));
+
+        function showNearest() {{
+          if (!origin) return;
+          const closest = getAllSearchablePoints().filter(matchesCategory)
+            .map(point => ({{point, meters: origin.distanceTo([point.lat, point.lon])}}))
+            .sort((a, b) => a.meters - b.meters).slice(0, 3);
+          nearby.textContent = closest.length ? "Расстояние по прямой" : "Нет пунктов выбранных категорий";
+          for (const {{point, meters}} of closest) {{
+            const row = document.createElement("button");
+            row.type = "button";
+            const distance = meters < 1000 ? Math.round(meters) + " м"
+              : (meters / 1000).toLocaleString("ru-RU", {{maximumFractionDigits: 1}}) + " км";
+            row.textContent = distance + " · " + point.name + " — " + point.address;
+            row.addEventListener("click", () => {{
+              map.setView([point.lat, point.lon], 16);
+              (point.isLocal ? localMarkersMap : FOLIUM_MARKERS)[point.id].openPopup();
+              nearby.textContent = "";
+              origin = null;
+            }});
+            nearby.appendChild(row);
+          }}
+        }}
+
+        near.addEventListener("click", () => {{
+          if (origin) {{ origin = null; nearby.textContent = ""; return; }}
+          if (!navigator.geolocation) {{ nearby.textContent = "Геолокация недоступна"; return; }}
+          near.disabled = true;
+          nearby.textContent = "Определяем местоположение…";
+          navigator.geolocation.getCurrentPosition(position => {{
+            near.disabled = false;
+            origin = L.latLng(position.coords.latitude, position.coords.longitude);
+            showNearest();
+          }}, error => {{
+            near.disabled = false;
+            nearby.textContent = error.code === 1 ? "Разрешите геолокацию в настройках сайта."
+              : "Не удалось определить местоположение. Попробуйте ещё раз.";
+          }}, {{enableHighAccuracy: true, timeout: 12000, maximumAge: 30000}});
+        }});
+
         function readSelectedCategories() {{
           return new Set(categoryFilters.filter(input => input.checked).map(input => input.value));
         }}
@@ -263,6 +337,13 @@ def inject_interactive_ui(city_map, data, marker_vars):
 
         function updateMarkerVisibility() {{
           selectedCategories = readSelectedCategories();
+          chips.forEach(chip => {{
+            const key = chip.dataset.category;
+            const active = key ? selectedCategories.size === 1 && selectedCategories.has(key)
+                               : selectedCategories.size === categoryFilters.length;
+            chip.setAttribute("aria-pressed", String(active));
+          }});
+          showNearest();
           for (const point of getAllSearchablePoints()) {{
             const marker = point.isLocal ? localMarkersMap[point.id] : FOLIUM_MARKERS[point.id];
             const layer = point.isLocal ? dynamicLayer : map;
@@ -411,6 +492,7 @@ def inject_interactive_ui(city_map, data, marker_vars):
           const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]").filter(p => p.id !== id);
           localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
           reloadLocalPoints();
+          showNearest();
         }};
 
         window.copyEcoPointJson = function(id) {{
@@ -506,6 +588,7 @@ def inject_interactive_ui(city_map, data, marker_vars):
             saved.push(localPt);
             localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
             const m = renderLocalPointOnMap(localPt);
+            showNearest();
             if (matchesCategory(localPt)) {{
               map.setView([localPt.lat, localPt.lon], 16);
               m.openPopup();
