@@ -250,6 +250,27 @@ def inject_interactive_ui(city_map, data, marker_vars):
         let pickMode = false;
         const dynamicLayer = L.layerGroup().addTo(map);
         const localMarkersMap = {{}};
+        const categoryFilters = Array.from(document.querySelectorAll("#category-filters input"));
+        let selectedCategories = readSelectedCategories();
+
+        function readSelectedCategories() {{
+          return new Set(categoryFilters.filter(input => input.checked).map(input => input.value));
+        }}
+
+        function matchesCategory(point) {{
+          return point.categories.some(category => selectedCategories.has(category));
+        }}
+
+        function updateMarkerVisibility() {{
+          selectedCategories = readSelectedCategories();
+          for (const point of getAllSearchablePoints()) {{
+            const marker = point.isLocal ? localMarkersMap[point.id] : FOLIUM_MARKERS[point.id];
+            const layer = point.isLocal ? dynamicLayer : map;
+            if (matchesCategory(point)) layer.addLayer(marker);
+            else layer.removeLayer(marker);
+          }}
+          if (searchResults.style.display === "block") runSearch(searchInput.value);
+        }}
 
         const searchInput = document.getElementById("eco-search-input");
         const searchClear = document.getElementById("eco-search-clear");
@@ -275,7 +296,7 @@ def inject_interactive_ui(city_map, data, marker_vars):
           const matches = getAllSearchablePoints().filter(pt => {{
             const catLabels = (pt.categories || []).map(c => (CATEGORIES[c]?.label || "").toLowerCase()).join(" ");
             const haystack = `${{pt.name}} ${{pt.address}} ${{pt.note || ""}} ${{catLabels}}`.toLowerCase();
-            return haystack.includes(q);
+            return matchesCategory(pt) && haystack.includes(q);
           }});
 
           searchResults.innerHTML = "";
@@ -308,6 +329,7 @@ def inject_interactive_ui(city_map, data, marker_vars):
           searchResults.style.display = "block";
         }}
 
+        categoryFilters.forEach(input => input.addEventListener("change", updateMarkerVisibility));
         searchInput.addEventListener("input", e => runSearch(e.target.value));
         searchInput.addEventListener("focus", e => {{ if (e.target.value.trim()) runSearch(e.target.value); }});
         searchClear.addEventListener("click", () => {{
@@ -372,8 +394,8 @@ def inject_interactive_ui(city_map, data, marker_vars):
 
           const marker = L.marker([pt.lat, pt.lon], {{ icon: divIcon }})
             .bindTooltip(escapeHtml(pt.name))
-            .bindPopup(popupHtml, {{ maxWidth: 285 }})
-            .addTo(dynamicLayer);
+            .bindPopup(popupHtml, {{ maxWidth: 285 }});
+          if (matchesCategory(pt)) marker.addTo(dynamicLayer);
           localMarkersMap[pt.id] = marker;
           return marker;
         }}
@@ -401,6 +423,7 @@ def inject_interactive_ui(city_map, data, marker_vars):
 
         fetch("/api/health").then(r => {{ if (r.ok) isServerMode = true; }}).catch(() => {{ isServerMode = false; }});
         reloadLocalPoints();
+        updateMarkerVisibility();
 
         function togglePickMode(state) {{
           pickMode = state;
@@ -483,8 +506,10 @@ def inject_interactive_ui(city_map, data, marker_vars):
             saved.push(localPt);
             localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
             const m = renderLocalPointOnMap(localPt);
-            map.setView([localPt.lat, localPt.lon], 16);
-            m.openPopup();
+            if (matchesCategory(localPt)) {{
+              map.setView([localPt.lat, localPt.lon], 16);
+              m.openPopup();
+            }}
             document.getElementById("eco-add-form").reset();
             modal.style.display = "none";
           }}
@@ -520,21 +545,22 @@ def build_map(data):
     if len(set(bounds)) > 1:
         city_map.fit_bounds(bounds, padding=(30, 45), max_zoom=data["zoom"])
 
-    legend_items = "".join(
-        f'<div style="display:flex;align-items:center;margin-top:4px;">'
+    filter_items = "".join(
+        f'<label style="display:flex;align-items:center;margin-top:4px;cursor:pointer;">'
+        f'<input type="checkbox" value="{html_text(key)}" checked style="margin-right:6px;">'
         f'<span style="display:inline-flex;align-items:center;justify-content:center;'
         f'width:18px;height:18px;border-radius:50%;background:{MARKER_COLORS.get(style["color"], "#555")};'
         f'color:#fff;font-size:10px;margin-right:6px;flex-shrink:0;">'
         f'<i class="fa fa-{html_text(style["icon"])}" aria-hidden="true"></i></span>'
-        f'<span>{html_text(style["label"])}</span></div>'
-        for style in categories.values()
+        f'<span>{html_text(style["label"])}</span></label>'
+        for key, style in categories.items()
     )
     city_map.get_root().html.add_child(folium.Element(
         '<details open style="position:fixed;left:12px;bottom:24px;z-index:1000;'
         'background:rgba(255,255,255,0.95);padding:8px 12px;border-radius:8px;'
         'box-shadow:0 2px 6px rgba(0,0,0,0.25);max-width:calc(100% - 24px);font-size:12px;font-family:sans-serif;">'
-        '<summary style="font-weight:bold;cursor:pointer;">EcoMap — Уфа (легенда)</summary>'
-        f'<div style="margin-top:4px;">{legend_items}</div></details>'
+        '<summary style="font-weight:bold;cursor:pointer;">Что показать</summary>'
+        f'<div id="category-filters" style="margin-top:4px;">{filter_items}</div></details>'
     ))
 
     inject_interactive_ui(city_map, data, marker_vars)

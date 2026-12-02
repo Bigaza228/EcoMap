@@ -18,6 +18,9 @@ BUILD_SCRIPT = ROOT_DIR / "build_map.py"
 
 
 def find_python_executable():
+    if not getattr(sys, "frozen", False):
+        return sys.executable
+
     venv_python = ROOT_DIR / ".venv" / "Scripts" / "python.exe"
     if venv_python.exists():
         return str(venv_python)
@@ -26,6 +29,15 @@ def find_python_executable():
         if found:
             return found
     return None
+
+
+def rebuild_map():
+    py_exe = find_python_executable()
+    if not py_exe:
+        raise RuntimeError("Python не найден для запуска build_map.py")
+    if not BUILD_SCRIPT.exists():
+        raise RuntimeError(f"Файл сборки не найден: {BUILD_SCRIPT}")
+    subprocess.run([py_exe, str(BUILD_SCRIPT)], cwd=str(ROOT_DIR), check=True)
 
 
 def generate_next_id(points, primary_category):
@@ -110,13 +122,7 @@ class EcoMapHandler(http.server.SimpleHTTPRequestHandler):
             data["points"].append(new_point)
             DATA_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-            py_exe = find_python_executable()
-            if not py_exe:
-                raise RuntimeError("Python не найден для запуска build_map.py")
-            if not BUILD_SCRIPT.exists():
-                raise RuntimeError(f"Файл сборки не найден: {BUILD_SCRIPT}")
-
-            subprocess.run([py_exe, str(BUILD_SCRIPT)], cwd=str(ROOT_DIR), check=True)
+            rebuild_map()
 
             print(f"[+] Сохранено в points.json и пересобран HTML: {new_id} — {name}")
             self._send_json(200, {"status": "rebuilt", "point": new_point})
@@ -134,7 +140,12 @@ class ReusableTCPServer(socketserver.TCPServer):
 
 
 if __name__ == "__main__":
-    print(f"EcoMap запущен: http://127.0.0.1:{PORT}/docs/index.html")
-    threading.Timer(0.8, open_browser).start()
     with ReusableTCPServer(("127.0.0.1", PORT), EcoMapHandler) as httpd:
+        try:
+            rebuild_map()
+        except (OSError, RuntimeError, subprocess.CalledProcessError) as error:
+            raise SystemExit(f"Не удалось обновить карту: {error}") from error
+
+        print(f"EcoMap запущен: http://127.0.0.1:{PORT}/docs/index.html")
+        threading.Timer(0.8, open_browser).start()
         httpd.serve_forever()
