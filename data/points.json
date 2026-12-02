@@ -482,6 +482,19 @@
       "note": "с двух сторон",
       "source_url": "",
       "checked_at": "2026-12-02"
+    },
+    {
+      "id": "ufa-bat-14",
+      "name": "Озеро",
+      "address": "Озеро какоето",
+      "lat": 54.789304,
+      "lon": 56.072845,
+      "categories": [
+        "batteries"
+      ],
+      "note": "плавать",
+      "source_url": "",
+      "checked_at": "2026-12-02"
     }
   ]
 }

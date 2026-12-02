@@ -83,27 +83,78 @@ def point_card(point, categories):
     )
 
 
-def inject_hybrid_editor_ui(city_map, categories, marker_data):
+def inject_interactive_ui(city_map, data, marker_vars):
     map_var = city_map.get_name()
+    categories = data["categories_meta"]
     categories_json = json.dumps(categories, ensure_ascii=False)
     colors_json = json.dumps(MARKER_COLORS, ensure_ascii=False)
-    markers_js = ",\n".join(
-        f'{{marker: {name}, categories: {json.dumps(keys, ensure_ascii=True)}}}'
-        for name, keys in marker_data
-    )
+
+    search_index = [
+        {
+            "id": p["id"],
+            "name": p["name"],
+            "address": p["address"],
+            "lat": p["lat"],
+            "lon": p["lon"],
+            "categories": p["categories"],
+            "note": p.get("note", ""),
+        }
+        for p in data["points"]
+    ]
+    search_index_json = json.dumps(search_index, ensure_ascii=False)
+
+    marker_entries = [f"{json.dumps(pid)}: {mvar}" for pid, mvar in marker_vars.items()]
+    marker_refs_js = "{\n      " + ",\n      ".join(marker_entries) + "\n    }"
 
     ui_html = f"""
     <style>
+      #eco-search-wrap {{
+        position: fixed; top: 12px; left: 54px; z-index: 1001;
+        width: 310px; max-width: calc(100vw - 185px); font-family: sans-serif;
+      }}
+      #eco-search-box {{
+        display: flex; align-items: center; background: #fff;
+        border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.22);
+        padding: 0 10px; height: 40px; border: 1px solid #e5e7eb;
+      }}
+      #eco-search-input {{
+        border: none; outline: none; flex: 1; font-size: 13px;
+        background: transparent; color: #1f2937; min-width: 0;
+      }}
+      #eco-search-clear {{
+        display: none; border: none; background: none; color: #9ca3af;
+        font-size: 16px; cursor: pointer; padding: 0 4px; line-height: 1;
+      }}
+      #eco-search-results {{
+        display: none; margin-top: 6px; background: #fff; border-radius: 10px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.25); max-height: 280px;
+        overflow-y: auto; border: 1px solid #e5e7eb;
+      }}
+      .eco-sr-item {{
+        padding: 9px 12px; border-bottom: 1px solid #f3f4f6; cursor: pointer;
+        transition: background 0.12s;
+      }}
+      .eco-sr-item:last-child {{ border-bottom: none; }}
+      .eco-sr-item:hover {{ background: #f0fdf4; }}
+      .eco-sr-title {{ font-size: 13px; font-weight: 700; color: #111827; display: flex; align-items: center; gap: 6px; }}
+      .eco-sr-addr {{ font-size: 11px; color: #6b7280; margin-top: 2px; }}
+      .eco-sr-empty {{ padding: 12px; font-size: 12px; color: #6b7280; text-align: center; }}
+
       #eco-add-btn {{
         position: fixed; top: 12px; right: 12px; z-index: 1001;
         background: #10b981; color: #fff; border: none; border-radius: 10px;
-        padding: 10px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+        padding: 0 14px; height: 40px; font-size: 13px; font-weight: 700; cursor: pointer;
         box-shadow: 0 3px 10px rgba(0,0,0,0.25); font-family: sans-serif;
         display: flex; align-items: center; gap: 6px;
       }}
       #eco-add-btn.active {{ background: #ef4444; }}
+      @media (max-width: 520px) {{
+        #eco-add-btn span.btn-label {{ display: none; }}
+        #eco-search-wrap {{ max-width: calc(100vw - 115px); }}
+      }}
+
       #eco-pick-banner {{
-        display: none; position: fixed; top: 58px; left: 50%; transform: translateX(-50%);
+        display: none; position: fixed; top: 60px; left: 50%; transform: translateX(-50%);
         z-index: 1001; background: #1f2937; color: #fff; padding: 8px 14px;
         border-radius: 20px; font-size: 12px; font-family: sans-serif;
         box-shadow: 0 4px 12px rgba(0,0,0,0.3); text-align: center; max-width: 92vw;
@@ -138,14 +189,22 @@ def inject_hybrid_editor_ui(city_map, categories, marker_data):
         flex: 1; background: #10b981; color: #fff; border: none; padding: 10px;
         border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer;
       }}
-      .eco-btn-save:disabled {{ background: #9ca3af; cursor: wait; }}
       .eco-btn-cancel {{
         background: #e5e7eb; color: #374151; border: none; padding: 10px 14px;
         border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer;
       }}
     </style>
 
-    <button id="eco-add-btn" type="button"><i class="fa fa-plus"></i> Добавить точку</button>
+    <div id="eco-search-wrap">
+      <div id="eco-search-box">
+        <i class="fa fa-search" style="color:#9ca3af;margin-right:8px;font-size:13px;"></i>
+        <input id="eco-search-input" type="text" placeholder="Поиск: название, улица, батарейки..." autocomplete="off" />
+        <button id="eco-search-clear" type="button" title="Очистить">&times;</button>
+      </div>
+      <div id="eco-search-results"></div>
+    </div>
+
+    <button id="eco-add-btn" type="button"><i class="fa fa-plus"></i> <span class="btn-label">Добавить точку</span></button>
     <div id="eco-pick-banner">
       Нажмите на нужное место на карте или <button type="button" id="eco-gps-pick" style="background:#10b981;color:#fff;border:none;border-radius:10px;padding:3px 8px;margin-left:4px;cursor:pointer;font-weight:bold;">взять мою геопозицию</button>
     </div>
@@ -163,7 +222,7 @@ def inject_hybrid_editor_ui(city_map, categories, marker_data):
           <div class="eco-field"><label>Адрес в Уфе *</label><input id="eco-address" placeholder="г. Уфа, ул. Ленина, 10" required></div>
           <div class="eco-field"><label>Что принимают *</label><div id="eco-cats-box" class="eco-cats"></div></div>
           <div class="eco-field"><label>Примечание (где стоит контейнер)</label><input id="eco-note" placeholder="У входа справа"></div>
-          <div class="eco-field" id="eco-source-wrap"><label>Ссылка на источник (необязательно)</label><input id="eco-source" type="url" placeholder="https://..."></div>
+          <div class="eco-field"><label>Ссылка на источник (необязательно)</label><input id="eco-source" type="url" placeholder="https://..."></div>
           <div class="eco-actions">
             <button type="button" class="eco-btn-cancel" id="eco-cancel-btn">Отмена</button>
             <button type="submit" class="eco-btn-save" id="eco-submit-btn">Сохранить</button>
@@ -177,32 +236,91 @@ def inject_hybrid_editor_ui(city_map, categories, marker_data):
         const map = {map_var};
         const CATEGORIES = {categories_json};
         const COLORS = {colors_json};
+        const BASE_POINTS = {search_index_json};
+        const FOLIUM_MARKERS = {marker_refs_js};
         const STORAGE_KEY = "ecomap_ufa_local_points_v1";
 
         let isServerMode = false;
         let pickMode = false;
         const dynamicLayer = L.layerGroup().addTo(map);
-        const mapMarkers = [{markers_js}];
-        const localMarkers = [];
-        const filters = Array.from(document.querySelectorAll("#category-filters input"));
+        const localMarkersMap = {{}};
 
-        function updateMarkers() {{
-          const selected = new Set(filters.filter(input => input.checked).map(input => input.value));
-          for (const {{marker, categories, layer = map}} of [...mapMarkers, ...localMarkers]) {{
-            const visible = categories.some(category => selected.has(category));
-            if (visible && !layer.hasLayer(marker)) marker.addTo(layer);
-            if (!visible && layer.hasLayer(marker)) layer.removeLayer(marker);
-          }}
+        const searchInput = document.getElementById("eco-search-input");
+        const searchClear = document.getElementById("eco-search-clear");
+        const searchResults = document.getElementById("eco-search-results");
+
+        function escapeHtml(str) {{
+          return String(str || "").replace(/[&<>"']/g, m => ({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[m]));
         }}
 
-        filters.forEach(input => input.addEventListener("change", updateMarkers));
+        function getAllSearchablePoints() {{
+          const localPts = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]").map(p => ({{ ...p, isLocal: true }}));
+          return [...BASE_POINTS, ...localPts];
+        }}
+
+        function runSearch(query) {{
+          const q = query.trim().toLowerCase();
+          searchClear.style.display = q ? "block" : "none";
+          if (!q) {{
+            searchResults.style.display = "none";
+            return;
+          }}
+
+          const matches = getAllSearchablePoints().filter(pt => {{
+            const catLabels = (pt.categories || []).map(c => (CATEGORIES[c]?.label || "").toLowerCase()).join(" ");
+            const haystack = `${{pt.name}} ${{pt.address}} ${{pt.note || ""}} ${{catLabels}}`.toLowerCase();
+            return haystack.includes(q);
+          }});
+
+          searchResults.innerHTML = "";
+          if (matches.length === 0) {{
+            searchResults.innerHTML = '<div class="eco-sr-empty">Ничего не найдено по вашему запросу</div>';
+          }} else {{
+            matches.slice(0, 15).forEach(pt => {{
+              const primary = CATEGORIES[pt.categories[0]] || {{ color: "green", label: "Пункт" }};
+              const dotColor = COLORS[primary.color] || "#10b981";
+              const div = document.createElement("div");
+              div.className = "eco-sr-item";
+              div.innerHTML = `
+                <div class="eco-sr-title">
+                  <span style="width:9px;height:9px;border-radius:50%;background:${{dotColor}};flex-shrink:0;"></span>
+                  <span>${{escapeHtml(pt.name)}}</span>
+                </div>
+                <div class="eco-sr-addr">${{escapeHtml(pt.address)}}</div>
+              `;
+              div.addEventListener("click", () => {{
+                searchResults.style.display = "none";
+                map.flyTo([pt.lat, pt.lon], 16, {{ duration: 0.8 }});
+                const marker = pt.isLocal ? localMarkersMap[pt.id] : FOLIUM_MARKERS[pt.id];
+                if (marker) {{
+                  setTimeout(() => marker.openPopup(), 450);
+                }}
+              }});
+              searchResults.appendChild(div);
+            }});
+          }}
+          searchResults.style.display = "block";
+        }}
+
+        searchInput.addEventListener("input", e => runSearch(e.target.value));
+        searchInput.addEventListener("focus", e => {{ if (e.target.value.trim()) runSearch(e.target.value); }});
+        searchClear.addEventListener("click", () => {{
+          searchInput.value = "";
+          searchClear.style.display = "none";
+          searchResults.style.display = "none";
+          searchInput.focus();
+        }});
+        document.addEventListener("click", e => {{
+          if (!document.getElementById("eco-search-wrap").contains(e.target)) {{
+            searchResults.style.display = "none";
+          }}
+        }});
 
         const addBtn = document.getElementById("eco-add-btn");
         const banner = document.getElementById("eco-pick-banner");
         const modal = document.getElementById("eco-modal");
         const modeInfo = document.getElementById("eco-mode-info");
         const catsBox = document.getElementById("eco-cats-box");
-        const submitBtn = document.getElementById("eco-submit-btn");
 
         Object.entries(CATEGORIES).forEach(([key, info]) => {{
           const c = COLORS[info.color] || "#555";
@@ -214,19 +332,15 @@ def inject_hybrid_editor_ui(city_map, categories, marker_data):
           catsBox.appendChild(lbl);
         }});
 
-        function escapeHtml(str) {{
-          return String(str || "").replace(/[&<>"']/g, m => ({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[m]));
-        }}
-
         function renderLocalPointOnMap(pt) {{
           const primary = CATEGORIES[pt.categories[0]] || {{ color: "green", icon: "recycle", label: "Пункт" }};
           const bg = COLORS[primary.color] || "#27ae60";
           const divIcon = L.divIcon({{
             className: "eco-custom-pin",
-            html: `<div style="background:${{bg}};width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.4);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;"><i class="fa fa-${{primary.icon}}"></i></div>`,
-            iconSize: [28, 28],
-            iconAnchor: [14, 14],
-            popupAnchor: [0, -14]
+            html: `<div style="width:30px;height:30px;border-radius:50%;background:${{bg}};border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;"><i class="fa fa-${{escapeHtml(primary.icon)}}"></i></div>`,
+            iconSize: [30, 30],
+            iconAnchor: [15, 15],
+            popupAnchor: [0, -15]
           }});
 
           const badges = pt.categories.map(k => {{
@@ -252,16 +366,17 @@ def inject_hybrid_editor_ui(city_map, categories, marker_data):
 
           const marker = L.marker([pt.lat, pt.lon], {{ icon: divIcon }})
             .bindTooltip(escapeHtml(pt.name))
-            .bindPopup(popupHtml, {{ maxWidth: 285 }});
-          localMarkers.push({{marker, categories: pt.categories, layer: dynamicLayer}});
+            .bindPopup(popupHtml, {{ maxWidth: 285 }})
+            .addTo(dynamicLayer);
+          localMarkersMap[pt.id] = marker;
+          return marker;
         }}
 
         function reloadLocalPoints() {{
           dynamicLayer.clearLayers();
-          localMarkers.length = 0;
+          Object.keys(localMarkersMap).forEach(k => delete localMarkersMap[k]);
           const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
           saved.forEach(p => renderLocalPointOnMap(p));
-          updateMarkers();
         }}
 
         window.deleteLocalEcoPoint = function(id) {{
@@ -284,7 +399,7 @@ def inject_hybrid_editor_ui(city_map, categories, marker_data):
         function togglePickMode(state) {{
           pickMode = state;
           addBtn.classList.toggle("active", pickMode);
-          addBtn.innerHTML = pickMode ? '<i class="fa fa-times"></i> Отмена' : '<i class="fa fa-plus"></i> Добавить точку';
+          addBtn.innerHTML = pickMode ? '<i class="fa fa-times"></i> <span class="btn-label">Отмена</span>' : '<i class="fa fa-plus"></i> <span class="btn-label">Добавить точку</span>';
           banner.style.display = pickMode ? "block" : "none";
           map.getContainer().style.cursor = pickMode ? "crosshair" : "";
         }}
@@ -294,7 +409,7 @@ def inject_hybrid_editor_ui(city_map, categories, marker_data):
           document.getElementById("eco-lat").value = lat.toFixed(6);
           document.getElementById("eco-lon").value = lon.toFixed(6);
           if (isServerMode) {{
-            modeInfo.textContent = "Режим ПК: запишет в points.json, пересоберёт и обновит карту";
+            modeInfo.textContent = "Режим ПК (сервер): запишется в data/points.json";
             modeInfo.style.background = "#d1fae5"; modeInfo.style.color = "#065f46";
           }} else {{
             modeInfo.textContent = "Автономный режим: сохранится в память вашего браузера";
@@ -320,6 +435,7 @@ def inject_hybrid_editor_ui(city_map, categories, marker_data):
 
         document.getElementById("eco-add-form").addEventListener("submit", async (e) => {{
           e.preventDefault();
+          const submitBtn = document.getElementById("eco-submit-btn");
           const cats = Array.from(document.querySelectorAll('input[name="eco_cat"]:checked')).map(el => el.value);
           if (!cats.length) return alert("Выберите хотя бы одну категорию!");
 
@@ -335,25 +451,21 @@ def inject_hybrid_editor_ui(city_map, categories, marker_data):
 
           if (isServerMode) {{
             submitBtn.disabled = true;
-            submitBtn.textContent = "Сборка карты...";
+            submitBtn.textContent = "Сохраняю и обновляю карту...";
             try {{
               const resp = await fetch("/api/add_point", {{
                 method: "POST",
                 headers: {{ "Content-Type": "application/json" }},
                 body: JSON.stringify(payload)
               }});
-              const data = await resp.json();
-              if (!resp.ok) {{
-                submitBtn.disabled = false;
-                submitBtn.textContent = "Сохранить";
-                return alert("Ошибка: " + (data.error || "не удалось сохранить"));
-              }}
-              // Перезагружаем страницу с параметром времени, чтобы обойти кэш браузера и сразу показать обновлённый HTML
+              const resData = await resp.json();
+              if (!resp.ok) throw new Error(resData.error || "не удалось сохранить");
+
               window.location.href = window.location.pathname + "?v=" + Date.now();
             }} catch (err) {{
+              alert("Ошибка: " + err.message);
               submitBtn.disabled = false;
               submitBtn.textContent = "Сохранить";
-              alert("Ошибка соединения с сервером: " + err.message);
             }}
           }} else {{
             const localPt = {{
@@ -364,9 +476,9 @@ def inject_hybrid_editor_ui(city_map, categories, marker_data):
             const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
             saved.push(localPt);
             localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
-            renderLocalPointOnMap(localPt);
-            updateMarkers();
-            map.setView([localPt.lat, localPt.lon], 15);
+            const m = renderLocalPointOnMap(localPt);
+            map.setView([localPt.lat, localPt.lon], 16);
+            m.openPopup();
             document.getElementById("eco-add-form").reset();
             modal.style.display = "none";
           }}
@@ -385,7 +497,7 @@ def build_map(data):
     LocateControl(auto_start=False, strings={"title": "Моё местоположение"}).add_to(city_map)
 
     bounds = []
-    marker_data = []
+    marker_vars = {}
     for point in data["points"]:
         location = (point["lat"], point["lon"])
         bounds.append(location)
@@ -395,31 +507,31 @@ def build_map(data):
             tooltip=html_text(point["name"]),
             popup=folium.Popup(point_card(point, categories), max_width=285),
             icon=folium.Icon(color=style["color"], icon=style["icon"], prefix="fa"),
-        ).add_to(city_map)
-        marker_data.append((marker.get_name(), point["categories"]))
+        )
+        marker.add_to(city_map)
+        marker_vars[point["id"]] = marker.get_name()
 
     if len(set(bounds)) > 1:
         city_map.fit_bounds(bounds, padding=(30, 45), max_zoom=data["zoom"])
 
     legend_items = "".join(
-        f'<label style="display:flex;align-items:center;margin-top:4px;cursor:pointer;">'
-        f'<input type="checkbox" value="{html_text(key)}" checked style="margin-right:6px;">'
+        f'<div style="display:flex;align-items:center;margin-top:4px;">'
         f'<span style="display:inline-flex;align-items:center;justify-content:center;'
         f'width:18px;height:18px;border-radius:50%;background:{MARKER_COLORS.get(style["color"], "#555")};'
         f'color:#fff;font-size:10px;margin-right:6px;flex-shrink:0;">'
         f'<i class="fa fa-{html_text(style["icon"])}" aria-hidden="true"></i></span>'
-        f'<span>{html_text(style["label"])}</span></label>'
-        for key, style in categories.items()
+        f'<span>{html_text(style["label"])}</span></div>'
+        for style in categories.values()
     )
     city_map.get_root().html.add_child(folium.Element(
         '<details open style="position:fixed;left:12px;bottom:24px;z-index:1000;'
         'background:rgba(255,255,255,0.95);padding:8px 12px;border-radius:8px;'
         'box-shadow:0 2px 6px rgba(0,0,0,0.25);max-width:calc(100% - 24px);font-size:12px;font-family:sans-serif;">'
-        '<summary style="font-weight:bold;cursor:pointer;">Что показать</summary>'
-        f'<div id="category-filters" style="margin-top:4px;">{legend_items}</div></details>'
+        '<summary style="font-weight:bold;cursor:pointer;">EcoMap — Уфа (легенда)</summary>'
+        f'<div style="margin-top:4px;">{legend_items}</div></details>'
     ))
 
-    inject_hybrid_editor_ui(city_map, categories, marker_data)
+    inject_interactive_ui(city_map, data, marker_vars)
     return city_map
 
 
