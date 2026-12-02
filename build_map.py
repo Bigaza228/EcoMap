@@ -83,10 +83,14 @@ def point_card(point, categories):
     )
 
 
-def inject_hybrid_editor_ui(city_map, categories):
+def inject_hybrid_editor_ui(city_map, categories, marker_data):
     map_var = city_map.get_name()
     categories_json = json.dumps(categories, ensure_ascii=False)
     colors_json = json.dumps(MARKER_COLORS, ensure_ascii=False)
+    markers_js = ",\n".join(
+        f'{{marker: {name}, categories: {json.dumps(keys, ensure_ascii=True)}}}'
+        for name, keys in marker_data
+    )
 
     ui_html = f"""
     <style>
@@ -178,6 +182,20 @@ def inject_hybrid_editor_ui(city_map, categories):
         let isServerMode = false;
         let pickMode = false;
         const dynamicLayer = L.layerGroup().addTo(map);
+        const mapMarkers = [{markers_js}];
+        const localMarkers = [];
+        const filters = Array.from(document.querySelectorAll("#category-filters input"));
+
+        function updateMarkers() {{
+          const selected = new Set(filters.filter(input => input.checked).map(input => input.value));
+          for (const {{marker, categories, layer = map}} of [...mapMarkers, ...localMarkers]) {{
+            const visible = categories.some(category => selected.has(category));
+            if (visible && !layer.hasLayer(marker)) marker.addTo(layer);
+            if (!visible && layer.hasLayer(marker)) layer.removeLayer(marker);
+          }}
+        }}
+
+        filters.forEach(input => input.addEventListener("change", updateMarkers));
 
         const addBtn = document.getElementById("eco-add-btn");
         const banner = document.getElementById("eco-pick-banner");
@@ -232,16 +250,18 @@ def inject_hybrid_editor_ui(city_map, categories):
               </div>
             </article>`;
 
-          L.marker([pt.lat, pt.lon], {{ icon: divIcon }})
+          const marker = L.marker([pt.lat, pt.lon], {{ icon: divIcon }})
             .bindTooltip(escapeHtml(pt.name))
-            .bindPopup(popupHtml, {{ maxWidth: 285 }})
-            .addTo(dynamicLayer);
+            .bindPopup(popupHtml, {{ maxWidth: 285 }});
+          localMarkers.push({{marker, categories: pt.categories, layer: dynamicLayer}});
         }}
 
         function reloadLocalPoints() {{
           dynamicLayer.clearLayers();
+          localMarkers.length = 0;
           const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
           saved.forEach(p => renderLocalPointOnMap(p));
+          updateMarkers();
         }}
 
         window.deleteLocalEcoPoint = function(id) {{
@@ -345,6 +365,7 @@ def inject_hybrid_editor_ui(city_map, categories):
             saved.push(localPt);
             localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
             renderLocalPointOnMap(localPt);
+            updateMarkers();
             map.setView([localPt.lat, localPt.lon], 15);
             document.getElementById("eco-add-form").reset();
             modal.style.display = "none";
@@ -364,38 +385,41 @@ def build_map(data):
     LocateControl(auto_start=False, strings={"title": "Моё местоположение"}).add_to(city_map)
 
     bounds = []
+    marker_data = []
     for point in data["points"]:
         location = (point["lat"], point["lon"])
         bounds.append(location)
         style = categories[point["categories"][0]]
-        folium.Marker(
+        marker = folium.Marker(
             location=location,
             tooltip=html_text(point["name"]),
             popup=folium.Popup(point_card(point, categories), max_width=285),
             icon=folium.Icon(color=style["color"], icon=style["icon"], prefix="fa"),
         ).add_to(city_map)
+        marker_data.append((marker.get_name(), point["categories"]))
 
     if len(set(bounds)) > 1:
         city_map.fit_bounds(bounds, padding=(30, 45), max_zoom=data["zoom"])
 
     legend_items = "".join(
-        f'<div style="display:flex;align-items:center;margin-top:4px;">'
+        f'<label style="display:flex;align-items:center;margin-top:4px;cursor:pointer;">'
+        f'<input type="checkbox" value="{html_text(key)}" checked style="margin-right:6px;">'
         f'<span style="display:inline-flex;align-items:center;justify-content:center;'
         f'width:18px;height:18px;border-radius:50%;background:{MARKER_COLORS.get(style["color"], "#555")};'
         f'color:#fff;font-size:10px;margin-right:6px;flex-shrink:0;">'
         f'<i class="fa fa-{html_text(style["icon"])}" aria-hidden="true"></i></span>'
-        f'<span>{html_text(style["label"])}</span></div>'
-        for style in categories.values()
+        f'<span>{html_text(style["label"])}</span></label>'
+        for key, style in categories.items()
     )
     city_map.get_root().html.add_child(folium.Element(
         '<details open style="position:fixed;left:12px;bottom:24px;z-index:1000;'
         'background:rgba(255,255,255,0.95);padding:8px 12px;border-radius:8px;'
         'box-shadow:0 2px 6px rgba(0,0,0,0.25);max-width:calc(100% - 24px);font-size:12px;font-family:sans-serif;">'
-        '<summary style="font-weight:bold;cursor:pointer;">EcoMap — Уфа (легенда)</summary>'
-        f'<div style="margin-top:4px;">{legend_items}</div></details>'
+        '<summary style="font-weight:bold;cursor:pointer;">Что показать</summary>'
+        f'<div id="category-filters" style="margin-top:4px;">{legend_items}</div></details>'
     ))
 
-    inject_hybrid_editor_ui(city_map, categories)
+    inject_hybrid_editor_ui(city_map, categories, marker_data)
     return city_map
 
 
