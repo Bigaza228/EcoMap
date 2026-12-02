@@ -4,15 +4,23 @@ from pathlib import Path
 from urllib.parse import urlencode, urlsplit
 
 import folium
-
+from folium.plugins import LocateControl
 
 ROOT = Path(__file__).resolve().parent
 DATA_FILE = ROOT / "data" / "points.json"
 MAP_FILE = ROOT / "docs" / "index.html"
 
+MARKER_COLORS = {
+    "orange": "#f39c12",
+    "blue": "#2980b9",
+    "green": "#27ae60",
+    "purple": "#8e44ad",
+    "cadetblue": "#4c6ef5",
+    "red": "#e74c3c",
+}
+
 
 def html_text(value):
-    # Folium embeds the popup HTML inside a JavaScript template literal.
     escaped = escape(str(value), quote=True)
     for character, entity in {"`": "&#96;", "$": "&#36;", "\\": "&#92;"}.items():
         escaped = escaped.replace(character, entity)
@@ -31,44 +39,350 @@ def load_data():
         if not (-90 <= point["lat"] <= 90 and -180 <= point["lon"] <= 180):
             raise ValueError(f"Некорректные координаты: {point_id}")
         if not point["categories"] or set(point["categories"]) - categories.keys():
-            raise ValueError(f"Проверьте категории точки: {point_id}")
+            raise ValueError(f"Неизвестная категория: {point_id}")
     return data
 
 
 def point_card(point, categories):
-    labels = ", ".join(categories[key]["label"] for key in point["categories"])
+    badges = "".join(
+        f'<span style="display:inline-block;background:{MARKER_COLORS.get(categories[key]["color"], "#555")};'
+        f'color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">'
+        f'{html_text(categories[key]["label"])}</span>'
+        for key in point["categories"]
+    )
     note = point.get("note", "")
-    description = f"<p>{html_text(note)}</p>" if note else ""
+    description = f'<p style="margin:6px 0;font-size:12px;color:#333;">{html_text(note)}</p>' if note else ""
+    checked_at = point.get("checked_at", "")
+    checked_html = (
+        f'<div style="font-size:11px;color:#777;margin-top:4px;">Проверено: {html_text(checked_at)}</div>'
+        if checked_at else ""
+    )
+
     params = urlencode({"pt": f'{point["lon"]},{point["lat"]},pm2rdm', "z": 17})
     source_url = point.get("source_url", "")
     source = urlsplit(source_url)
     reference = ""
     if source.scheme in {"https", "http"} and source.hostname:
         reference = (
-            f'<br><a href="{html_text(source_url)}" target="_blank" '
-            'rel="noopener noreferrer">Источник</a>'
+            f' · <a href="{html_text(source_url)}" target="_blank" '
+            'rel="noopener noreferrer" style="color:#555;">Источник</a>'
         )
+
     return (
-        '<article style="min-width:170px;max-width:250px">'
-        f'<strong>{html_text(point["name"])}</strong>'
-        f'<div>{html_text(point["address"])}</div>'
-        f'<p>{html_text(labels)}</p>{description}'
+        '<article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;">'
+        f'<strong style="font-size:14px;display:block;margin-bottom:2px;">{html_text(point["name"])}</strong>'
+        f'<div style="font-size:12px;color:#555;margin-bottom:6px;">{html_text(point["address"])}</div>'
+        f'<div style="margin-bottom:4px;">{badges}</div>'
+        f'{description}'
+        f'<div style="margin-top:8px;font-size:12px;">'
         f'<a href="https://yandex.ru/maps/?{html_text(params)}" '
-        f'target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах</a>{reference}'
+        f'target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">'
+        f'Открыть в Яндекс Картах</a>{reference}</div>'
+        f'{checked_html}'
         '</article>'
     )
 
 
+def inject_hybrid_editor_ui(city_map, categories, marker_data):
+    map_var = city_map.get_name()
+    categories_json = json.dumps(categories, ensure_ascii=False)
+    colors_json = json.dumps(MARKER_COLORS, ensure_ascii=False)
+    markers_js = ",\n".join(
+        f'{{marker: {name}, categories: {json.dumps(keys, ensure_ascii=True)}}}'
+        for name, keys in marker_data
+    )
+
+    ui_html = f"""
+    <style>
+      #eco-add-btn {{
+        position: fixed; top: 12px; right: 12px; z-index: 1001;
+        background: #10b981; color: #fff; border: none; border-radius: 10px;
+        padding: 10px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.25); font-family: sans-serif;
+        display: flex; align-items: center; gap: 6px;
+      }}
+      #eco-add-btn.active {{ background: #ef4444; }}
+      #eco-pick-banner {{
+        display: none; position: fixed; top: 58px; left: 50%; transform: translateX(-50%);
+        z-index: 1001; background: #1f2937; color: #fff; padding: 8px 14px;
+        border-radius: 20px; font-size: 12px; font-family: sans-serif;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3); text-align: center; max-width: 92vw;
+      }}
+      #eco-modal {{
+        display: none; position: fixed; inset: 0; z-index: 2000;
+        background: rgba(0,0,0,0.5); align-items: center; justify-content: center; padding: 12px;
+      }}
+      .eco-dialog {{
+        background: #fff; width: 100%; max-width: 380px; border-radius: 14px;
+        padding: 16px; font-family: sans-serif; max-height: 90vh; overflow-y: auto;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      }}
+      .eco-dialog h3 {{ margin: 0 0 4px 0; font-size: 16px; }}
+      .eco-mode-badge {{
+        display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 8px;
+        margin-bottom: 10px; font-weight: 600;
+      }}
+      .eco-field {{ margin-bottom: 10px; }}
+      .eco-field label {{ display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: #374151; }}
+      .eco-field input, .eco-field textarea {{
+        width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #d1d5db;
+        border-radius: 8px; font-size: 13px;
+      }}
+      .eco-cats {{ display: flex; flex-direction: column; gap: 5px; }}
+      .eco-cat-opt {{
+        display: flex; align-items: center; gap: 8px; font-size: 12px; padding: 6px 8px;
+        border: 1px solid #e5e7eb; border-radius: 8px; cursor: pointer;
+      }}
+      .eco-actions {{ display: flex; gap: 8px; margin-top: 12px; }}
+      .eco-btn-save {{
+        flex: 1; background: #10b981; color: #fff; border: none; padding: 10px;
+        border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer;
+      }}
+      .eco-btn-save:disabled {{ background: #9ca3af; cursor: wait; }}
+      .eco-btn-cancel {{
+        background: #e5e7eb; color: #374151; border: none; padding: 10px 14px;
+        border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer;
+      }}
+    </style>
+
+    <button id="eco-add-btn" type="button"><i class="fa fa-plus"></i> Добавить точку</button>
+    <div id="eco-pick-banner">
+      Нажмите на нужное место на карте или <button type="button" id="eco-gps-pick" style="background:#10b981;color:#fff;border:none;border-radius:10px;padding:3px 8px;margin-left:4px;cursor:pointer;font-weight:bold;">взять мою геопозицию</button>
+    </div>
+
+    <div id="eco-modal">
+      <div class="eco-dialog">
+        <h3>Новая точка на карте</h3>
+        <div id="eco-mode-info" class="eco-mode-badge"></div>
+        <form id="eco-add-form">
+          <div style="display:flex;gap:8px;">
+            <div class="eco-field" style="flex:1;"><label>Широта</label><input id="eco-lat" readonly required></div>
+            <div class="eco-field" style="flex:1;"><label>Долгота</label><input id="eco-lon" readonly required></div>
+          </div>
+          <div class="eco-field"><label>Название места *</label><input id="eco-name" placeholder="Например: Бокс для батареек в Пятёрочке" required></div>
+          <div class="eco-field"><label>Адрес в Уфе *</label><input id="eco-address" placeholder="г. Уфа, ул. Ленина, 10" required></div>
+          <div class="eco-field"><label>Что принимают *</label><div id="eco-cats-box" class="eco-cats"></div></div>
+          <div class="eco-field"><label>Примечание (где стоит контейнер)</label><input id="eco-note" placeholder="У входа справа"></div>
+          <div class="eco-field" id="eco-source-wrap"><label>Ссылка на источник (необязательно)</label><input id="eco-source" type="url" placeholder="https://..."></div>
+          <div class="eco-actions">
+            <button type="button" class="eco-btn-cancel" id="eco-cancel-btn">Отмена</button>
+            <button type="submit" class="eco-btn-save" id="eco-submit-btn">Сохранить</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      window.addEventListener("load", function() {{
+        const map = {map_var};
+        const CATEGORIES = {categories_json};
+        const COLORS = {colors_json};
+        const STORAGE_KEY = "ecomap_ufa_local_points_v1";
+
+        let isServerMode = false;
+        let pickMode = false;
+        const dynamicLayer = L.layerGroup().addTo(map);
+        const mapMarkers = [{markers_js}];
+        const localMarkers = [];
+        const filters = Array.from(document.querySelectorAll("#category-filters input"));
+
+        function updateMarkers() {{
+          const selected = new Set(filters.filter(input => input.checked).map(input => input.value));
+          for (const {{marker, categories, layer = map}} of [...mapMarkers, ...localMarkers]) {{
+            const visible = categories.some(category => selected.has(category));
+            if (visible && !layer.hasLayer(marker)) marker.addTo(layer);
+            if (!visible && layer.hasLayer(marker)) layer.removeLayer(marker);
+          }}
+        }}
+
+        filters.forEach(input => input.addEventListener("change", updateMarkers));
+
+        const addBtn = document.getElementById("eco-add-btn");
+        const banner = document.getElementById("eco-pick-banner");
+        const modal = document.getElementById("eco-modal");
+        const modeInfo = document.getElementById("eco-mode-info");
+        const catsBox = document.getElementById("eco-cats-box");
+        const submitBtn = document.getElementById("eco-submit-btn");
+
+        Object.entries(CATEGORIES).forEach(([key, info]) => {{
+          const c = COLORS[info.color] || "#555";
+          const lbl = document.createElement("label");
+          lbl.className = "eco-cat-opt";
+          lbl.innerHTML = `<input type="checkbox" name="eco_cat" value="${{key}}">
+            <span style="width:10px;height:10px;border-radius:50%;background:${{c}};display:inline-block;"></span>
+            <span>${{info.label}}</span>`;
+          catsBox.appendChild(lbl);
+        }});
+
+        function escapeHtml(str) {{
+          return String(str || "").replace(/[&<>"']/g, m => ({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[m]));
+        }}
+
+        function renderLocalPointOnMap(pt) {{
+          const primary = CATEGORIES[pt.categories[0]] || {{ color: "green", icon: "recycle", label: "Пункт" }};
+          const bg = COLORS[primary.color] || "#27ae60";
+          const divIcon = L.divIcon({{
+            className: "eco-custom-pin",
+            html: `<div style="background:${{bg}};width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.4);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;"><i class="fa fa-${{primary.icon}}"></i></div>`,
+            iconSize: [28, 28],
+            iconAnchor: [14, 14],
+            popupAnchor: [0, -14]
+          }});
+
+          const badges = pt.categories.map(k => {{
+            const inf = CATEGORIES[k] || {{ label: k, color: "green" }};
+            return `<span style="display:inline-block;background:${{COLORS[inf.color]||'#555'}};color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">${{escapeHtml(inf.label)}}</span>`;
+          }}).join("");
+
+          const popupHtml = `
+            <article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;">
+              <div style="font-size:11px;color:#8e44ad;font-weight:bold;margin-bottom:4px;">★ Сохранено локально на устройстве</div>
+              <strong style="font-size:14px;display:block;margin-bottom:2px;">${{escapeHtml(pt.name)}}</strong>
+              <div style="font-size:12px;color:#555;margin-bottom:6px;">${{escapeHtml(pt.address)}}</div>
+              <div style="margin-bottom:4px;">${{badges}}</div>
+              ${{pt.note ? `<p style="margin:6px 0;font-size:12px;color:#333;">${{escapeHtml(pt.note)}}</p>` : ""}}
+              <div style="margin-top:8px;font-size:12px;">
+                <a href="https://yandex.ru/maps/?pt=${{pt.lon}},${{pt.lat}},pm2rdm&z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a>
+              </div>
+              <div style="margin-top:8px;display:flex;gap:8px;font-size:11px;">
+                <a href="#" onclick="window.copyEcoPointJson('${{pt.id}}');return false;" style="color:#4b5563;">Копировать JSON</a> ·
+                <a href="#" onclick="window.deleteLocalEcoPoint('${{pt.id}}');return false;" style="color:#dc2626;">Удалить</a>
+              </div>
+            </article>`;
+
+          const marker = L.marker([pt.lat, pt.lon], {{ icon: divIcon }})
+            .bindTooltip(escapeHtml(pt.name))
+            .bindPopup(popupHtml, {{ maxWidth: 285 }});
+          localMarkers.push({{marker, categories: pt.categories, layer: dynamicLayer}});
+        }}
+
+        function reloadLocalPoints() {{
+          dynamicLayer.clearLayers();
+          localMarkers.length = 0;
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+          saved.forEach(p => renderLocalPointOnMap(p));
+          updateMarkers();
+        }}
+
+        window.deleteLocalEcoPoint = function(id) {{
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]").filter(p => p.id !== id);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+          reloadLocalPoints();
+        }};
+
+        window.copyEcoPointJson = function(id) {{
+          const pt = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]").find(p => p.id === id);
+          if (pt) {{
+            navigator.clipboard.writeText(JSON.stringify(pt, null, 2));
+            alert("JSON точки скопирован! Отправьте его команде для добавления в общую карту.");
+          }}
+        }};
+
+        fetch("/api/health").then(r => {{ if (r.ok) isServerMode = true; }}).catch(() => {{ isServerMode = false; }});
+        reloadLocalPoints();
+
+        function togglePickMode(state) {{
+          pickMode = state;
+          addBtn.classList.toggle("active", pickMode);
+          addBtn.innerHTML = pickMode ? '<i class="fa fa-times"></i> Отмена' : '<i class="fa fa-plus"></i> Добавить точку';
+          banner.style.display = pickMode ? "block" : "none";
+          map.getContainer().style.cursor = pickMode ? "crosshair" : "";
+        }}
+
+        function openModalWithCoords(lat, lon) {{
+          togglePickMode(false);
+          document.getElementById("eco-lat").value = lat.toFixed(6);
+          document.getElementById("eco-lon").value = lon.toFixed(6);
+          if (isServerMode) {{
+            modeInfo.textContent = "Режим ПК: запишет в points.json, пересоберёт и обновит карту";
+            modeInfo.style.background = "#d1fae5"; modeInfo.style.color = "#065f46";
+          }} else {{
+            modeInfo.textContent = "Автономный режим: сохранится в память вашего браузера";
+            modeInfo.style.background = "#ede9fe"; modeInfo.style.color = "#5b21b6";
+          }}
+          modal.style.display = "flex";
+        }}
+
+        addBtn.addEventListener("click", () => togglePickMode(!pickMode));
+        document.getElementById("eco-cancel-btn").addEventListener("click", () => {{ modal.style.display = "none"; }});
+
+        map.on("click", (e) => {{
+          if (pickMode) openModalWithCoords(e.latlng.lat, e.latlng.lng);
+        }});
+
+        document.getElementById("eco-gps-pick").addEventListener("click", () => {{
+          if (!navigator.geolocation) return alert("Геолокация не поддерживается браузером");
+          navigator.geolocation.getCurrentPosition(
+            pos => openModalWithCoords(pos.coords.latitude, pos.coords.longitude),
+            () => alert("Не удалось определить геопозицию. Кликните по карте вручную.")
+          );
+        }});
+
+        document.getElementById("eco-add-form").addEventListener("submit", async (e) => {{
+          e.preventDefault();
+          const cats = Array.from(document.querySelectorAll('input[name="eco_cat"]:checked')).map(el => el.value);
+          if (!cats.length) return alert("Выберите хотя бы одну категорию!");
+
+          const payload = {{
+            name: document.getElementById("eco-name").value.trim(),
+            address: document.getElementById("eco-address").value.trim(),
+            lat: parseFloat(document.getElementById("eco-lat").value),
+            lon: parseFloat(document.getElementById("eco-lon").value),
+            categories: cats,
+            note: document.getElementById("eco-note").value.trim(),
+            source_url: document.getElementById("eco-source").value.trim()
+          }};
+
+          if (isServerMode) {{
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Сборка карты...";
+            try {{
+              const resp = await fetch("/api/add_point", {{
+                method: "POST",
+                headers: {{ "Content-Type": "application/json" }},
+                body: JSON.stringify(payload)
+              }});
+              const data = await resp.json();
+              if (!resp.ok) {{
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Сохранить";
+                return alert("Ошибка: " + (data.error || "не удалось сохранить"));
+              }}
+              // Перезагружаем страницу с параметром времени, чтобы обойти кэш браузера и сразу показать обновлённый HTML
+              window.location.href = window.location.pathname + "?v=" + Date.now();
+            }} catch (err) {{
+              submitBtn.disabled = false;
+              submitBtn.textContent = "Сохранить";
+              alert("Ошибка соединения с сервером: " + err.message);
+            }}
+          }} else {{
+            const localPt = {{
+              id: "local-" + Date.now(),
+              ...payload,
+              checked_at: new Date().toISOString().slice(0, 10)
+            }};
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+            saved.push(localPt);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+            renderLocalPointOnMap(localPt);
+            updateMarkers();
+            map.setView([localPt.lat, localPt.lon], 15);
+            document.getElementById("eco-add-form").reset();
+            modal.style.display = "none";
+          }}
+        }});
+      }});
+    </script>
+    """
+    city_map.get_root().html.add_child(folium.Element(ui_html))
+
+
 def build_map(data):
     categories = data["categories_meta"]
-    city_map = folium.Map(
-        location=data["center"],
-        zoom_start=data["zoom"],
-        tiles="OpenStreetMap",
-    )
-    city_map.get_root().header.add_child(
-        folium.Element(f'<title>EcoMap — {html_text(data["city"])}</title>')
-    )
+    city_map = folium.Map(location=data["center"], zoom_start=data["zoom"], tiles="OpenStreetMap")
+    city_map.get_root().header.add_child(folium.Element(f'<title>EcoMap — {html_text(data["city"])}</title>'))
+
+    LocateControl(auto_start=False, strings={"title": "Моё местоположение"}).add_to(city_map)
 
     bounds = []
     marker_data = []
@@ -87,40 +401,25 @@ def build_map(data):
     if len(set(bounds)) > 1:
         city_map.fit_bounds(bounds, padding=(30, 45), max_zoom=data["zoom"])
 
-    filter_items = "".join(
-        f'<label style="display:flex;align-items:center;gap:8px;min-height:32px;cursor:pointer">'
-        f'<input type="checkbox" value="{html_text(key)}" checked> '
-        f'<i class="fa fa-{html_text(style["icon"])}" aria-hidden="true"></i> '
-        f'{html_text(style["label"])}</label>'
+    legend_items = "".join(
+        f'<label style="display:flex;align-items:center;margin-top:4px;cursor:pointer;">'
+        f'<input type="checkbox" value="{html_text(key)}" checked style="margin-right:6px;">'
+        f'<span style="display:inline-flex;align-items:center;justify-content:center;'
+        f'width:18px;height:18px;border-radius:50%;background:{MARKER_COLORS.get(style["color"], "#555")};'
+        f'color:#fff;font-size:10px;margin-right:6px;flex-shrink:0;">'
+        f'<i class="fa fa-{html_text(style["icon"])}" aria-hidden="true"></i></span>'
+        f'<span>{html_text(style["label"])}</span></label>'
         for key, style in categories.items()
     )
     city_map.get_root().html.add_child(folium.Element(
-        '<aside aria-label="Фильтры карты" style="position:fixed;right:12px;top:12px;'
-        'z-index:1000;background:white;padding:10px 12px;border-radius:8px;'
-        'box-shadow:0 1px 5px #0004;max-width:calc(100% - 65px);font-size:13px">'
-        '<strong>Что показать</strong>'
-        f'<div id="category-filters">{filter_items}</div></aside>'
+        '<details open style="position:fixed;left:12px;bottom:24px;z-index:1000;'
+        'background:rgba(255,255,255,0.95);padding:8px 12px;border-radius:8px;'
+        'box-shadow:0 2px 6px rgba(0,0,0,0.25);max-width:calc(100% - 24px);font-size:12px;font-family:sans-serif;">'
+        '<summary style="font-weight:bold;cursor:pointer;">Что показать</summary>'
+        f'<div id="category-filters" style="margin-top:4px;">{legend_items}</div></details>'
     ))
-    markers_js = ",\n".join(
-        f'{{marker: {name}, categories: {json.dumps(keys, ensure_ascii=True)}}}'
-        for name, keys in marker_data
-    )
-    city_map.get_root().script.add_child(folium.Element(f"""
-        document.addEventListener('DOMContentLoaded', () => {{
-            const filterMarkers = [{markers_js}];
-            const filters = document.querySelectorAll('#category-filters input');
-            function updateMarkers() {{
-                const selected = new Set(Array.from(filters).filter(input => input.checked).map(input => input.value));
-                filterMarkers.forEach(item => {{
-                    const visible = item.categories.some(category => selected.has(category));
-                    if (visible && !{city_map.get_name()}.hasLayer(item.marker)) item.marker.addTo({city_map.get_name()});
-                    if (!visible && {city_map.get_name()}.hasLayer(item.marker)) {city_map.get_name()}.removeLayer(item.marker);
-                }});
-            }}
-            filters.forEach(input => input.addEventListener('change', updateMarkers));
-            updateMarkers();
-        }});
-    """))
+
+    inject_hybrid_editor_ui(city_map, categories, marker_data)
     return city_map
 
 
