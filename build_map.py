@@ -71,32 +71,56 @@ def build_map(data):
     )
 
     bounds = []
+    marker_data = []
     for point in data["points"]:
         location = (point["lat"], point["lon"])
         bounds.append(location)
         style = categories[point["categories"][0]]
-        folium.Marker(
+        marker = folium.Marker(
             location=location,
             tooltip=html_text(point["name"]),
             popup=folium.Popup(point_card(point, categories), max_width=285),
             icon=folium.Icon(color=style["color"], icon=style["icon"], prefix="fa"),
         ).add_to(city_map)
+        marker_data.append((marker.get_name(), point["categories"]))
 
     if len(set(bounds)) > 1:
         city_map.fit_bounds(bounds, padding=(30, 45), max_zoom=data["zoom"])
 
-    legend_items = "".join(
-        f'<div><i class="fa fa-{html_text(style["icon"])}" aria-hidden="true"></i> '
-        f'{html_text(style["label"])}</div>'
-        for style in categories.values()
+    filter_items = "".join(
+        f'<label style="display:flex;align-items:center;gap:8px;min-height:32px;cursor:pointer">'
+        f'<input type="checkbox" value="{html_text(key)}" checked> '
+        f'<i class="fa fa-{html_text(style["icon"])}" aria-hidden="true"></i> '
+        f'{html_text(style["label"])}</label>'
+        for key, style in categories.items()
     )
     city_map.get_root().html.add_child(folium.Element(
-        '<aside aria-label="Легенда карты" style="position:fixed;right:12px;top:12px;'
+        '<aside aria-label="Фильтры карты" style="position:fixed;right:12px;top:12px;'
         'z-index:1000;background:white;padding:10px 12px;border-radius:8px;'
         'box-shadow:0 1px 5px #0004;max-width:calc(100% - 65px);font-size:13px">'
-        '<strong>EcoMap</strong>'
-        f'{legend_items}</aside>'
+        '<strong>Что показать</strong>'
+        f'<div id="category-filters">{filter_items}</div></aside>'
     ))
+    markers_js = ",\n".join(
+        f'{{marker: {name}, categories: {json.dumps(keys, ensure_ascii=True)}}}'
+        for name, keys in marker_data
+    )
+    city_map.get_root().script.add_child(folium.Element(f"""
+        document.addEventListener('DOMContentLoaded', () => {{
+            const filterMarkers = [{markers_js}];
+            const filters = document.querySelectorAll('#category-filters input');
+            function updateMarkers() {{
+                const selected = new Set(Array.from(filters).filter(input => input.checked).map(input => input.value));
+                filterMarkers.forEach(item => {{
+                    const visible = item.categories.some(category => selected.has(category));
+                    if (visible && !{city_map.get_name()}.hasLayer(item.marker)) item.marker.addTo({city_map.get_name()});
+                    if (!visible && {city_map.get_name()}.hasLayer(item.marker)) {city_map.get_name()}.removeLayer(item.marker);
+                }});
+            }}
+            filters.forEach(input => input.addEventListener('change', updateMarkers));
+            updateMarkers();
+        }});
+    """))
     return city_map
 
 
