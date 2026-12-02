@@ -193,6 +193,12 @@ def inject_interactive_ui(city_map, data, marker_vars):
         background: #e5e7eb; color: #374151; border: none; padding: 10px 14px;
         border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer;
       }}
+      /* Убираем ссылку Leaflet, флаг и разделитель, оставляем только OpenStreetMap */
+      .leaflet-control-attribution a[href*="leafletjs.com"],
+      .leaflet-control-attribution span[aria-hidden="true"] {{
+        display: none !important;
+      }}
+
     </style>
 
     <div id="eco-search-wrap">

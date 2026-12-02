@@ -17,7 +17,7 @@
             <meta name="viewport" content="width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
             <style>
-                #map_a3f0edd557536c4171887bb3cb5228ef {
+                #map_a0d9faffa423fbdcd2c8266fe5f97377 {
                     position: relative;
                     width: 100.0vw;
                     height: 100.0vh;
@@ -453,6 +453,12 @@
         background: #e5e7eb; color: #374151; border: none; padding: 10px 14px;
         border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer;
       }
+      /* Убираем ссылку Leaflet, флаг и разделитель, оставляем только OpenStreetMap */
+      .leaflet-control-attribution a[href*="leafletjs.com"],
+      .leaflet-control-attribution span[aria-hidden="true"] {
+        display: none !important;
+      }
+
     </style>
 
     <div id="eco-search-wrap">
@@ -493,46 +499,46 @@
 
     <script>
       window.addEventListener("load", function() {
-        const map = map_a3f0edd557536c4171887bb3cb5228ef;
+        const map = map_a0d9faffa423fbdcd2c8266fe5f97377;
         const CATEGORIES = {"batteries": {"label": "Батарейки и аккумуляторы", "color": "orange", "icon": "battery-full"}, "electronics": {"label": "Старые телефоны и техника", "color": "blue", "icon": "mobile"}, "recyclables": {"label": "Вторсырьё (бумага, пластик, стекло)", "color": "green", "icon": "recycle"}, "swap": {"label": "Обмен вещами и своп-маркеты", "color": "purple", "icon": "exchange"}, "monitoring": {"label": "Учёт ресурсов и экомониторинг", "color": "cadetblue", "icon": "tachometer"}};
         const COLORS = {"orange": "#f39c12", "blue": "#2980b9", "green": "#27ae60", "purple": "#8e44ad", "cadetblue": "#4c6ef5", "red": "#e74c3c"};
         const BASE_POINTS = [{"id": "ufa-bat-01", "name": "Пункт приёма батареек (мкр. Затон)", "address": "г. Уфа, ул. Лётчиков, 20", "lat": 54.795577, "lon": 55.869551, "categories": ["batteries"], "note": "Специализированный контейнер для отработанных батареек"}, {"id": "ufa-bat-02", "name": "Пункт приёма батареек (Сипайлово)", "address": "г. Уфа, ул. Маршала Жукова, 29", "lat": 54.771746, "lon": 56.058745, "categories": ["batteries"], "note": "Бокс для сбора батареек на территории комплекса"}, {"id": "ufa-bat-03", "name": "Агентство недвижимости «САН» (экобокс)", "address": "г. Уфа, ул. Ленина, 104", "lat": 54.738838, "lon": 55.955143, "categories": ["batteries"], "note": "Внутренний контейнер для приёма батареек от населения"}, {"id": "ufa-elec-01", "name": "Сервисный центр «Доброделов»", "address": "г. Уфа, ул. Кирова, 52", "lat": 54.727765, "lon": 55.968204, "categories": ["electronics"], "note": "Приём старой цифровой и бытовой техники на утилизацию и запчасти"}, {"id": "ufa-elec-02", "name": "Пункт приёма телефонов «102skupka»", "address": "г. Уфа, ул. Менделеева, 118", "lat": 54.712399, "lon": 55.994758, "categories": ["electronics"], "note": "Приём б/у и неисправных мобильных телефонов, смартфонов и гаджетов"}, {"id": "ufa-rec-01", "name": "Пункт приёма вторсырья «Чистый город» (Центр)", "address": "г. Уфа, ул. 50-летия Октября, 5/1", "lat": 54.736452, "lon": 55.960937, "categories": ["recyclables"], "note": "Принимают макулатуру, картон, ПЭТ-бутылки, плёнку и стеклобой"}, {"id": "ufa-rec-02", "name": "Пункт приёма вторсырья «Чистый город» (Галле)", "address": "г. Уфа, проспект Октября, 15", "lat": 54.744653, "lon": 55.990213, "categories": ["recyclables", "batteries"], "note": "Приём макулатуры, пластика, стеклотары и отработанных батареек"}, {"id": "ufa-rec-03", "name": "Пункт приёма вторсырья «Чистый город» (Собинова)", "address": "г. Уфа, ул. Собинова, 20", "lat": 54.748083, "lon": 55.968806, "categories": ["recyclables"], "note": "Приём макулатуры, пластика и стеклобоя за вознаграждение"}, {"id": "ufa-rec-04", "name": "Пункт приёма вторсырья «Чистый город» (Черниковка)", "address": "г. Уфа, ул. Ульяновых, 83", "lat": 54.837374, "lon": 56.091786, "categories": ["recyclables"], "note": "Приём картона, бумаги, ПЭТ-тары и пластика"}, {"id": "ufa-swap-01", "name": "Своп-маркет «Давай меняться!»", "address": "г. Уфа, ул. Цюрупы, 102", "lat": 54.73404, "lon": 55.958008, "categories": ["swap", "recyclables"], "note": "Обмен одеждой и вещами (система свопов), приём вещей в дар и текстиля на переработку. Пн–Пт 11:00–20:00, Сб 11:00–19:00"}, {"id": "ufa-mon-01", "name": "Станция контроля загрязнения атмосферы (АСКЗА ГБУ РБ УГАК)", "address": "г. Уфа, ул. Вологодская, 79", "lat": 54.81874, "lon": 56.125643, "categories": ["monitoring"], "note": "Автоматизированная станция экологического мониторинга и учёта состояния воздуха в Орджоникидзевском районе"}, {"id": "ufa-bat-04", "name": "GP — «Лента» (Бельская)", "address": "г. Уфа, ул. Бельская, 70", "lat": 54.696174, "lon": 55.971519, "categories": ["batteries"], "note": "Контейнер для использованных бытовых батареек на парковке гипермаркета. Метка у здания."}, {"id": "ufa-bat-05", "name": "GP — «Перекрёсток» (проспект Октября)", "address": "г. Уфа, просп. Октября, 107А", "lat": 54.7829, "lon": 56.0319, "categories": ["batteries"], "note": "Контейнер GP для использованных бытовых батареек. Метка у здания."}, {"id": "ufa-bat-06", "name": "GP — «Перекрёсток» (Гостиный Двор)", "address": "г. Уфа, Верхнеторговая пл., 1", "lat": 54.724371, "lon": 55.944543, "categories": ["batteries"], "note": "Контейнер GP для использованных бытовых батареек в ТЦ «Гостиный Двор». Метка у здания."}, {"id": "ufa-bat-07", "name": "GP — «Перекрёсток» (Революционная)", "address": "г. Уфа, ул. Революционная, 52", "lat": 54.7342, "lon": 55.9589, "categories": ["batteries"], "note": "Контейнер GP для использованных бытовых батареек. Метка у здания."}, {"id": "ufa-bat-08", "name": "«ВкусВилл» (проспект Октября)", "address": "г. Уфа, просп. Октября, 9", "lat": 54.742242, "lon": 55.987159, "categories": ["batteries", "recyclables"], "note": "Собирают батарейки и чистые пластиковые крышечки от пищевой упаковки. По карте оператора — до 10 батареек за раз."}, {"id": "ufa-bat-09", "name": "«ВкусВилл» (Ленина, 26)", "address": "г. Уфа, ул. Ленина, 26", "lat": 54.725316, "lon": 55.94748, "categories": ["batteries", "recyclables"], "note": "Собирают батарейки и чистые пластиковые крышечки от пищевой упаковки. По карте оператора — до 10 батареек за раз."}, {"id": "ufa-bat-10", "name": "«ВкусВилл» (Ленина, 59)", "address": "г. Уфа, ул. Ленина, 59", "lat": 54.735241, "lon": 55.951388, "categories": ["batteries"], "note": "По карте оператора — до 10 использованных батареек за один раз."}, {"id": "ufa-bat-11", "name": "Бокс для батареек в «М.Видео» (ТРК «Иремель»)", "address": "г. Уфа, ул. Минигали Губайдуллина, 6", "lat": 54.720908, "lon": 56.000813, "categories": ["batteries"], "note": "В справочнике указан бокс на втором этаже, в магазине «М.Видео». Наличие бокса стоит уточнить перед поездкой."}, {"id": "ufa-bat-12", "name": "Бокс для батареек в «Ленте» (Пархоменко)", "address": "г. Уфа, ул. Пархоменко, 156", "lat": 54.7406, "lon": 55.9697, "categories": ["batteries"], "note": "«Кудасдать» указывает бокс у входа. Карточка обновлялась в августе 2025 года, наличие бокса стоит уточнить перед поездкой."}, {"id": "ufa-rec-05", "name": "«Экопром» (Дёма)", "address": "г. Уфа, ул. Дружная, 1/1", "lat": 54.687553, "lon": 55.792083, "categories": ["recyclables"], "note": "Принимают макулатуру, картон, некоторые виды пластика и плёнки. По данным Ubirator, макулатуру принимают от 3 кг, пластик и плёнку — от 1 кг."}, {"id": "ufa-rec-06", "name": "Bardaka.net (Дёма)", "address": "г. Уфа, ул. Правды, 21/1А", "lat": 54.701943, "lon": 55.828732, "categories": ["recyclables"], "note": "Приём макулатуры, отдельных видов пластика и стеклотары. Метка примерно у торгового комплекса на Правды, 21, точный павильон указан адресом."}, {"id": "ufa-rec-07", "name": "Bardaka.net (Затон)", "address": "г. Уфа, ул. Ахметова, 326/1", "lat": 54.790023, "lon": 55.880818, "categories": ["recyclables"], "note": "Экопункт у ТК «Заречный». Список принимаемых фракций и график опубликованы оператором."}, {"id": "ufa-rec-08", "name": "Bardaka.net (Нагаево)", "address": "г. Уфа, с. Нагаево, ул. Рощинская, 15", "lat": 54.6186, "lon": 56.1234, "categories": ["recyclables"], "note": "Приём вторсырья. Метка у торгового комплекса на Рощинской, 15."}, {"id": "ufa-rec-09", "name": "«Чистый город» (Инорс)", "address": "г. Уфа, ул. Глинки, 5", "lat": 54.787443, "lon": 56.129363, "categories": ["recyclables"], "note": "Пункт приёма вторсырья из списка оператора. Метка у здания. Условия по конкретной фракции можно сверить у оператора."}, {"id": "ufa-rec-10", "name": "«Чистый город» (Черниковка)", "address": "г. Уфа, ул. Кольцевая, 64", "lat": 54.8214, "lon": 56.0861, "categories": ["recyclables"], "note": "Приём вторсырья у Колхозного рынка. Условия по конкретной фракции можно сверить у оператора."}, {"id": "ufa-rec-11", "name": "«Чистый город» (Сипайлово)", "address": "г. Уфа, ул. Баязита Бикбая, 19/1", "lat": 54.769443, "lon": 56.062335, "categories": ["recyclables"], "note": "Пункт приёма вторсырья из списка оператора. Метка у здания."}, {"id": "ufa-rec-12", "name": "Экостанция «Магнит», СИБУР и GRASS (Сипайлово)", "address": "г. Уфа, ул. Маршала Жукова, 30", "lat": 54.781889, "lon": 56.074403, "categories": ["recyclables"], "note": "Уличные контейнеры напротив гипермаркета. Принимают бумагу, картон, ПЭТ-бутылки, некоторые другие пластики, одежду и домашний текстиль. Метка у здания."}, {"id": "ufa-rec-13", "name": "Фандомат Ecoplatform в «Ленте»", "address": "г. Уфа, ул. Сипайловская, 1", "lat": 54.764637, "lon": 56.04254, "categories": ["recyclables"], "note": "Фандомат для пластиковых бутылок и алюминиевых банок. Метка у здания гипермаркета."}, {"id": "ufa-rec-14", "name": "Боксы фонда «Второе дыхание» (ТРЦ «Планета»)", "address": "г. Уфа, ул. Энтузиастов, 20", "lat": 54.757358, "lon": 56.035865, "categories": ["recyclables"], "note": "Принимают чистую одежду и домашний текстиль. Боксы указаны в Henderson (уровень 0), MAAG, ECRU, DUB и VILET (уровень −1)."}, {"id": "ufa-elec-03", "name": "«ЭкоЦентр» (Дёма)", "address": "г. Уфа, ул. Центральная, 23", "lat": 54.69364, "lon": 55.824699, "categories": ["electronics"], "note": "Заявлена утилизация оргтехники и прочей электроники. Приём конкретной модели телефона и условия для физлиц стоит уточнить заранее."}, {"id": "ufa-bat-13", "name": "Река Белая, летом там плавал", "address": "Река Белая", "lat": 54.717085, "lon": 55.91423, "categories": ["batteries", "electronics", "recyclables", "swap", "monitoring"], "note": "на воде"}, {"id": "ufa-swap-02", "name": "Остров", "address": "Остров Атос", "lat": 54.695117, "lon": 55.962467, "categories": ["swap"], "note": "вход через воду"}, {"id": "ufa-mon-02", "name": "Мост", "address": "Мост Уфа", "lat": 54.710045, "lon": 55.954657, "categories": ["monitoring"], "note": "с двух сторон"}, {"id": "ufa-bat-14", "name": "Озеро", "address": "Озеро какоето", "lat": 54.789304, "lon": 56.072845, "categories": ["batteries"], "note": "плавать"}];
         const FOLIUM_MARKERS = {
-      "ufa-bat-01": marker_b0d2427e054669f251da66eadc5a2922,
-      "ufa-bat-02": marker_08b9dd93ed7f904bce74ed14b28f0047,
-      "ufa-bat-03": marker_1c3e36b89dd9fcdde6c163ddcbf0cd57,
-      "ufa-elec-01": marker_15370faca2c2dc581db414b12ef4c559,
-      "ufa-elec-02": marker_a71439925a7e3c7ca73dfaf70174593f,
-      "ufa-rec-01": marker_c8530ccf2335a5424f6595b91dae8982,
-      "ufa-rec-02": marker_24ddb0bfc9ccc6a5a6d0ccfc93d86f4b,
-      "ufa-rec-03": marker_630a4800ad97df2c6c6dbe5f0db6532c,
-      "ufa-rec-04": marker_45ab0352fc3a8b9c86b346ae855f6f1f,
-      "ufa-swap-01": marker_717b60098094d3cf3e1c83d5dd625b0b,
-      "ufa-mon-01": marker_8c25e1e6afbc7dda3aac5af327bd5044,
-      "ufa-bat-04": marker_f84719d8a91ab027654630d368141a32,
-      "ufa-bat-05": marker_930f1a03f95efa22230a9e87e0bdf2b5,
-      "ufa-bat-06": marker_fd0961bb61f13a2133e6e267e2046067,
-      "ufa-bat-07": marker_1dfdbd085d2d1c5afe10d3ef459e778f,
-      "ufa-bat-08": marker_7bb4300f4edf19c5bcc36f8b0db11cde,
-      "ufa-bat-09": marker_959765ce66141b65bc21f2cef5ac5ca8,
-      "ufa-bat-10": marker_d2da060890ef662f35c0b1b66481c46c,
-      "ufa-bat-11": marker_0af02bba2b72709fb2c8eac471f733e4,
-      "ufa-bat-12": marker_67cae055f22f5caf9e25026e359783a9,
-      "ufa-rec-05": marker_c14df5f6bd61bbf65c828b56c00bfcbd,
-      "ufa-rec-06": marker_15ca675cd8ee851e5c99c4e5457e03fd,
-      "ufa-rec-07": marker_cf832248a2430229725ad163b185b819,
-      "ufa-rec-08": marker_4455628ff8a693413ef70c322d3f92f4,
-      "ufa-rec-09": marker_06d98fbe5bc6f23d6a48a4c345f260a8,
-      "ufa-rec-10": marker_6b18973f25dadd611a770301e7f03786,
-      "ufa-rec-11": marker_19ded3e997bc274a0f81049717aa5cc3,
-      "ufa-rec-12": marker_b19718169e3fee28e13ebc2b03229b7c,
-      "ufa-rec-13": marker_3cb8ed5792cf0312d1ba8a6ee0a19a3b,
-      "ufa-rec-14": marker_edd7860e35d114b0c4fcb9de5bccce7d,
-      "ufa-elec-03": marker_07feca78700a9fa18c2988de6f806dfb,
-      "ufa-bat-13": marker_161454237629972e940dc6129ec98cb1,
-      "ufa-swap-02": marker_130ce01f77348f22fed6909a43f31711,
-      "ufa-mon-02": marker_3bd0dadbf78fb992cc86410533640d5a,
-      "ufa-bat-14": marker_9ea8c69931fc4b4f9530d3b9a4123da3
+      "ufa-bat-01": marker_685226935f7f5235e4e5aa08bb1fb5cf,
+      "ufa-bat-02": marker_5f22cb95ddacabcf6fafbcf05c7d275c,
+      "ufa-bat-03": marker_88c0857d57401177503226dc084d31e1,
+      "ufa-elec-01": marker_833bae827ce5dcc43759a35fc39265cc,
+      "ufa-elec-02": marker_8248b8fc1e3ea5a91a69d02bd9a1d979,
+      "ufa-rec-01": marker_b2e752eebde46ef620c598f3ab8c79db,
+      "ufa-rec-02": marker_3fa879e16a385286312013d321be5724,
+      "ufa-rec-03": marker_9fda09811bc40c4b5ae7724d0138003c,
+      "ufa-rec-04": marker_ed29b294c96d3bc3fc4c555ed375260a,
+      "ufa-swap-01": marker_77c96d1956456490d20e518c75af8226,
+      "ufa-mon-01": marker_24e289ba02885f1f59a6ddc89ff582c3,
+      "ufa-bat-04": marker_f64784d931f83b486418a11e54406a96,
+      "ufa-bat-05": marker_b83babe82a3c138c4a63b642a004221b,
+      "ufa-bat-06": marker_2a642c4179b9e60578cd467267971494,
+      "ufa-bat-07": marker_6aa9c97126051c9cacfc55af57575511,
+      "ufa-bat-08": marker_ce8c4b964f6e3ad46d5065538f57bc14,
+      "ufa-bat-09": marker_c6a948eca6cfe30d56e49843fe179775,
+      "ufa-bat-10": marker_3b7c6ac623337833f30b534d15e691ca,
+      "ufa-bat-11": marker_a195c489f66a1b56131763d5866bab98,
+      "ufa-bat-12": marker_89f0e34b3f1be36dc937dd093bc8df7a,
+      "ufa-rec-05": marker_2e1d373413ee095e8f5c17976313f1bb,
+      "ufa-rec-06": marker_51cd0d1ce38925f7624c05ff132e228d,
+      "ufa-rec-07": marker_0e484c3e395dc305a052a431f9607ed8,
+      "ufa-rec-08": marker_aae70f39a957a342c4675aca75d469a8,
+      "ufa-rec-09": marker_4f278363472c5f83266225e375c8a8e7,
+      "ufa-rec-10": marker_0d960d4e38d59089c5b5291152568f93,
+      "ufa-rec-11": marker_dd8bbbe7928964c5d77660a2b4eeece6,
+      "ufa-rec-12": marker_b4100dfebc7935254ba84a4b70430c27,
+      "ufa-rec-13": marker_3d6f90dd4f9a97862b7a806bdf9fdc28,
+      "ufa-rec-14": marker_2f45d99542efb3f6ff963f3697e2392b,
+      "ufa-elec-03": marker_5ac7d14795669615881a0eb99ac31f51,
+      "ufa-bat-13": marker_387075baf89ba216a25bb36c93607b42,
+      "ufa-swap-02": marker_9eb45eaecfb9a63cd3eb3e594bb2f465,
+      "ufa-mon-02": marker_31b79dbfc7e6e1346495a018a3f0c927,
+      "ufa-bat-14": marker_2c79914cdd017ad57134737aefe8d7d8
     };
         const STORAGE_KEY = "ecomap_ufa_local_points_v1";
 
@@ -783,14 +789,14 @@
     </script>
     
     
-            <div class="folium-map" id="map_a3f0edd557536c4171887bb3cb5228ef" ></div>
+            <div class="folium-map" id="map_a0d9faffa423fbdcd2c8266fe5f97377" ></div>
         
 </body>
 <script>
     
     
-            var map_a3f0edd557536c4171887bb3cb5228ef = L.map(
-                "map_a3f0edd557536c4171887bb3cb5228ef",
+            var map_a0d9faffa423fbdcd2c8266fe5f97377 = L.map(
+                "map_a0d9faffa423fbdcd2c8266fe5f97377",
                 {
                     center: [54.7431, 55.9678],
                     crs: L.CRS.EPSG3857,
@@ -807,7 +813,7 @@
 
         
     
-            var tile_layer_49b01442d00001fb9e310ab43f77006a = L.tileLayer(
+            var tile_layer_b7608b90a9db82575cbbd6be362865b5 = L.tileLayer(
                 "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
                 {
   "minZoom": 0,
@@ -824,23 +830,23 @@
             );
         
     
-            tile_layer_49b01442d00001fb9e310ab43f77006a.addTo(map_a3f0edd557536c4171887bb3cb5228ef);
+            tile_layer_b7608b90a9db82575cbbd6be362865b5.addTo(map_a0d9faffa423fbdcd2c8266fe5f97377);
         
     
-            var locate_control_2b53484ff459974b6b19a7fa46900ef0 = L.control.locate(
+            var locate_control_8681e1702ee4f70110e5b93678395118 = L.control.locate(
                 {"strings": {"title": "\u041c\u043e\u0451 \u043c\u0435\u0441\u0442\u043e\u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u0435"}}
-            ).addTo(map_a3f0edd557536c4171887bb3cb5228ef);
+            ).addTo(map_a0d9faffa423fbdcd2c8266fe5f97377);
             
         
     
-            var marker_b0d2427e054669f251da66eadc5a2922 = L.marker(
+            var marker_685226935f7f5235e4e5aa08bb1fb5cf = L.marker(
                 [54.795577, 55.869551],
                 {
 }
-            ).addTo(map_a3f0edd557536c4171887bb3cb5228ef);
+            ).addTo(map_a0d9faffa423fbdcd2c8266fe5f97377);
         
     
-            var icon_e8079d5939299cd34a5e8f023f58df4d = L.AwesomeMarkers.icon(
+            var icon_df7b1e936ddbf0d8afa65a2477a82cc1 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "orange",
   "iconColor": "white",
@@ -851,24 +857,24 @@
             );
         
     
-        var popup_475b0a60700311c3ae30c48987c55da1 = L.popup({
+        var popup_e246bde5615ccea9d8627e07667131e1 = L.popup({
   "maxWidth": 285,
 });
 
         
             
-                var html_fc3ad6b9668f3b70d3f114ac90daf2bc = $(`<div id="html_fc3ad6b9668f3b70d3f114ac90daf2bc" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Пункт приёма батареек (мкр. Затон)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Лётчиков, 20</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#f39c12;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Батарейки и аккумуляторы</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Специализированный контейнер для отработанных батареек</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.869551%2C54.795577%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://yandex.ru" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
-                popup_475b0a60700311c3ae30c48987c55da1.setContent(html_fc3ad6b9668f3b70d3f114ac90daf2bc);
+                var html_6d06b0eca56aa0a9c6c0d76199152783 = $(`<div id="html_6d06b0eca56aa0a9c6c0d76199152783" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Пункт приёма батареек (мкр. Затон)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Лётчиков, 20</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#f39c12;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Батарейки и аккумуляторы</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Специализированный контейнер для отработанных батареек</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.869551%2C54.795577%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://yandex.ru" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
+                popup_e246bde5615ccea9d8627e07667131e1.setContent(html_6d06b0eca56aa0a9c6c0d76199152783);
             
         
 
-        marker_b0d2427e054669f251da66eadc5a2922.bindPopup(popup_475b0a60700311c3ae30c48987c55da1)
+        marker_685226935f7f5235e4e5aa08bb1fb5cf.bindPopup(popup_e246bde5615ccea9d8627e07667131e1)
         ;
 
         
     
     
-            marker_b0d2427e054669f251da66eadc5a2922.bindTooltip(
+            marker_685226935f7f5235e4e5aa08bb1fb5cf.bindTooltip(
                 `<div>
                      Пункт приёма батареек (мкр. Затон)
                  </div>`,
@@ -879,7 +885,7 @@
         
     
                 {
-                    const element = marker_b0d2427e054669f251da66eadc5a2922.getElement();
+                    const element = marker_685226935f7f5235e4e5aa08bb1fb5cf.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -887,17 +893,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_b0d2427e054669f251da66eadc5a2922.setIcon(icon_e8079d5939299cd34a5e8f023f58df4d);
+                marker_685226935f7f5235e4e5aa08bb1fb5cf.setIcon(icon_df7b1e936ddbf0d8afa65a2477a82cc1);
             
     
-            var marker_08b9dd93ed7f904bce74ed14b28f0047 = L.marker(
+            var marker_5f22cb95ddacabcf6fafbcf05c7d275c = L.marker(
                 [54.771746, 56.058745],
                 {
 }
-            ).addTo(map_a3f0edd557536c4171887bb3cb5228ef);
+            ).addTo(map_a0d9faffa423fbdcd2c8266fe5f97377);
         
     
-            var icon_d029230d60305f47305c836d87d8ee04 = L.AwesomeMarkers.icon(
+            var icon_e8124db239d91a87a566f30e3a9ec1af = L.AwesomeMarkers.icon(
                 {
   "markerColor": "orange",
   "iconColor": "white",
@@ -908,24 +914,24 @@
             );
         
     
-        var popup_eb71bbde509f9e347e6d4c523fd17926 = L.popup({
+        var popup_8259dfaf4352fa01dace9c3215fb2e23 = L.popup({
   "maxWidth": 285,
 });
 
         
             
-                var html_770d3b81d0584d3b158675ad2fc3ea2a = $(`<div id="html_770d3b81d0584d3b158675ad2fc3ea2a" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Пункт приёма батареек (Сипайлово)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Маршала Жукова, 29</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#f39c12;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Батарейки и аккумуляторы</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Бокс для сбора батареек на территории комплекса</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=56.058745%2C54.771746%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://yandex.ru" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
-                popup_eb71bbde509f9e347e6d4c523fd17926.setContent(html_770d3b81d0584d3b158675ad2fc3ea2a);
+                var html_249c94965172b8b0d64dd76d2c372dce = $(`<div id="html_249c94965172b8b0d64dd76d2c372dce" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Пункт приёма батареек (Сипайлово)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Маршала Жукова, 29</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#f39c12;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Батарейки и аккумуляторы</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Бокс для сбора батареек на территории комплекса</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=56.058745%2C54.771746%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://yandex.ru" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
+                popup_8259dfaf4352fa01dace9c3215fb2e23.setContent(html_249c94965172b8b0d64dd76d2c372dce);
             
         
 
-        marker_08b9dd93ed7f904bce74ed14b28f0047.bindPopup(popup_eb71bbde509f9e347e6d4c523fd17926)
+        marker_5f22cb95ddacabcf6fafbcf05c7d275c.bindPopup(popup_8259dfaf4352fa01dace9c3215fb2e23)
         ;
 
         
     
     
-            marker_08b9dd93ed7f904bce74ed14b28f0047.bindTooltip(
+            marker_5f22cb95ddacabcf6fafbcf05c7d275c.bindTooltip(
                 `<div>
                      Пункт приёма батареек (Сипайлово)
                  </div>`,
@@ -936,7 +942,7 @@
         
     
                 {
-                    const element = marker_08b9dd93ed7f904bce74ed14b28f0047.getElement();
+                    const element = marker_5f22cb95ddacabcf6fafbcf05c7d275c.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -944,17 +950,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_08b9dd93ed7f904bce74ed14b28f0047.setIcon(icon_d029230d60305f47305c836d87d8ee04);
+                marker_5f22cb95ddacabcf6fafbcf05c7d275c.setIcon(icon_e8124db239d91a87a566f30e3a9ec1af);
             
     
-            var marker_1c3e36b89dd9fcdde6c163ddcbf0cd57 = L.marker(
+            var marker_88c0857d57401177503226dc084d31e1 = L.marker(
                 [54.738838, 55.955143],
                 {
 }
-            ).addTo(map_a3f0edd557536c4171887bb3cb5228ef);
+            ).addTo(map_a0d9faffa423fbdcd2c8266fe5f97377);
         
     
-            var icon_2102e63ad1249595297e690c9f934598 = L.AwesomeMarkers.icon(
+            var icon_2efb5f0570438f55b63b2db9275797f8 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "orange",
   "iconColor": "white",
@@ -965,24 +971,24 @@
             );
         
     
-        var popup_2596fbe3d0a90b0c700cf1514a1ba9a2 = L.popup({
+        var popup_a78bbea067ee5bdc04cb068a9b27c9af = L.popup({
   "maxWidth": 285,
 });
 
         
             
-                var html_e08eb24adfa3a47e07da0e2a9d2add2d = $(`<div id="html_e08eb24adfa3a47e07da0e2a9d2add2d" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Агентство недвижимости «САН» (экобокс)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Ленина, 104</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#f39c12;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Батарейки и аккумуляторы</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Внутренний контейнер для приёма батареек от населения</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.955143%2C54.738838%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://kudagradusnik.ru" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
-                popup_2596fbe3d0a90b0c700cf1514a1ba9a2.setContent(html_e08eb24adfa3a47e07da0e2a9d2add2d);
+                var html_eb2fd2f36078908416fbe271bfefb6bf = $(`<div id="html_eb2fd2f36078908416fbe271bfefb6bf" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Агентство недвижимости «САН» (экобокс)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Ленина, 104</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#f39c12;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Батарейки и аккумуляторы</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Внутренний контейнер для приёма батареек от населения</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.955143%2C54.738838%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://kudagradusnik.ru" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
+                popup_a78bbea067ee5bdc04cb068a9b27c9af.setContent(html_eb2fd2f36078908416fbe271bfefb6bf);
             
         
 
-        marker_1c3e36b89dd9fcdde6c163ddcbf0cd57.bindPopup(popup_2596fbe3d0a90b0c700cf1514a1ba9a2)
+        marker_88c0857d57401177503226dc084d31e1.bindPopup(popup_a78bbea067ee5bdc04cb068a9b27c9af)
         ;
 
         
     
     
-            marker_1c3e36b89dd9fcdde6c163ddcbf0cd57.bindTooltip(
+            marker_88c0857d57401177503226dc084d31e1.bindTooltip(
                 `<div>
                      Агентство недвижимости «САН» (экобокс)
                  </div>`,
@@ -993,7 +999,7 @@
         
     
                 {
-                    const element = marker_1c3e36b89dd9fcdde6c163ddcbf0cd57.getElement();
+                    const element = marker_88c0857d57401177503226dc084d31e1.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -1001,17 +1007,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_1c3e36b89dd9fcdde6c163ddcbf0cd57.setIcon(icon_2102e63ad1249595297e690c9f934598);
+                marker_88c0857d57401177503226dc084d31e1.setIcon(icon_2efb5f0570438f55b63b2db9275797f8);
             
     
-            var marker_15370faca2c2dc581db414b12ef4c559 = L.marker(
+            var marker_833bae827ce5dcc43759a35fc39265cc = L.marker(
                 [54.727765, 55.968204],
                 {
 }
-            ).addTo(map_a3f0edd557536c4171887bb3cb5228ef);
+            ).addTo(map_a0d9faffa423fbdcd2c8266fe5f97377);
         
     
-            var icon_5e9927c05d9af823012aaed8f95c82f3 = L.AwesomeMarkers.icon(
+            var icon_3ba7993de2ecf00e44014d6d6fc9bac2 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "blue",
   "iconColor": "white",
@@ -1022,24 +1028,24 @@
             );
         
     
-        var popup_b738b7a6eb151add908fe3f54628b07b = L.popup({
+        var popup_bdcc113ba39edb40e82c05f9935687b6 = L.popup({
   "maxWidth": 285,
 });
 
         
             
-                var html_d9498353f58db9820c14707e053991d3 = $(`<div id="html_d9498353f58db9820c14707e053991d3" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Сервисный центр «Доброделов»</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Кирова, 52</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#2980b9;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Старые телефоны и техника</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Приём старой цифровой и бытовой техники на утилизацию и запчасти</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.968204%2C54.727765%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://punktinfo.ru" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
-                popup_b738b7a6eb151add908fe3f54628b07b.setContent(html_d9498353f58db9820c14707e053991d3);
+                var html_f00eab6f5f454a1aa1fecab0cfc9f44f = $(`<div id="html_f00eab6f5f454a1aa1fecab0cfc9f44f" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Сервисный центр «Доброделов»</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Кирова, 52</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#2980b9;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Старые телефоны и техника</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Приём старой цифровой и бытовой техники на утилизацию и запчасти</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.968204%2C54.727765%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://punktinfo.ru" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
+                popup_bdcc113ba39edb40e82c05f9935687b6.setContent(html_f00eab6f5f454a1aa1fecab0cfc9f44f);
             
         
 
-        marker_15370faca2c2dc581db414b12ef4c559.bindPopup(popup_b738b7a6eb151add908fe3f54628b07b)
+        marker_833bae827ce5dcc43759a35fc39265cc.bindPopup(popup_bdcc113ba39edb40e82c05f9935687b6)
         ;
 
         
     
     
-            marker_15370faca2c2dc581db414b12ef4c559.bindTooltip(
+            marker_833bae827ce5dcc43759a35fc39265cc.bindTooltip(
                 `<div>
                      Сервисный центр «Доброделов»
                  </div>`,
@@ -1050,7 +1056,7 @@
         
     
                 {
-                    const element = marker_15370faca2c2dc581db414b12ef4c559.getElement();
+                    const element = marker_833bae827ce5dcc43759a35fc39265cc.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -1058,17 +1064,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_15370faca2c2dc581db414b12ef4c559.setIcon(icon_5e9927c05d9af823012aaed8f95c82f3);
+                marker_833bae827ce5dcc43759a35fc39265cc.setIcon(icon_3ba7993de2ecf00e44014d6d6fc9bac2);
             
     
-            var marker_a71439925a7e3c7ca73dfaf70174593f = L.marker(
+            var marker_8248b8fc1e3ea5a91a69d02bd9a1d979 = L.marker(
                 [54.712399, 55.994758],
                 {
 }
-            ).addTo(map_a3f0edd557536c4171887bb3cb5228ef);
+            ).addTo(map_a0d9faffa423fbdcd2c8266fe5f97377);
         
     
-            var icon_01ad5e3367837876099c3a1911d0a247 = L.AwesomeMarkers.icon(
+            var icon_c7acc928de4a1fe77b60fa1d5372049c = L.AwesomeMarkers.icon(
                 {
   "markerColor": "blue",
   "iconColor": "white",
@@ -1079,24 +1085,24 @@
             );
         
     
-        var popup_96b2f12cf0bd95b5d7d5e9709f910f5a = L.popup({
+        var popup_55421fb2cf0865d01f522454fcb1b857 = L.popup({
   "maxWidth": 285,
 });
 
         
             
-                var html_5d8a89f0e94e5001f020186e4ddd3ec4 = $(`<div id="html_5d8a89f0e94e5001f020186e4ddd3ec4" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Пункт приёма телефонов «102skupka»</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Менделеева, 118</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#2980b9;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Старые телефоны и техника</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Приём б/у и неисправных мобильных телефонов, смартфонов и гаджетов</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.994758%2C54.712399%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://nashaspravka.ru" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
-                popup_96b2f12cf0bd95b5d7d5e9709f910f5a.setContent(html_5d8a89f0e94e5001f020186e4ddd3ec4);
+                var html_8f593ab2e92cd771d1b5dfd848829332 = $(`<div id="html_8f593ab2e92cd771d1b5dfd848829332" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Пункт приёма телефонов «102skupka»</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Менделеева, 118</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#2980b9;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Старые телефоны и техника</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Приём б/у и неисправных мобильных телефонов, смартфонов и гаджетов</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.994758%2C54.712399%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://nashaspravka.ru" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
+                popup_55421fb2cf0865d01f522454fcb1b857.setContent(html_8f593ab2e92cd771d1b5dfd848829332);
             
         
 
-        marker_a71439925a7e3c7ca73dfaf70174593f.bindPopup(popup_96b2f12cf0bd95b5d7d5e9709f910f5a)
+        marker_8248b8fc1e3ea5a91a69d02bd9a1d979.bindPopup(popup_55421fb2cf0865d01f522454fcb1b857)
         ;
 
         
     
     
-            marker_a71439925a7e3c7ca73dfaf70174593f.bindTooltip(
+            marker_8248b8fc1e3ea5a91a69d02bd9a1d979.bindTooltip(
                 `<div>
                      Пункт приёма телефонов «102skupka»
                  </div>`,
@@ -1107,7 +1113,7 @@
         
     
                 {
-                    const element = marker_a71439925a7e3c7ca73dfaf70174593f.getElement();
+                    const element = marker_8248b8fc1e3ea5a91a69d02bd9a1d979.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -1115,17 +1121,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_a71439925a7e3c7ca73dfaf70174593f.setIcon(icon_01ad5e3367837876099c3a1911d0a247);
+                marker_8248b8fc1e3ea5a91a69d02bd9a1d979.setIcon(icon_c7acc928de4a1fe77b60fa1d5372049c);
             
     
-            var marker_c8530ccf2335a5424f6595b91dae8982 = L.marker(
+            var marker_b2e752eebde46ef620c598f3ab8c79db = L.marker(
                 [54.736452, 55.960937],
                 {
 }
-            ).addTo(map_a3f0edd557536c4171887bb3cb5228ef);
+            ).addTo(map_a0d9faffa423fbdcd2c8266fe5f97377);
         
     
-            var icon_b4b5dbacd48fd242c61af920b1c3134a = L.AwesomeMarkers.icon(
+            var icon_1be8afede313472b5d736c82a5b9ba7c = L.AwesomeMarkers.icon(
                 {
   "markerColor": "green",
   "iconColor": "white",
@@ -1136,24 +1142,24 @@
             );
         
     
-        var popup_324bc715260b224ebc4377f7efe6edbb = L.popup({
+        var popup_65ca8693729239fa97abb97748059540 = L.popup({
   "maxWidth": 285,
 });
 
         
             
-                var html_ffc604edaf980c3f025b80d70e54e87b = $(`<div id="html_ffc604edaf980c3f025b80d70e54e87b" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Пункт приёма вторсырья «Чистый город» (Центр)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. 50-летия Октября, 5/1</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#27ae60;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Вторсырьё (бумага, пластик, стекло)</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Принимают макулатуру, картон, ПЭТ-бутылки, плёнку и стеклобой</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.960937%2C54.736452%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://chgorod.ru" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
-                popup_324bc715260b224ebc4377f7efe6edbb.setContent(html_ffc604edaf980c3f025b80d70e54e87b);
+                var html_c257b122bdf03cc79508d44ab13994a1 = $(`<div id="html_c257b122bdf03cc79508d44ab13994a1" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Пункт приёма вторсырья «Чистый город» (Центр)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. 50-летия Октября, 5/1</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#27ae60;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Вторсырьё (бумага, пластик, стекло)</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Принимают макулатуру, картон, ПЭТ-бутылки, плёнку и стеклобой</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.960937%2C54.736452%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://chgorod.ru" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
+                popup_65ca8693729239fa97abb97748059540.setContent(html_c257b122bdf03cc79508d44ab13994a1);
             
         
 
-        marker_c8530ccf2335a5424f6595b91dae8982.bindPopup(popup_324bc715260b224ebc4377f7efe6edbb)
+        marker_b2e752eebde46ef620c598f3ab8c79db.bindPopup(popup_65ca8693729239fa97abb97748059540)
         ;
 
         
     
     
-            marker_c8530ccf2335a5424f6595b91dae8982.bindTooltip(
+            marker_b2e752eebde46ef620c598f3ab8c79db.bindTooltip(
                 `<div>
                      Пункт приёма вторсырья «Чистый город» (Центр)
                  </div>`,
@@ -1164,7 +1170,7 @@
         
     
                 {
-                    const element = marker_c8530ccf2335a5424f6595b91dae8982.getElement();
+                    const element = marker_b2e752eebde46ef620c598f3ab8c79db.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -1172,17 +1178,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_c8530ccf2335a5424f6595b91dae8982.setIcon(icon_b4b5dbacd48fd242c61af920b1c3134a);
+                marker_b2e752eebde46ef620c598f3ab8c79db.setIcon(icon_1be8afede313472b5d736c82a5b9ba7c);
             
     
-            var marker_24ddb0bfc9ccc6a5a6d0ccfc93d86f4b = L.marker(
+            var marker_3fa879e16a385286312013d321be5724 = L.marker(
                 [54.744653, 55.990213],
                 {
 }
-            ).addTo(map_a3f0edd557536c4171887bb3cb5228ef);
+            ).addTo(map_a0d9faffa423fbdcd2c8266fe5f97377);
         
     
-            var icon_30e83ab4a12bf79529699c743aab457d = L.AwesomeMarkers.icon(
+            var icon_4d616f4e0dbd66128d13a78e19b38ead = L.AwesomeMarkers.icon(
                 {
   "markerColor": "green",
   "iconColor": "white",
@@ -1193,24 +1199,24 @@
             );
         
     
-        var popup_a12d31a5cb819e0051732600bd7e5a37 = L.popup({
+        var popup_f9bb5bb56af1ced5965d354b1acb7b88 = L.popup({
   "maxWidth": 285,
 });
 
         
             
-                var html_0291c2b6c182252d0985107f234d2220 = $(`<div id="html_0291c2b6c182252d0985107f234d2220" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Пункт приёма вторсырья «Чистый город» (Галле)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, проспект Октября, 15</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#27ae60;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Вторсырьё (бумага, пластик, стекло)</span><span style="display:inline-block;background:#f39c12;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Батарейки и аккумуляторы</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Приём макулатуры, пластика, стеклотары и отработанных батареек</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.990213%2C54.744653%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://chgorod.ru" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
-                popup_a12d31a5cb819e0051732600bd7e5a37.setContent(html_0291c2b6c182252d0985107f234d2220);
+                var html_d3fc102c6772921f7b0ec78a79c51657 = $(`<div id="html_d3fc102c6772921f7b0ec78a79c51657" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Пункт приёма вторсырья «Чистый город» (Галле)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, проспект Октября, 15</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#27ae60;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Вторсырьё (бумага, пластик, стекло)</span><span style="display:inline-block;background:#f39c12;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Батарейки и аккумуляторы</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Приём макулатуры, пластика, стеклотары и отработанных батареек</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.990213%2C54.744653%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://chgorod.ru" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
+                popup_f9bb5bb56af1ced5965d354b1acb7b88.setContent(html_d3fc102c6772921f7b0ec78a79c51657);
             
         
 
-        marker_24ddb0bfc9ccc6a5a6d0ccfc93d86f4b.bindPopup(popup_a12d31a5cb819e0051732600bd7e5a37)
+        marker_3fa879e16a385286312013d321be5724.bindPopup(popup_f9bb5bb56af1ced5965d354b1acb7b88)
         ;
 
         
     
     
-            marker_24ddb0bfc9ccc6a5a6d0ccfc93d86f4b.bindTooltip(
+            marker_3fa879e16a385286312013d321be5724.bindTooltip(
                 `<div>
                      Пункт приёма вторсырья «Чистый город» (Галле)
                  </div>`,
@@ -1221,7 +1227,7 @@
         
     
                 {
-                    const element = marker_24ddb0bfc9ccc6a5a6d0ccfc93d86f4b.getElement();
+                    const element = marker_3fa879e16a385286312013d321be5724.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -1229,17 +1235,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_24ddb0bfc9ccc6a5a6d0ccfc93d86f4b.setIcon(icon_30e83ab4a12bf79529699c743aab457d);
+                marker_3fa879e16a385286312013d321be5724.setIcon(icon_4d616f4e0dbd66128d13a78e19b38ead);
             
     
-            var marker_630a4800ad97df2c6c6dbe5f0db6532c = L.marker(
+            var marker_9fda09811bc40c4b5ae7724d0138003c = L.marker(
                 [54.748083, 55.968806],
                 {
 }
-            ).addTo(map_a3f0edd557536c4171887bb3cb5228ef);
+            ).addTo(map_a0d9faffa423fbdcd2c8266fe5f97377);
         
     
-            var icon_f1c114f76a54eb43eff1a25556717444 = L.AwesomeMarkers.icon(
+            var icon_a67a8ca8418ece01916715a566dc7c48 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "green",
   "iconColor": "white",
@@ -1250,24 +1256,24 @@
             );
         
     
-        var popup_3451fa2f084417a52b6eac200dd9a047 = L.popup({
+        var popup_9569a8f5bda3f8f7ee75b53515fd9ded = L.popup({
   "maxWidth": 285,
 });
 
         
             
-                var html_bf21c83938e49c93252bf2f78fab9a44 = $(`<div id="html_bf21c83938e49c93252bf2f78fab9a44" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Пункт приёма вторсырья «Чистый город» (Собинова)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Собинова, 20</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#27ae60;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Вторсырьё (бумага, пластик, стекло)</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Приём макулатуры, пластика и стеклобоя за вознаграждение</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.968806%2C54.748083%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://chgorod.ru" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
-                popup_3451fa2f084417a52b6eac200dd9a047.setContent(html_bf21c83938e49c93252bf2f78fab9a44);
+                var html_392cd33770af0d1c4cbb58ff445aa1f0 = $(`<div id="html_392cd33770af0d1c4cbb58ff445aa1f0" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Пункт приёма вторсырья «Чистый город» (Собинова)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Собинова, 20</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#27ae60;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Вторсырьё (бумага, пластик, стекло)</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Приём макулатуры, пластика и стеклобоя за вознаграждение</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.968806%2C54.748083%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://chgorod.ru" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
+                popup_9569a8f5bda3f8f7ee75b53515fd9ded.setContent(html_392cd33770af0d1c4cbb58ff445aa1f0);
             
         
 
-        marker_630a4800ad97df2c6c6dbe5f0db6532c.bindPopup(popup_3451fa2f084417a52b6eac200dd9a047)
+        marker_9fda09811bc40c4b5ae7724d0138003c.bindPopup(popup_9569a8f5bda3f8f7ee75b53515fd9ded)
         ;
 
         
     
     
-            marker_630a4800ad97df2c6c6dbe5f0db6532c.bindTooltip(
+            marker_9fda09811bc40c4b5ae7724d0138003c.bindTooltip(
                 `<div>
                      Пункт приёма вторсырья «Чистый город» (Собинова)
                  </div>`,
@@ -1278,7 +1284,7 @@
         
     
                 {
-                    const element = marker_630a4800ad97df2c6c6dbe5f0db6532c.getElement();
+                    const element = marker_9fda09811bc40c4b5ae7724d0138003c.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -1286,17 +1292,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_630a4800ad97df2c6c6dbe5f0db6532c.setIcon(icon_f1c114f76a54eb43eff1a25556717444);
+                marker_9fda09811bc40c4b5ae7724d0138003c.setIcon(icon_a67a8ca8418ece01916715a566dc7c48);
             
     
-            var marker_45ab0352fc3a8b9c86b346ae855f6f1f = L.marker(
+            var marker_ed29b294c96d3bc3fc4c555ed375260a = L.marker(
                 [54.837374, 56.091786],
                 {
 }
-            ).addTo(map_a3f0edd557536c4171887bb3cb5228ef);
+            ).addTo(map_a0d9faffa423fbdcd2c8266fe5f97377);
         
     
-            var icon_853d3db7ed856522d0c6f8e8513f75ca = L.AwesomeMarkers.icon(
+            var icon_fd5a456f784119002a59bd35a728fc6f = L.AwesomeMarkers.icon(
                 {
   "markerColor": "green",
   "iconColor": "white",
@@ -1307,24 +1313,24 @@
             );
         
     
-        var popup_fc1f52eb9b8e62411bed04a9f5811601 = L.popup({
+        var popup_1203b169b8311f8d09c1585204a5d179 = L.popup({
   "maxWidth": 285,
 });
 
         
             
-                var html_b08d9925928e6c36653c527f8059591b = $(`<div id="html_b08d9925928e6c36653c527f8059591b" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Пункт приёма вторсырья «Чистый город» (Черниковка)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Ульяновых, 83</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#27ae60;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Вторсырьё (бумага, пластик, стекло)</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Приём картона, бумаги, ПЭТ-тары и пластика</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=56.091786%2C54.837374%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://chgorod.ru" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
-                popup_fc1f52eb9b8e62411bed04a9f5811601.setContent(html_b08d9925928e6c36653c527f8059591b);
+                var html_d30abd96b32b520a13cdfb17ef8c7498 = $(`<div id="html_d30abd96b32b520a13cdfb17ef8c7498" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Пункт приёма вторсырья «Чистый город» (Черниковка)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Ульяновых, 83</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#27ae60;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Вторсырьё (бумага, пластик, стекло)</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Приём картона, бумаги, ПЭТ-тары и пластика</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=56.091786%2C54.837374%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://chgorod.ru" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
+                popup_1203b169b8311f8d09c1585204a5d179.setContent(html_d30abd96b32b520a13cdfb17ef8c7498);
             
         
 
-        marker_45ab0352fc3a8b9c86b346ae855f6f1f.bindPopup(popup_fc1f52eb9b8e62411bed04a9f5811601)
+        marker_ed29b294c96d3bc3fc4c555ed375260a.bindPopup(popup_1203b169b8311f8d09c1585204a5d179)
         ;
 
         
     
     
-            marker_45ab0352fc3a8b9c86b346ae855f6f1f.bindTooltip(
+            marker_ed29b294c96d3bc3fc4c555ed375260a.bindTooltip(
                 `<div>
                      Пункт приёма вторсырья «Чистый город» (Черниковка)
                  </div>`,
@@ -1335,7 +1341,7 @@
         
     
                 {
-                    const element = marker_45ab0352fc3a8b9c86b346ae855f6f1f.getElement();
+                    const element = marker_ed29b294c96d3bc3fc4c555ed375260a.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -1343,17 +1349,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_45ab0352fc3a8b9c86b346ae855f6f1f.setIcon(icon_853d3db7ed856522d0c6f8e8513f75ca);
+                marker_ed29b294c96d3bc3fc4c555ed375260a.setIcon(icon_fd5a456f784119002a59bd35a728fc6f);
             
     
-            var marker_717b60098094d3cf3e1c83d5dd625b0b = L.marker(
+            var marker_77c96d1956456490d20e518c75af8226 = L.marker(
                 [54.73404, 55.958008],
                 {
 }
-            ).addTo(map_a3f0edd557536c4171887bb3cb5228ef);
+            ).addTo(map_a0d9faffa423fbdcd2c8266fe5f97377);
         
     
-            var icon_a89306ae282db0c7b53decbd76a88136 = L.AwesomeMarkers.icon(
+            var icon_7d68e7e0f656db5911e7dcc042cf09cf = L.AwesomeMarkers.icon(
                 {
   "markerColor": "purple",
   "iconColor": "white",
@@ -1364,24 +1370,24 @@
             );
         
     
-        var popup_f56ab4de870269384e7e14df560e1410 = L.popup({
+        var popup_b0ef8dbb16175bc24b3421b881389b7d = L.popup({
   "maxWidth": 285,
 });
 
         
             
-                var html_ff0a861e88eb16f35b2bbb5d054c4209 = $(`<div id="html_ff0a861e88eb16f35b2bbb5d054c4209" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Своп-маркет «Давай меняться!»</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Цюрупы, 102</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#8e44ad;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Обмен вещами и своп-маркеты</span><span style="display:inline-block;background:#27ae60;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Вторсырьё (бумага, пластик, стекло)</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Обмен одеждой и вещами (система свопов), приём вещей в дар и текстиля на переработку. Пн–Пт 11:00–20:00, Сб 11:00–19:00</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.958008%2C54.73404%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://vk.ru" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
-                popup_f56ab4de870269384e7e14df560e1410.setContent(html_ff0a861e88eb16f35b2bbb5d054c4209);
+                var html_c8671e295c0c24f84aba9d5556d37565 = $(`<div id="html_c8671e295c0c24f84aba9d5556d37565" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Своп-маркет «Давай меняться!»</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Цюрупы, 102</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#8e44ad;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Обмен вещами и своп-маркеты</span><span style="display:inline-block;background:#27ae60;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Вторсырьё (бумага, пластик, стекло)</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Обмен одеждой и вещами (система свопов), приём вещей в дар и текстиля на переработку. Пн–Пт 11:00–20:00, Сб 11:00–19:00</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.958008%2C54.73404%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://vk.ru" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
+                popup_b0ef8dbb16175bc24b3421b881389b7d.setContent(html_c8671e295c0c24f84aba9d5556d37565);
             
         
 
-        marker_717b60098094d3cf3e1c83d5dd625b0b.bindPopup(popup_f56ab4de870269384e7e14df560e1410)
+        marker_77c96d1956456490d20e518c75af8226.bindPopup(popup_b0ef8dbb16175bc24b3421b881389b7d)
         ;
 
         
     
     
-            marker_717b60098094d3cf3e1c83d5dd625b0b.bindTooltip(
+            marker_77c96d1956456490d20e518c75af8226.bindTooltip(
                 `<div>
                      Своп-маркет «Давай меняться!»
                  </div>`,
@@ -1392,7 +1398,7 @@
         
     
                 {
-                    const element = marker_717b60098094d3cf3e1c83d5dd625b0b.getElement();
+                    const element = marker_77c96d1956456490d20e518c75af8226.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -1400,17 +1406,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_717b60098094d3cf3e1c83d5dd625b0b.setIcon(icon_a89306ae282db0c7b53decbd76a88136);
+                marker_77c96d1956456490d20e518c75af8226.setIcon(icon_7d68e7e0f656db5911e7dcc042cf09cf);
             
     
-            var marker_8c25e1e6afbc7dda3aac5af327bd5044 = L.marker(
+            var marker_24e289ba02885f1f59a6ddc89ff582c3 = L.marker(
                 [54.81874, 56.125643],
                 {
 }
-            ).addTo(map_a3f0edd557536c4171887bb3cb5228ef);
+            ).addTo(map_a0d9faffa423fbdcd2c8266fe5f97377);
         
     
-            var icon_63907eeb9047693d3124278c1c6e13a5 = L.AwesomeMarkers.icon(
+            var icon_f9b69f925d2642d78bd80e1ebf6ebc90 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "cadetblue",
   "iconColor": "white",
@@ -1421,24 +1427,24 @@
             );
         
     
-        var popup_a11941cfc2d6c5b3766fe7bea751c643 = L.popup({
+        var popup_35570cb9335134fa2d70263524daf97f = L.popup({
   "maxWidth": 285,
 });
 
         
             
-                var html_4801b5a8e6b1abff054793c1a4c7d914 = $(`<div id="html_4801b5a8e6b1abff054793c1a4c7d914" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Станция контроля загрязнения атмосферы (АСКЗА ГБУ РБ УГАК)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Вологодская, 79</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#4c6ef5;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Учёт ресурсов и экомониторинг</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Автоматизированная станция экологического мониторинга и учёта состояния воздуха в Орджоникидзевском районе</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=56.125643%2C54.81874%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://bashkortostan.ru" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
-                popup_a11941cfc2d6c5b3766fe7bea751c643.setContent(html_4801b5a8e6b1abff054793c1a4c7d914);
+                var html_a3777c5b140fae19277ad0445d550bda = $(`<div id="html_a3777c5b140fae19277ad0445d550bda" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Станция контроля загрязнения атмосферы (АСКЗА ГБУ РБ УГАК)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Вологодская, 79</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#4c6ef5;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Учёт ресурсов и экомониторинг</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Автоматизированная станция экологического мониторинга и учёта состояния воздуха в Орджоникидзевском районе</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=56.125643%2C54.81874%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://bashkortostan.ru" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
+                popup_35570cb9335134fa2d70263524daf97f.setContent(html_a3777c5b140fae19277ad0445d550bda);
             
         
 
-        marker_8c25e1e6afbc7dda3aac5af327bd5044.bindPopup(popup_a11941cfc2d6c5b3766fe7bea751c643)
+        marker_24e289ba02885f1f59a6ddc89ff582c3.bindPopup(popup_35570cb9335134fa2d70263524daf97f)
         ;
 
         
     
     
-            marker_8c25e1e6afbc7dda3aac5af327bd5044.bindTooltip(
+            marker_24e289ba02885f1f59a6ddc89ff582c3.bindTooltip(
                 `<div>
                      Станция контроля загрязнения атмосферы (АСКЗА ГБУ РБ УГАК)
                  </div>`,
@@ -1449,7 +1455,7 @@
         
     
                 {
-                    const element = marker_8c25e1e6afbc7dda3aac5af327bd5044.getElement();
+                    const element = marker_24e289ba02885f1f59a6ddc89ff582c3.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -1457,17 +1463,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_8c25e1e6afbc7dda3aac5af327bd5044.setIcon(icon_63907eeb9047693d3124278c1c6e13a5);
+                marker_24e289ba02885f1f59a6ddc89ff582c3.setIcon(icon_f9b69f925d2642d78bd80e1ebf6ebc90);
             
     
-            var marker_f84719d8a91ab027654630d368141a32 = L.marker(
+            var marker_f64784d931f83b486418a11e54406a96 = L.marker(
                 [54.696174, 55.971519],
                 {
 }
-            ).addTo(map_a3f0edd557536c4171887bb3cb5228ef);
+            ).addTo(map_a0d9faffa423fbdcd2c8266fe5f97377);
         
     
-            var icon_bf2d4d36aae31ca72c9176d46ecedd5c = L.AwesomeMarkers.icon(
+            var icon_6eefe8bb6843aa6aa62c145a39396a9e = L.AwesomeMarkers.icon(
                 {
   "markerColor": "orange",
   "iconColor": "white",
@@ -1478,24 +1484,24 @@
             );
         
     
-        var popup_67a5180d605ff863859c4da9dc488489 = L.popup({
+        var popup_8eaafd9a1e05814647cc86d71d92cd43 = L.popup({
   "maxWidth": 285,
 });
 
         
             
-                var html_0bf897419e2d827d5823fd8030e2dd61 = $(`<div id="html_0bf897419e2d827d5823fd8030e2dd61" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">GP — «Лента» (Бельская)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Бельская, 70</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#f39c12;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Батарейки и аккумуляторы</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Контейнер для использованных бытовых батареек на парковке гипермаркета. Метка у здания.</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.971519%2C54.696174%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://gpbatteries.ru/utilization/" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
-                popup_67a5180d605ff863859c4da9dc488489.setContent(html_0bf897419e2d827d5823fd8030e2dd61);
+                var html_54ff559aaeb1a91b3a34b817c0fd5b8f = $(`<div id="html_54ff559aaeb1a91b3a34b817c0fd5b8f" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">GP — «Лента» (Бельская)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Бельская, 70</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#f39c12;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Батарейки и аккумуляторы</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Контейнер для использованных бытовых батареек на парковке гипермаркета. Метка у здания.</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.971519%2C54.696174%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://gpbatteries.ru/utilization/" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
+                popup_8eaafd9a1e05814647cc86d71d92cd43.setContent(html_54ff559aaeb1a91b3a34b817c0fd5b8f);
             
         
 
-        marker_f84719d8a91ab027654630d368141a32.bindPopup(popup_67a5180d605ff863859c4da9dc488489)
+        marker_f64784d931f83b486418a11e54406a96.bindPopup(popup_8eaafd9a1e05814647cc86d71d92cd43)
         ;
 
         
     
     
-            marker_f84719d8a91ab027654630d368141a32.bindTooltip(
+            marker_f64784d931f83b486418a11e54406a96.bindTooltip(
                 `<div>
                      GP — «Лента» (Бельская)
                  </div>`,
@@ -1506,7 +1512,7 @@
         
     
                 {
-                    const element = marker_f84719d8a91ab027654630d368141a32.getElement();
+                    const element = marker_f64784d931f83b486418a11e54406a96.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -1514,17 +1520,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_f84719d8a91ab027654630d368141a32.setIcon(icon_bf2d4d36aae31ca72c9176d46ecedd5c);
+                marker_f64784d931f83b486418a11e54406a96.setIcon(icon_6eefe8bb6843aa6aa62c145a39396a9e);
             
     
-            var marker_930f1a03f95efa22230a9e87e0bdf2b5 = L.marker(
+            var marker_b83babe82a3c138c4a63b642a004221b = L.marker(
                 [54.7829, 56.0319],
                 {
 }
-            ).addTo(map_a3f0edd557536c4171887bb3cb5228ef);
+            ).addTo(map_a0d9faffa423fbdcd2c8266fe5f97377);
         
     
-            var icon_427f9775a3280c6cce144024d020b32f = L.AwesomeMarkers.icon(
+            var icon_91fd9118019f2d9e2bc5412acc3b6762 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "orange",
   "iconColor": "white",
@@ -1535,24 +1541,24 @@
             );
         
     
-        var popup_4df93dd0b4dc58020b5eb80d7910694e = L.popup({
+        var popup_feedfadf8293f197c6cbaaea9dc475a3 = L.popup({
   "maxWidth": 285,
 });
 
         
             
-                var html_06af467da7f11fb72723fb92610a5170 = $(`<div id="html_06af467da7f11fb72723fb92610a5170" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">GP — «Перекрёсток» (проспект Октября)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, просп. Октября, 107А</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#f39c12;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Батарейки и аккумуляторы</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Контейнер GP для использованных бытовых батареек. Метка у здания.</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=56.0319%2C54.7829%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://gpbatteries.ru/utilization/" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
-                popup_4df93dd0b4dc58020b5eb80d7910694e.setContent(html_06af467da7f11fb72723fb92610a5170);
+                var html_e517842faa7da8ee672e8ddd77edf37b = $(`<div id="html_e517842faa7da8ee672e8ddd77edf37b" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">GP — «Перекрёсток» (проспект Октября)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, просп. Октября, 107А</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#f39c12;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Батарейки и аккумуляторы</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Контейнер GP для использованных бытовых батареек. Метка у здания.</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=56.0319%2C54.7829%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://gpbatteries.ru/utilization/" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
+                popup_feedfadf8293f197c6cbaaea9dc475a3.setContent(html_e517842faa7da8ee672e8ddd77edf37b);
             
         
 
-        marker_930f1a03f95efa22230a9e87e0bdf2b5.bindPopup(popup_4df93dd0b4dc58020b5eb80d7910694e)
+        marker_b83babe82a3c138c4a63b642a004221b.bindPopup(popup_feedfadf8293f197c6cbaaea9dc475a3)
         ;
 
         
     
     
-            marker_930f1a03f95efa22230a9e87e0bdf2b5.bindTooltip(
+            marker_b83babe82a3c138c4a63b642a004221b.bindTooltip(
                 `<div>
                      GP — «Перекрёсток» (проспект Октября)
                  </div>`,
@@ -1563,7 +1569,7 @@
         
     
                 {
-                    const element = marker_930f1a03f95efa22230a9e87e0bdf2b5.getElement();
+                    const element = marker_b83babe82a3c138c4a63b642a004221b.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -1571,17 +1577,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_930f1a03f95efa22230a9e87e0bdf2b5.setIcon(icon_427f9775a3280c6cce144024d020b32f);
+                marker_b83babe82a3c138c4a63b642a004221b.setIcon(icon_91fd9118019f2d9e2bc5412acc3b6762);
             
     
-            var marker_fd0961bb61f13a2133e6e267e2046067 = L.marker(
+            var marker_2a642c4179b9e60578cd467267971494 = L.marker(
                 [54.724371, 55.944543],
                 {
 }
-            ).addTo(map_a3f0edd557536c4171887bb3cb5228ef);
+            ).addTo(map_a0d9faffa423fbdcd2c8266fe5f97377);
         
     
-            var icon_ba8a95e95d3a8dba284b45c161f59f14 = L.AwesomeMarkers.icon(
+            var icon_ee0bd924bc0d3de263a45299d0a4e025 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "orange",
   "iconColor": "white",
@@ -1592,24 +1598,24 @@
             );
         
     
-        var popup_5a41518c3957ecc88468984a5ee4fc80 = L.popup({
+        var popup_b8ae4170b8d835227270e2fe04216a1b = L.popup({
   "maxWidth": 285,
 });
 
         
             
-                var html_083b3ba1f67a8662fc408ec61f986f51 = $(`<div id="html_083b3ba1f67a8662fc408ec61f986f51" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">GP — «Перекрёсток» (Гостиный Двор)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, Верхнеторговая пл., 1</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#f39c12;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Батарейки и аккумуляторы</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Контейнер GP для использованных бытовых батареек в ТЦ «Гостиный Двор». Метка у здания.</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.944543%2C54.724371%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://gpbatteries.ru/utilization/" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
-                popup_5a41518c3957ecc88468984a5ee4fc80.setContent(html_083b3ba1f67a8662fc408ec61f986f51);
+                var html_6434f028be1da307c357d53a49c045b2 = $(`<div id="html_6434f028be1da307c357d53a49c045b2" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">GP — «Перекрёсток» (Гостиный Двор)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, Верхнеторговая пл., 1</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#f39c12;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Батарейки и аккумуляторы</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Контейнер GP для использованных бытовых батареек в ТЦ «Гостиный Двор». Метка у здания.</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.944543%2C54.724371%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://gpbatteries.ru/utilization/" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
+                popup_b8ae4170b8d835227270e2fe04216a1b.setContent(html_6434f028be1da307c357d53a49c045b2);
             
         
 
-        marker_fd0961bb61f13a2133e6e267e2046067.bindPopup(popup_5a41518c3957ecc88468984a5ee4fc80)
+        marker_2a642c4179b9e60578cd467267971494.bindPopup(popup_b8ae4170b8d835227270e2fe04216a1b)
         ;
 
         
     
     
-            marker_fd0961bb61f13a2133e6e267e2046067.bindTooltip(
+            marker_2a642c4179b9e60578cd467267971494.bindTooltip(
                 `<div>
                      GP — «Перекрёсток» (Гостиный Двор)
                  </div>`,
@@ -1620,7 +1626,7 @@
         
     
                 {
-                    const element = marker_fd0961bb61f13a2133e6e267e2046067.getElement();
+                    const element = marker_2a642c4179b9e60578cd467267971494.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -1628,17 +1634,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_fd0961bb61f13a2133e6e267e2046067.setIcon(icon_ba8a95e95d3a8dba284b45c161f59f14);
+                marker_2a642c4179b9e60578cd467267971494.setIcon(icon_ee0bd924bc0d3de263a45299d0a4e025);
             
     
-            var marker_1dfdbd085d2d1c5afe10d3ef459e778f = L.marker(
+            var marker_6aa9c97126051c9cacfc55af57575511 = L.marker(
                 [54.7342, 55.9589],
                 {
 }
-            ).addTo(map_a3f0edd557536c4171887bb3cb5228ef);
+            ).addTo(map_a0d9faffa423fbdcd2c8266fe5f97377);
         
     
-            var icon_0da708674fcdac1e107db653797945cd = L.AwesomeMarkers.icon(
+            var icon_24a5e898f19ad6034a7536bcba857b40 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "orange",
   "iconColor": "white",
@@ -1649,24 +1655,24 @@
             );
         
     
-        var popup_af66e52a5f14d3f20908d4f117709346 = L.popup({
+        var popup_6ef8c2f2f524f50eba6c501be1a290e6 = L.popup({
   "maxWidth": 285,
 });
 
         
             
-                var html_6a1ae441430a354d9428f42067159257 = $(`<div id="html_6a1ae441430a354d9428f42067159257" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">GP — «Перекрёсток» (Революционная)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Революционная, 52</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#f39c12;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Батарейки и аккумуляторы</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Контейнер GP для использованных бытовых батареек. Метка у здания.</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.9589%2C54.7342%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://gpbatteries.ru/utilization/" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
-                popup_af66e52a5f14d3f20908d4f117709346.setContent(html_6a1ae441430a354d9428f42067159257);
+                var html_2408ee83a7472e7734b650276f20dcf6 = $(`<div id="html_2408ee83a7472e7734b650276f20dcf6" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">GP — «Перекрёсток» (Революционная)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Революционная, 52</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#f39c12;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Батарейки и аккумуляторы</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Контейнер GP для использованных бытовых батареек. Метка у здания.</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.9589%2C54.7342%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://gpbatteries.ru/utilization/" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
+                popup_6ef8c2f2f524f50eba6c501be1a290e6.setContent(html_2408ee83a7472e7734b650276f20dcf6);
             
         
 
-        marker_1dfdbd085d2d1c5afe10d3ef459e778f.bindPopup(popup_af66e52a5f14d3f20908d4f117709346)
+        marker_6aa9c97126051c9cacfc55af57575511.bindPopup(popup_6ef8c2f2f524f50eba6c501be1a290e6)
         ;
 
         
     
     
-            marker_1dfdbd085d2d1c5afe10d3ef459e778f.bindTooltip(
+            marker_6aa9c97126051c9cacfc55af57575511.bindTooltip(
                 `<div>
                      GP — «Перекрёсток» (Революционная)
                  </div>`,
@@ -1677,7 +1683,7 @@
         
     
                 {
-                    const element = marker_1dfdbd085d2d1c5afe10d3ef459e778f.getElement();
+                    const element = marker_6aa9c97126051c9cacfc55af57575511.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -1685,17 +1691,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_1dfdbd085d2d1c5afe10d3ef459e778f.setIcon(icon_0da708674fcdac1e107db653797945cd);
+                marker_6aa9c97126051c9cacfc55af57575511.setIcon(icon_24a5e898f19ad6034a7536bcba857b40);
             
     
-            var marker_7bb4300f4edf19c5bcc36f8b0db11cde = L.marker(
+            var marker_ce8c4b964f6e3ad46d5065538f57bc14 = L.marker(
                 [54.742242, 55.987159],
                 {
 }
-            ).addTo(map_a3f0edd557536c4171887bb3cb5228ef);
+            ).addTo(map_a0d9faffa423fbdcd2c8266fe5f97377);
         
     
-            var icon_ec56e393ef27a5b583acbdb4dc7df8b2 = L.AwesomeMarkers.icon(
+            var icon_502cfd683901443722abe52bbd47e3b2 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "orange",
   "iconColor": "white",
@@ -1706,24 +1712,24 @@
             );
         
     
-        var popup_c4311e1643124958f8a2df5119a28d87 = L.popup({
+        var popup_59e4ff2cf7776273bdde142e2634c943 = L.popup({
   "maxWidth": 285,
 });
 
         
             
-                var html_fa185f05337815d385dc82a9f3ad86c4 = $(`<div id="html_fa185f05337815d385dc82a9f3ad86c4" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">«ВкусВилл» (проспект Октября)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, просп. Октября, 9</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#f39c12;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Батарейки и аккумуляторы</span><span style="display:inline-block;background:#27ae60;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Вторсырьё (бумага, пластик, стекло)</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Собирают батарейки и чистые пластиковые крышечки от пищевой упаковки. По карте оператора — до 10 батареек за раз.</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.987159%2C54.742242%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://vkusvill.ru/shops/?shop_id=640526" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
-                popup_c4311e1643124958f8a2df5119a28d87.setContent(html_fa185f05337815d385dc82a9f3ad86c4);
+                var html_5c89b6bb880651f9ed93fbcb3f1b6309 = $(`<div id="html_5c89b6bb880651f9ed93fbcb3f1b6309" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">«ВкусВилл» (проспект Октября)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, просп. Октября, 9</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#f39c12;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Батарейки и аккумуляторы</span><span style="display:inline-block;background:#27ae60;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Вторсырьё (бумага, пластик, стекло)</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Собирают батарейки и чистые пластиковые крышечки от пищевой упаковки. По карте оператора — до 10 батареек за раз.</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.987159%2C54.742242%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://vkusvill.ru/shops/?shop_id=640526" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
+                popup_59e4ff2cf7776273bdde142e2634c943.setContent(html_5c89b6bb880651f9ed93fbcb3f1b6309);
             
         
 
-        marker_7bb4300f4edf19c5bcc36f8b0db11cde.bindPopup(popup_c4311e1643124958f8a2df5119a28d87)
+        marker_ce8c4b964f6e3ad46d5065538f57bc14.bindPopup(popup_59e4ff2cf7776273bdde142e2634c943)
         ;
 
         
     
     
-            marker_7bb4300f4edf19c5bcc36f8b0db11cde.bindTooltip(
+            marker_ce8c4b964f6e3ad46d5065538f57bc14.bindTooltip(
                 `<div>
                      «ВкусВилл» (проспект Октября)
                  </div>`,
@@ -1734,7 +1740,7 @@
         
     
                 {
-                    const element = marker_7bb4300f4edf19c5bcc36f8b0db11cde.getElement();
+                    const element = marker_ce8c4b964f6e3ad46d5065538f57bc14.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -1742,17 +1748,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_7bb4300f4edf19c5bcc36f8b0db11cde.setIcon(icon_ec56e393ef27a5b583acbdb4dc7df8b2);
+                marker_ce8c4b964f6e3ad46d5065538f57bc14.setIcon(icon_502cfd683901443722abe52bbd47e3b2);
             
     
-            var marker_959765ce66141b65bc21f2cef5ac5ca8 = L.marker(
+            var marker_c6a948eca6cfe30d56e49843fe179775 = L.marker(
                 [54.725316, 55.94748],
                 {
 }
-            ).addTo(map_a3f0edd557536c4171887bb3cb5228ef);
+            ).addTo(map_a0d9faffa423fbdcd2c8266fe5f97377);
         
     
-            var icon_5a7808f76b21a3e3195b9bab3c3c06e8 = L.AwesomeMarkers.icon(
+            var icon_6234f78a75811792fe03a768ddf76228 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "orange",
   "iconColor": "white",
@@ -1763,24 +1769,24 @@
             );
         
     
-        var popup_b99db7ab1497e8cdae3051a4eb75a1a2 = L.popup({
+        var popup_e50ac28496cb8f2aba2b5632280244b1 = L.popup({
   "maxWidth": 285,
 });
 
         
             
-                var html_3423de5f34924b61ff447fe95e25ab14 = $(`<div id="html_3423de5f34924b61ff447fe95e25ab14" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">«ВкусВилл» (Ленина, 26)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Ленина, 26</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#f39c12;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Батарейки и аккумуляторы</span><span style="display:inline-block;background:#27ae60;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Вторсырьё (бумага, пластик, стекло)</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Собирают батарейки и чистые пластиковые крышечки от пищевой упаковки. По карте оператора — до 10 батареек за раз.</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.94748%2C54.725316%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://vkusvill.ru/shops/?shop_id=243870" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
-                popup_b99db7ab1497e8cdae3051a4eb75a1a2.setContent(html_3423de5f34924b61ff447fe95e25ab14);
+                var html_44189c1f811b03f55799ccfce112bdee = $(`<div id="html_44189c1f811b03f55799ccfce112bdee" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">«ВкусВилл» (Ленина, 26)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Ленина, 26</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#f39c12;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Батарейки и аккумуляторы</span><span style="display:inline-block;background:#27ae60;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Вторсырьё (бумага, пластик, стекло)</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Собирают батарейки и чистые пластиковые крышечки от пищевой упаковки. По карте оператора — до 10 батареек за раз.</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.94748%2C54.725316%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://vkusvill.ru/shops/?shop_id=243870" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
+                popup_e50ac28496cb8f2aba2b5632280244b1.setContent(html_44189c1f811b03f55799ccfce112bdee);
             
         
 
-        marker_959765ce66141b65bc21f2cef5ac5ca8.bindPopup(popup_b99db7ab1497e8cdae3051a4eb75a1a2)
+        marker_c6a948eca6cfe30d56e49843fe179775.bindPopup(popup_e50ac28496cb8f2aba2b5632280244b1)
         ;
 
         
     
     
-            marker_959765ce66141b65bc21f2cef5ac5ca8.bindTooltip(
+            marker_c6a948eca6cfe30d56e49843fe179775.bindTooltip(
                 `<div>
                      «ВкусВилл» (Ленина, 26)
                  </div>`,
@@ -1791,7 +1797,7 @@
         
     
                 {
-                    const element = marker_959765ce66141b65bc21f2cef5ac5ca8.getElement();
+                    const element = marker_c6a948eca6cfe30d56e49843fe179775.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -1799,17 +1805,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_959765ce66141b65bc21f2cef5ac5ca8.setIcon(icon_5a7808f76b21a3e3195b9bab3c3c06e8);
+                marker_c6a948eca6cfe30d56e49843fe179775.setIcon(icon_6234f78a75811792fe03a768ddf76228);
             
     
-            var marker_d2da060890ef662f35c0b1b66481c46c = L.marker(
+            var marker_3b7c6ac623337833f30b534d15e691ca = L.marker(
                 [54.735241, 55.951388],
                 {
 }
-            ).addTo(map_a3f0edd557536c4171887bb3cb5228ef);
+            ).addTo(map_a0d9faffa423fbdcd2c8266fe5f97377);
         
     
-            var icon_e70055078827a2acf6c05b676f667b5c = L.AwesomeMarkers.icon(
+            var icon_949bdc556976fe87bae9ae43d38ac43f = L.AwesomeMarkers.icon(
                 {
   "markerColor": "orange",
   "iconColor": "white",
@@ -1820,24 +1826,24 @@
             );
         
     
-        var popup_9b6d7a602afa0f987ecdd31e38ffdf85 = L.popup({
+        var popup_f07f82479fc72f6902b87fd8e3a3be87 = L.popup({
   "maxWidth": 285,
 });
 
         
             
-                var html_fc22b97e1d4210db8c659e0560ef0b9a = $(`<div id="html_fc22b97e1d4210db8c659e0560ef0b9a" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">«ВкусВилл» (Ленина, 59)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Ленина, 59</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#f39c12;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Батарейки и аккумуляторы</span></div><p style="margin:6px 0;font-size:12px;color:#333;">По карте оператора — до 10 использованных батареек за один раз.</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.951388%2C54.735241%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://eco2eco.ru/map/" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
-                popup_9b6d7a602afa0f987ecdd31e38ffdf85.setContent(html_fc22b97e1d4210db8c659e0560ef0b9a);
+                var html_7a354e6a212ae14b2560dce5231c6dbd = $(`<div id="html_7a354e6a212ae14b2560dce5231c6dbd" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">«ВкусВилл» (Ленина, 59)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Ленина, 59</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#f39c12;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Батарейки и аккумуляторы</span></div><p style="margin:6px 0;font-size:12px;color:#333;">По карте оператора — до 10 использованных батареек за один раз.</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.951388%2C54.735241%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://eco2eco.ru/map/" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
+                popup_f07f82479fc72f6902b87fd8e3a3be87.setContent(html_7a354e6a212ae14b2560dce5231c6dbd);
             
         
 
-        marker_d2da060890ef662f35c0b1b66481c46c.bindPopup(popup_9b6d7a602afa0f987ecdd31e38ffdf85)
+        marker_3b7c6ac623337833f30b534d15e691ca.bindPopup(popup_f07f82479fc72f6902b87fd8e3a3be87)
         ;
 
         
     
     
-            marker_d2da060890ef662f35c0b1b66481c46c.bindTooltip(
+            marker_3b7c6ac623337833f30b534d15e691ca.bindTooltip(
                 `<div>
                      «ВкусВилл» (Ленина, 59)
                  </div>`,
@@ -1848,7 +1854,7 @@
         
     
                 {
-                    const element = marker_d2da060890ef662f35c0b1b66481c46c.getElement();
+                    const element = marker_3b7c6ac623337833f30b534d15e691ca.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -1856,17 +1862,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_d2da060890ef662f35c0b1b66481c46c.setIcon(icon_e70055078827a2acf6c05b676f667b5c);
+                marker_3b7c6ac623337833f30b534d15e691ca.setIcon(icon_949bdc556976fe87bae9ae43d38ac43f);
             
     
-            var marker_0af02bba2b72709fb2c8eac471f733e4 = L.marker(
+            var marker_a195c489f66a1b56131763d5866bab98 = L.marker(
                 [54.720908, 56.000813],
                 {
 }
-            ).addTo(map_a3f0edd557536c4171887bb3cb5228ef);
+            ).addTo(map_a0d9faffa423fbdcd2c8266fe5f97377);
         
     
-            var icon_99a2e632a75c5c96097faa541933b9dc = L.AwesomeMarkers.icon(
+            var icon_ffc4b002b7ca52bc0ec172ffbc8a1645 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "orange",
   "iconColor": "white",
@@ -1877,24 +1883,24 @@
             );
         
     
-        var popup_8e4241f9015afa218828d61daff60606 = L.popup({
+        var popup_3ef2b64e1caef799373c32040bf9e19e = L.popup({
   "maxWidth": 285,
 });
 
         
             
-                var html_99e0863077704b1ae641a1b13f1292d9 = $(`<div id="html_99e0863077704b1ae641a1b13f1292d9" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Бокс для батареек в «М.Видео» (ТРК «Иремель»)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Минигали Губайдуллина, 6</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#f39c12;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Батарейки и аккумуляторы</span></div><p style="margin:6px 0;font-size:12px;color:#333;">В справочнике указан бокс на втором этаже, в магазине «М.Видео». Наличие бокса стоит уточнить перед поездкой.</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=56.000813%2C54.720908%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://mestam.info/ru/ufa/mesto/6407610-punkt-priema-batareek-minigali-gubaidullina-6-2-etaj-magazin-m-video" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
-                popup_8e4241f9015afa218828d61daff60606.setContent(html_99e0863077704b1ae641a1b13f1292d9);
+                var html_df830185a809fc4d2b186e28f9378017 = $(`<div id="html_df830185a809fc4d2b186e28f9378017" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Бокс для батареек в «М.Видео» (ТРК «Иремель»)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Минигали Губайдуллина, 6</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#f39c12;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Батарейки и аккумуляторы</span></div><p style="margin:6px 0;font-size:12px;color:#333;">В справочнике указан бокс на втором этаже, в магазине «М.Видео». Наличие бокса стоит уточнить перед поездкой.</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=56.000813%2C54.720908%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://mestam.info/ru/ufa/mesto/6407610-punkt-priema-batareek-minigali-gubaidullina-6-2-etaj-magazin-m-video" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
+                popup_3ef2b64e1caef799373c32040bf9e19e.setContent(html_df830185a809fc4d2b186e28f9378017);
             
         
 
-        marker_0af02bba2b72709fb2c8eac471f733e4.bindPopup(popup_8e4241f9015afa218828d61daff60606)
+        marker_a195c489f66a1b56131763d5866bab98.bindPopup(popup_3ef2b64e1caef799373c32040bf9e19e)
         ;
 
         
     
     
-            marker_0af02bba2b72709fb2c8eac471f733e4.bindTooltip(
+            marker_a195c489f66a1b56131763d5866bab98.bindTooltip(
                 `<div>
                      Бокс для батареек в «М.Видео» (ТРК «Иремель»)
                  </div>`,
@@ -1905,7 +1911,7 @@
         
     
                 {
-                    const element = marker_0af02bba2b72709fb2c8eac471f733e4.getElement();
+                    const element = marker_a195c489f66a1b56131763d5866bab98.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -1913,17 +1919,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_0af02bba2b72709fb2c8eac471f733e4.setIcon(icon_99a2e632a75c5c96097faa541933b9dc);
+                marker_a195c489f66a1b56131763d5866bab98.setIcon(icon_ffc4b002b7ca52bc0ec172ffbc8a1645);
             
     
-            var marker_67cae055f22f5caf9e25026e359783a9 = L.marker(
+            var marker_89f0e34b3f1be36dc937dd093bc8df7a = L.marker(
                 [54.7406, 55.9697],
                 {
 }
-            ).addTo(map_a3f0edd557536c4171887bb3cb5228ef);
+            ).addTo(map_a0d9faffa423fbdcd2c8266fe5f97377);
         
     
-            var icon_8339ee25c085a6e0f4184ac7799a5942 = L.AwesomeMarkers.icon(
+            var icon_cf67c7f5f2d451dcc43b4323ef64241e = L.AwesomeMarkers.icon(
                 {
   "markerColor": "orange",
   "iconColor": "white",
@@ -1934,24 +1940,24 @@
             );
         
     
-        var popup_1b76937b032060ce314e241e9c7e7f98 = L.popup({
+        var popup_719f2f470abc10346a7d16a701914870 = L.popup({
   "maxWidth": 285,
 });
 
         
             
-                var html_6c0d9e535929e8de07dd332bf79bb84d = $(`<div id="html_6c0d9e535929e8de07dd332bf79bb84d" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Бокс для батареек в «Ленте» (Пархоменко)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Пархоменко, 156</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#f39c12;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Батарейки и аккумуляторы</span></div><p style="margin:6px 0;font-size:12px;color:#333;">«Кудасдать» указывает бокс у входа. Карточка обновлялась в августе 2025 года, наличие бокса стоит уточнить перед поездкой.</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.9697%2C54.7406%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://kudasdat.ru/viewer/points/5375" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
-                popup_1b76937b032060ce314e241e9c7e7f98.setContent(html_6c0d9e535929e8de07dd332bf79bb84d);
+                var html_1543a1eeb71f5437a1485e7bbae5900c = $(`<div id="html_1543a1eeb71f5437a1485e7bbae5900c" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Бокс для батареек в «Ленте» (Пархоменко)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Пархоменко, 156</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#f39c12;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Батарейки и аккумуляторы</span></div><p style="margin:6px 0;font-size:12px;color:#333;">«Кудасдать» указывает бокс у входа. Карточка обновлялась в августе 2025 года, наличие бокса стоит уточнить перед поездкой.</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.9697%2C54.7406%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://kudasdat.ru/viewer/points/5375" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
+                popup_719f2f470abc10346a7d16a701914870.setContent(html_1543a1eeb71f5437a1485e7bbae5900c);
             
         
 
-        marker_67cae055f22f5caf9e25026e359783a9.bindPopup(popup_1b76937b032060ce314e241e9c7e7f98)
+        marker_89f0e34b3f1be36dc937dd093bc8df7a.bindPopup(popup_719f2f470abc10346a7d16a701914870)
         ;
 
         
     
     
-            marker_67cae055f22f5caf9e25026e359783a9.bindTooltip(
+            marker_89f0e34b3f1be36dc937dd093bc8df7a.bindTooltip(
                 `<div>
                      Бокс для батареек в «Ленте» (Пархоменко)
                  </div>`,
@@ -1962,7 +1968,7 @@
         
     
                 {
-                    const element = marker_67cae055f22f5caf9e25026e359783a9.getElement();
+                    const element = marker_89f0e34b3f1be36dc937dd093bc8df7a.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -1970,17 +1976,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_67cae055f22f5caf9e25026e359783a9.setIcon(icon_8339ee25c085a6e0f4184ac7799a5942);
+                marker_89f0e34b3f1be36dc937dd093bc8df7a.setIcon(icon_cf67c7f5f2d451dcc43b4323ef64241e);
             
     
-            var marker_c14df5f6bd61bbf65c828b56c00bfcbd = L.marker(
+            var marker_2e1d373413ee095e8f5c17976313f1bb = L.marker(
                 [54.687553, 55.792083],
                 {
 }
-            ).addTo(map_a3f0edd557536c4171887bb3cb5228ef);
+            ).addTo(map_a0d9faffa423fbdcd2c8266fe5f97377);
         
     
-            var icon_7fab621d1c52d1bb320c4d3ca523ea03 = L.AwesomeMarkers.icon(
+            var icon_cf77c741cad1304504d5e884d31a21de = L.AwesomeMarkers.icon(
                 {
   "markerColor": "green",
   "iconColor": "white",
@@ -1991,24 +1997,24 @@
             );
         
     
-        var popup_e489b19ed27e4fcf5737b1cedceece7c = L.popup({
+        var popup_2578fa1ae5d18ad685ce21d6189bf82e = L.popup({
   "maxWidth": 285,
 });
 
         
             
-                var html_33d73e2b1cbd61a8ab1fd54140bed9aa = $(`<div id="html_33d73e2b1cbd61a8ab1fd54140bed9aa" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">«Экопром» (Дёма)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Дружная, 1/1</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#27ae60;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Вторсырьё (бумага, пластик, стекло)</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Принимают макулатуру, картон, некоторые виды пластика и плёнки. По данным Ubirator, макулатуру принимают от 3 кг, пластик и плёнку — от 1 кг.</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.792083%2C54.687553%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://ekoprom102.ru/" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
-                popup_e489b19ed27e4fcf5737b1cedceece7c.setContent(html_33d73e2b1cbd61a8ab1fd54140bed9aa);
+                var html_3a8df8921152f4a227c6cc7c36b95040 = $(`<div id="html_3a8df8921152f4a227c6cc7c36b95040" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">«Экопром» (Дёма)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Дружная, 1/1</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#27ae60;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Вторсырьё (бумага, пластик, стекло)</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Принимают макулатуру, картон, некоторые виды пластика и плёнки. По данным Ubirator, макулатуру принимают от 3 кг, пластик и плёнку — от 1 кг.</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.792083%2C54.687553%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://ekoprom102.ru/" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
+                popup_2578fa1ae5d18ad685ce21d6189bf82e.setContent(html_3a8df8921152f4a227c6cc7c36b95040);
             
         
 
-        marker_c14df5f6bd61bbf65c828b56c00bfcbd.bindPopup(popup_e489b19ed27e4fcf5737b1cedceece7c)
+        marker_2e1d373413ee095e8f5c17976313f1bb.bindPopup(popup_2578fa1ae5d18ad685ce21d6189bf82e)
         ;
 
         
     
     
-            marker_c14df5f6bd61bbf65c828b56c00bfcbd.bindTooltip(
+            marker_2e1d373413ee095e8f5c17976313f1bb.bindTooltip(
                 `<div>
                      «Экопром» (Дёма)
                  </div>`,
@@ -2019,7 +2025,7 @@
         
     
                 {
-                    const element = marker_c14df5f6bd61bbf65c828b56c00bfcbd.getElement();
+                    const element = marker_2e1d373413ee095e8f5c17976313f1bb.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -2027,17 +2033,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_c14df5f6bd61bbf65c828b56c00bfcbd.setIcon(icon_7fab621d1c52d1bb320c4d3ca523ea03);
+                marker_2e1d373413ee095e8f5c17976313f1bb.setIcon(icon_cf77c741cad1304504d5e884d31a21de);
             
     
-            var marker_15ca675cd8ee851e5c99c4e5457e03fd = L.marker(
+            var marker_51cd0d1ce38925f7624c05ff132e228d = L.marker(
                 [54.701943, 55.828732],
                 {
 }
-            ).addTo(map_a3f0edd557536c4171887bb3cb5228ef);
+            ).addTo(map_a0d9faffa423fbdcd2c8266fe5f97377);
         
     
-            var icon_d61be7e45de51375690953b692c34e45 = L.AwesomeMarkers.icon(
+            var icon_ced35218707c7d21d9ef684a379f67a0 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "green",
   "iconColor": "white",
@@ -2048,24 +2054,24 @@
             );
         
     
-        var popup_f56e5c82d09aa743979e29cac38b29aa = L.popup({
+        var popup_18dcc1071d6e5e0a53a9ba45434fbd34 = L.popup({
   "maxWidth": 285,
 });
 
         
             
-                var html_0bc26ce97a430ed38f63e1fe9cfc3f62 = $(`<div id="html_0bc26ce97a430ed38f63e1fe9cfc3f62" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Bardaka.net (Дёма)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Правды, 21/1А</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#27ae60;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Вторсырьё (бумага, пластик, стекло)</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Приём макулатуры, отдельных видов пластика и стеклотары. Метка примерно у торгового комплекса на Правды, 21, точный павильон указан адресом.</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.828732%2C54.701943%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://bardaka.net/price/pravdi" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
-                popup_f56e5c82d09aa743979e29cac38b29aa.setContent(html_0bc26ce97a430ed38f63e1fe9cfc3f62);
+                var html_f7942212d112b2cc55eafbc8899e2d28 = $(`<div id="html_f7942212d112b2cc55eafbc8899e2d28" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Bardaka.net (Дёма)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Правды, 21/1А</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#27ae60;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Вторсырьё (бумага, пластик, стекло)</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Приём макулатуры, отдельных видов пластика и стеклотары. Метка примерно у торгового комплекса на Правды, 21, точный павильон указан адресом.</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.828732%2C54.701943%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://bardaka.net/price/pravdi" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
+                popup_18dcc1071d6e5e0a53a9ba45434fbd34.setContent(html_f7942212d112b2cc55eafbc8899e2d28);
             
         
 
-        marker_15ca675cd8ee851e5c99c4e5457e03fd.bindPopup(popup_f56e5c82d09aa743979e29cac38b29aa)
+        marker_51cd0d1ce38925f7624c05ff132e228d.bindPopup(popup_18dcc1071d6e5e0a53a9ba45434fbd34)
         ;
 
         
     
     
-            marker_15ca675cd8ee851e5c99c4e5457e03fd.bindTooltip(
+            marker_51cd0d1ce38925f7624c05ff132e228d.bindTooltip(
                 `<div>
                      Bardaka.net (Дёма)
                  </div>`,
@@ -2076,7 +2082,7 @@
         
     
                 {
-                    const element = marker_15ca675cd8ee851e5c99c4e5457e03fd.getElement();
+                    const element = marker_51cd0d1ce38925f7624c05ff132e228d.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -2084,17 +2090,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_15ca675cd8ee851e5c99c4e5457e03fd.setIcon(icon_d61be7e45de51375690953b692c34e45);
+                marker_51cd0d1ce38925f7624c05ff132e228d.setIcon(icon_ced35218707c7d21d9ef684a379f67a0);
             
     
-            var marker_cf832248a2430229725ad163b185b819 = L.marker(
+            var marker_0e484c3e395dc305a052a431f9607ed8 = L.marker(
                 [54.790023, 55.880818],
                 {
 }
-            ).addTo(map_a3f0edd557536c4171887bb3cb5228ef);
+            ).addTo(map_a0d9faffa423fbdcd2c8266fe5f97377);
         
     
-            var icon_8f0bfce7a008e5bf3f9823208cdc6b0f = L.AwesomeMarkers.icon(
+            var icon_6fa51bd38200b4f1ad39f6d53deace42 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "green",
   "iconColor": "white",
@@ -2105,24 +2111,24 @@
             );
         
     
-        var popup_924f61a970a1617f7df68caded25ca95 = L.popup({
+        var popup_31b89bc3c308e9d396c1445adf66c4a4 = L.popup({
   "maxWidth": 285,
 });
 
         
             
-                var html_4342c38d5983dbb115733b4c4b00c45f = $(`<div id="html_4342c38d5983dbb115733b4c4b00c45f" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Bardaka.net (Затон)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Ахметова, 326/1</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#27ae60;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Вторсырьё (бумага, пластик, стекло)</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Экопункт у ТК «Заречный». Список принимаемых фракций и график опубликованы оператором.</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.880818%2C54.790023%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://bardaka.net/" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
-                popup_924f61a970a1617f7df68caded25ca95.setContent(html_4342c38d5983dbb115733b4c4b00c45f);
+                var html_139dc306a2223952feb1707d7f5e34e8 = $(`<div id="html_139dc306a2223952feb1707d7f5e34e8" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Bardaka.net (Затон)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Ахметова, 326/1</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#27ae60;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Вторсырьё (бумага, пластик, стекло)</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Экопункт у ТК «Заречный». Список принимаемых фракций и график опубликованы оператором.</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.880818%2C54.790023%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://bardaka.net/" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
+                popup_31b89bc3c308e9d396c1445adf66c4a4.setContent(html_139dc306a2223952feb1707d7f5e34e8);
             
         
 
-        marker_cf832248a2430229725ad163b185b819.bindPopup(popup_924f61a970a1617f7df68caded25ca95)
+        marker_0e484c3e395dc305a052a431f9607ed8.bindPopup(popup_31b89bc3c308e9d396c1445adf66c4a4)
         ;
 
         
     
     
-            marker_cf832248a2430229725ad163b185b819.bindTooltip(
+            marker_0e484c3e395dc305a052a431f9607ed8.bindTooltip(
                 `<div>
                      Bardaka.net (Затон)
                  </div>`,
@@ -2133,7 +2139,7 @@
         
     
                 {
-                    const element = marker_cf832248a2430229725ad163b185b819.getElement();
+                    const element = marker_0e484c3e395dc305a052a431f9607ed8.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -2141,17 +2147,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_cf832248a2430229725ad163b185b819.setIcon(icon_8f0bfce7a008e5bf3f9823208cdc6b0f);
+                marker_0e484c3e395dc305a052a431f9607ed8.setIcon(icon_6fa51bd38200b4f1ad39f6d53deace42);
             
     
-            var marker_4455628ff8a693413ef70c322d3f92f4 = L.marker(
+            var marker_aae70f39a957a342c4675aca75d469a8 = L.marker(
                 [54.6186, 56.1234],
                 {
 }
-            ).addTo(map_a3f0edd557536c4171887bb3cb5228ef);
+            ).addTo(map_a0d9faffa423fbdcd2c8266fe5f97377);
         
     
-            var icon_e979935fd0f86085c923e12f4a061752 = L.AwesomeMarkers.icon(
+            var icon_24459e4b9bf429c1ad4fdbc2a9804d8a = L.AwesomeMarkers.icon(
                 {
   "markerColor": "green",
   "iconColor": "white",
@@ -2162,24 +2168,24 @@
             );
         
     
-        var popup_f6e9a56e0b64ec5ec5dc244571ac46f1 = L.popup({
+        var popup_c5eb9ada88946141a8d54dfd293060ae = L.popup({
   "maxWidth": 285,
 });
 
         
             
-                var html_a5060cdeb6a6cf2f8dfd6f155d866541 = $(`<div id="html_a5060cdeb6a6cf2f8dfd6f155d866541" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Bardaka.net (Нагаево)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, с. Нагаево, ул. Рощинская, 15</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#27ae60;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Вторсырьё (бумага, пластик, стекло)</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Приём вторсырья. Метка у торгового комплекса на Рощинской, 15.</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=56.1234%2C54.6186%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://bardaka.net/" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
-                popup_f6e9a56e0b64ec5ec5dc244571ac46f1.setContent(html_a5060cdeb6a6cf2f8dfd6f155d866541);
+                var html_9642b0c414c642357485181b973daa32 = $(`<div id="html_9642b0c414c642357485181b973daa32" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Bardaka.net (Нагаево)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, с. Нагаево, ул. Рощинская, 15</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#27ae60;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Вторсырьё (бумага, пластик, стекло)</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Приём вторсырья. Метка у торгового комплекса на Рощинской, 15.</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=56.1234%2C54.6186%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://bardaka.net/" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
+                popup_c5eb9ada88946141a8d54dfd293060ae.setContent(html_9642b0c414c642357485181b973daa32);
             
         
 
-        marker_4455628ff8a693413ef70c322d3f92f4.bindPopup(popup_f6e9a56e0b64ec5ec5dc244571ac46f1)
+        marker_aae70f39a957a342c4675aca75d469a8.bindPopup(popup_c5eb9ada88946141a8d54dfd293060ae)
         ;
 
         
     
     
-            marker_4455628ff8a693413ef70c322d3f92f4.bindTooltip(
+            marker_aae70f39a957a342c4675aca75d469a8.bindTooltip(
                 `<div>
                      Bardaka.net (Нагаево)
                  </div>`,
@@ -2190,7 +2196,7 @@
         
     
                 {
-                    const element = marker_4455628ff8a693413ef70c322d3f92f4.getElement();
+                    const element = marker_aae70f39a957a342c4675aca75d469a8.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -2198,17 +2204,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_4455628ff8a693413ef70c322d3f92f4.setIcon(icon_e979935fd0f86085c923e12f4a061752);
+                marker_aae70f39a957a342c4675aca75d469a8.setIcon(icon_24459e4b9bf429c1ad4fdbc2a9804d8a);
             
     
-            var marker_06d98fbe5bc6f23d6a48a4c345f260a8 = L.marker(
+            var marker_4f278363472c5f83266225e375c8a8e7 = L.marker(
                 [54.787443, 56.129363],
                 {
 }
-            ).addTo(map_a3f0edd557536c4171887bb3cb5228ef);
+            ).addTo(map_a0d9faffa423fbdcd2c8266fe5f97377);
         
     
-            var icon_f7bf65f9062cdda9abd2372a06c85bf7 = L.AwesomeMarkers.icon(
+            var icon_537c34267f89c3e68eb053fff7c94654 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "green",
   "iconColor": "white",
@@ -2219,24 +2225,24 @@
             );
         
     
-        var popup_ed042cae9e66d6710ffdd8d568a4123e = L.popup({
+        var popup_63c86649da06bbe90cee9c3b1b2560af = L.popup({
   "maxWidth": 285,
 });
 
         
             
-                var html_5f11d14ce10400e627b37e42f8828362 = $(`<div id="html_5f11d14ce10400e627b37e42f8828362" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">«Чистый город» (Инорс)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Глинки, 5</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#27ae60;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Вторсырьё (бумага, пластик, стекло)</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Пункт приёма вторсырья из списка оператора. Метка у здания. Условия по конкретной фракции можно сверить у оператора.</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=56.129363%2C54.787443%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://chgorod.ru/services/procurement/" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
-                popup_ed042cae9e66d6710ffdd8d568a4123e.setContent(html_5f11d14ce10400e627b37e42f8828362);
+                var html_63c96918bb961fad60c461288cebb89d = $(`<div id="html_63c96918bb961fad60c461288cebb89d" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">«Чистый город» (Инорс)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Глинки, 5</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#27ae60;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Вторсырьё (бумага, пластик, стекло)</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Пункт приёма вторсырья из списка оператора. Метка у здания. Условия по конкретной фракции можно сверить у оператора.</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=56.129363%2C54.787443%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://chgorod.ru/services/procurement/" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
+                popup_63c86649da06bbe90cee9c3b1b2560af.setContent(html_63c96918bb961fad60c461288cebb89d);
             
         
 
-        marker_06d98fbe5bc6f23d6a48a4c345f260a8.bindPopup(popup_ed042cae9e66d6710ffdd8d568a4123e)
+        marker_4f278363472c5f83266225e375c8a8e7.bindPopup(popup_63c86649da06bbe90cee9c3b1b2560af)
         ;
 
         
     
     
-            marker_06d98fbe5bc6f23d6a48a4c345f260a8.bindTooltip(
+            marker_4f278363472c5f83266225e375c8a8e7.bindTooltip(
                 `<div>
                      «Чистый город» (Инорс)
                  </div>`,
@@ -2247,7 +2253,7 @@
         
     
                 {
-                    const element = marker_06d98fbe5bc6f23d6a48a4c345f260a8.getElement();
+                    const element = marker_4f278363472c5f83266225e375c8a8e7.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -2255,17 +2261,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_06d98fbe5bc6f23d6a48a4c345f260a8.setIcon(icon_f7bf65f9062cdda9abd2372a06c85bf7);
+                marker_4f278363472c5f83266225e375c8a8e7.setIcon(icon_537c34267f89c3e68eb053fff7c94654);
             
     
-            var marker_6b18973f25dadd611a770301e7f03786 = L.marker(
+            var marker_0d960d4e38d59089c5b5291152568f93 = L.marker(
                 [54.8214, 56.0861],
                 {
 }
-            ).addTo(map_a3f0edd557536c4171887bb3cb5228ef);
+            ).addTo(map_a0d9faffa423fbdcd2c8266fe5f97377);
         
     
-            var icon_96555258fb684cbf5c6fad0e63608da4 = L.AwesomeMarkers.icon(
+            var icon_7657643577a1dd7db7295104f14359f5 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "green",
   "iconColor": "white",
@@ -2276,24 +2282,24 @@
             );
         
     
-        var popup_f5ebaf3ef702e638a1ab59d098c421bd = L.popup({
+        var popup_4c0cf7bd6445b612d24d0573ef295c6b = L.popup({
   "maxWidth": 285,
 });
 
         
             
-                var html_66cf0494c596d1871a4e261f4f98fd0a = $(`<div id="html_66cf0494c596d1871a4e261f4f98fd0a" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">«Чистый город» (Черниковка)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Кольцевая, 64</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#27ae60;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Вторсырьё (бумага, пластик, стекло)</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Приём вторсырья у Колхозного рынка. Условия по конкретной фракции можно сверить у оператора.</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=56.0861%2C54.8214%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://chgorod.ru/services/procurement/" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
-                popup_f5ebaf3ef702e638a1ab59d098c421bd.setContent(html_66cf0494c596d1871a4e261f4f98fd0a);
+                var html_e09c57b296e27aac5804bb0637a21fe2 = $(`<div id="html_e09c57b296e27aac5804bb0637a21fe2" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">«Чистый город» (Черниковка)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Кольцевая, 64</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#27ae60;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Вторсырьё (бумага, пластик, стекло)</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Приём вторсырья у Колхозного рынка. Условия по конкретной фракции можно сверить у оператора.</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=56.0861%2C54.8214%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://chgorod.ru/services/procurement/" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
+                popup_4c0cf7bd6445b612d24d0573ef295c6b.setContent(html_e09c57b296e27aac5804bb0637a21fe2);
             
         
 
-        marker_6b18973f25dadd611a770301e7f03786.bindPopup(popup_f5ebaf3ef702e638a1ab59d098c421bd)
+        marker_0d960d4e38d59089c5b5291152568f93.bindPopup(popup_4c0cf7bd6445b612d24d0573ef295c6b)
         ;
 
         
     
     
-            marker_6b18973f25dadd611a770301e7f03786.bindTooltip(
+            marker_0d960d4e38d59089c5b5291152568f93.bindTooltip(
                 `<div>
                      «Чистый город» (Черниковка)
                  </div>`,
@@ -2304,7 +2310,7 @@
         
     
                 {
-                    const element = marker_6b18973f25dadd611a770301e7f03786.getElement();
+                    const element = marker_0d960d4e38d59089c5b5291152568f93.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -2312,17 +2318,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_6b18973f25dadd611a770301e7f03786.setIcon(icon_96555258fb684cbf5c6fad0e63608da4);
+                marker_0d960d4e38d59089c5b5291152568f93.setIcon(icon_7657643577a1dd7db7295104f14359f5);
             
     
-            var marker_19ded3e997bc274a0f81049717aa5cc3 = L.marker(
+            var marker_dd8bbbe7928964c5d77660a2b4eeece6 = L.marker(
                 [54.769443, 56.062335],
                 {
 }
-            ).addTo(map_a3f0edd557536c4171887bb3cb5228ef);
+            ).addTo(map_a0d9faffa423fbdcd2c8266fe5f97377);
         
     
-            var icon_3fd4a309ac2251cde8065be7f58160d3 = L.AwesomeMarkers.icon(
+            var icon_23e11008313caf6f2ec379fd5852b47c = L.AwesomeMarkers.icon(
                 {
   "markerColor": "green",
   "iconColor": "white",
@@ -2333,24 +2339,24 @@
             );
         
     
-        var popup_4d3a665743768e012a20432079e9840d = L.popup({
+        var popup_47721e8cf7b80b40f27fd041b3be9094 = L.popup({
   "maxWidth": 285,
 });
 
         
             
-                var html_940c281b2cd0b7df8ec48874fb379256 = $(`<div id="html_940c281b2cd0b7df8ec48874fb379256" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">«Чистый город» (Сипайлово)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Баязита Бикбая, 19/1</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#27ae60;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Вторсырьё (бумага, пластик, стекло)</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Пункт приёма вторсырья из списка оператора. Метка у здания.</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=56.062335%2C54.769443%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://chgorod.ru/services/procurement/" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
-                popup_4d3a665743768e012a20432079e9840d.setContent(html_940c281b2cd0b7df8ec48874fb379256);
+                var html_f768af760334e8292f3b588bdc7ad0de = $(`<div id="html_f768af760334e8292f3b588bdc7ad0de" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">«Чистый город» (Сипайлово)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Баязита Бикбая, 19/1</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#27ae60;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Вторсырьё (бумага, пластик, стекло)</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Пункт приёма вторсырья из списка оператора. Метка у здания.</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=56.062335%2C54.769443%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://chgorod.ru/services/procurement/" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
+                popup_47721e8cf7b80b40f27fd041b3be9094.setContent(html_f768af760334e8292f3b588bdc7ad0de);
             
         
 
-        marker_19ded3e997bc274a0f81049717aa5cc3.bindPopup(popup_4d3a665743768e012a20432079e9840d)
+        marker_dd8bbbe7928964c5d77660a2b4eeece6.bindPopup(popup_47721e8cf7b80b40f27fd041b3be9094)
         ;
 
         
     
     
-            marker_19ded3e997bc274a0f81049717aa5cc3.bindTooltip(
+            marker_dd8bbbe7928964c5d77660a2b4eeece6.bindTooltip(
                 `<div>
                      «Чистый город» (Сипайлово)
                  </div>`,
@@ -2361,7 +2367,7 @@
         
     
                 {
-                    const element = marker_19ded3e997bc274a0f81049717aa5cc3.getElement();
+                    const element = marker_dd8bbbe7928964c5d77660a2b4eeece6.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -2369,17 +2375,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_19ded3e997bc274a0f81049717aa5cc3.setIcon(icon_3fd4a309ac2251cde8065be7f58160d3);
+                marker_dd8bbbe7928964c5d77660a2b4eeece6.setIcon(icon_23e11008313caf6f2ec379fd5852b47c);
             
     
-            var marker_b19718169e3fee28e13ebc2b03229b7c = L.marker(
+            var marker_b4100dfebc7935254ba84a4b70430c27 = L.marker(
                 [54.781889, 56.074403],
                 {
 }
-            ).addTo(map_a3f0edd557536c4171887bb3cb5228ef);
+            ).addTo(map_a0d9faffa423fbdcd2c8266fe5f97377);
         
     
-            var icon_c55d0de8c96c590dea7ce53493ad387b = L.AwesomeMarkers.icon(
+            var icon_cd4922a9f55a5b3e4ad8ad4e75c5ba1e = L.AwesomeMarkers.icon(
                 {
   "markerColor": "green",
   "iconColor": "white",
@@ -2390,24 +2396,24 @@
             );
         
     
-        var popup_40179a9461dd5f7f0b935bb3710c28f0 = L.popup({
+        var popup_31856ebd58631251c579d38792926fd0 = L.popup({
   "maxWidth": 285,
 });
 
         
             
-                var html_825af3d5bd280ea76572d323f5f7f228 = $(`<div id="html_825af3d5bd280ea76572d323f5f7f228" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Экостанция «Магнит», СИБУР и GRASS (Сипайлово)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Маршала Жукова, 30</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#27ae60;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Вторсырьё (бумага, пластик, стекло)</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Уличные контейнеры напротив гипермаркета. Принимают бумагу, картон, ПЭТ-бутылки, некоторые другие пластики, одежду и домашний текстиль. Метка у здания.</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=56.074403%2C54.781889%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://sahufa.ru/news/2026/11/11572/" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
-                popup_40179a9461dd5f7f0b935bb3710c28f0.setContent(html_825af3d5bd280ea76572d323f5f7f228);
+                var html_837af52568c91102ef52a83b66b85778 = $(`<div id="html_837af52568c91102ef52a83b66b85778" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Экостанция «Магнит», СИБУР и GRASS (Сипайлово)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Маршала Жукова, 30</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#27ae60;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Вторсырьё (бумага, пластик, стекло)</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Уличные контейнеры напротив гипермаркета. Принимают бумагу, картон, ПЭТ-бутылки, некоторые другие пластики, одежду и домашний текстиль. Метка у здания.</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=56.074403%2C54.781889%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://sahufa.ru/news/2026/11/11572/" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
+                popup_31856ebd58631251c579d38792926fd0.setContent(html_837af52568c91102ef52a83b66b85778);
             
         
 
-        marker_b19718169e3fee28e13ebc2b03229b7c.bindPopup(popup_40179a9461dd5f7f0b935bb3710c28f0)
+        marker_b4100dfebc7935254ba84a4b70430c27.bindPopup(popup_31856ebd58631251c579d38792926fd0)
         ;
 
         
     
     
-            marker_b19718169e3fee28e13ebc2b03229b7c.bindTooltip(
+            marker_b4100dfebc7935254ba84a4b70430c27.bindTooltip(
                 `<div>
                      Экостанция «Магнит», СИБУР и GRASS (Сипайлово)
                  </div>`,
@@ -2418,7 +2424,7 @@
         
     
                 {
-                    const element = marker_b19718169e3fee28e13ebc2b03229b7c.getElement();
+                    const element = marker_b4100dfebc7935254ba84a4b70430c27.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -2426,17 +2432,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_b19718169e3fee28e13ebc2b03229b7c.setIcon(icon_c55d0de8c96c590dea7ce53493ad387b);
+                marker_b4100dfebc7935254ba84a4b70430c27.setIcon(icon_cd4922a9f55a5b3e4ad8ad4e75c5ba1e);
             
     
-            var marker_3cb8ed5792cf0312d1ba8a6ee0a19a3b = L.marker(
+            var marker_3d6f90dd4f9a97862b7a806bdf9fdc28 = L.marker(
                 [54.764637, 56.04254],
                 {
 }
-            ).addTo(map_a3f0edd557536c4171887bb3cb5228ef);
+            ).addTo(map_a0d9faffa423fbdcd2c8266fe5f97377);
         
     
-            var icon_9e131630bb4bdbd5905af0f3797416f3 = L.AwesomeMarkers.icon(
+            var icon_69396c14920cdeaed16ab9a4052e2461 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "green",
   "iconColor": "white",
@@ -2447,24 +2453,24 @@
             );
         
     
-        var popup_d3db57f723bd6fcd4ccc93d0f157ae0c = L.popup({
+        var popup_64ee35a4137b5d700329195114789881 = L.popup({
   "maxWidth": 285,
 });
 
         
             
-                var html_2101b37ca71a05fdd00cabb7b4da2713 = $(`<div id="html_2101b37ca71a05fdd00cabb7b4da2713" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Фандомат Ecoplatform в «Ленте»</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Сипайловская, 1</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#27ae60;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Вторсырьё (бумага, пластик, стекло)</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Фандомат для пластиковых бутылок и алюминиевых банок. Метка у здания гипермаркета.</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=56.04254%2C54.764637%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://rting.ru/ufa/co/ecoplatform/4461242" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
-                popup_d3db57f723bd6fcd4ccc93d0f157ae0c.setContent(html_2101b37ca71a05fdd00cabb7b4da2713);
+                var html_aae3db0cd3e1d389e1761ca22270a30b = $(`<div id="html_aae3db0cd3e1d389e1761ca22270a30b" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Фандомат Ecoplatform в «Ленте»</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Сипайловская, 1</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#27ae60;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Вторсырьё (бумага, пластик, стекло)</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Фандомат для пластиковых бутылок и алюминиевых банок. Метка у здания гипермаркета.</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=56.04254%2C54.764637%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://rting.ru/ufa/co/ecoplatform/4461242" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
+                popup_64ee35a4137b5d700329195114789881.setContent(html_aae3db0cd3e1d389e1761ca22270a30b);
             
         
 
-        marker_3cb8ed5792cf0312d1ba8a6ee0a19a3b.bindPopup(popup_d3db57f723bd6fcd4ccc93d0f157ae0c)
+        marker_3d6f90dd4f9a97862b7a806bdf9fdc28.bindPopup(popup_64ee35a4137b5d700329195114789881)
         ;
 
         
     
     
-            marker_3cb8ed5792cf0312d1ba8a6ee0a19a3b.bindTooltip(
+            marker_3d6f90dd4f9a97862b7a806bdf9fdc28.bindTooltip(
                 `<div>
                      Фандомат Ecoplatform в «Ленте»
                  </div>`,
@@ -2475,7 +2481,7 @@
         
     
                 {
-                    const element = marker_3cb8ed5792cf0312d1ba8a6ee0a19a3b.getElement();
+                    const element = marker_3d6f90dd4f9a97862b7a806bdf9fdc28.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -2483,17 +2489,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_3cb8ed5792cf0312d1ba8a6ee0a19a3b.setIcon(icon_9e131630bb4bdbd5905af0f3797416f3);
+                marker_3d6f90dd4f9a97862b7a806bdf9fdc28.setIcon(icon_69396c14920cdeaed16ab9a4052e2461);
             
     
-            var marker_edd7860e35d114b0c4fcb9de5bccce7d = L.marker(
+            var marker_2f45d99542efb3f6ff963f3697e2392b = L.marker(
                 [54.757358, 56.035865],
                 {
 }
-            ).addTo(map_a3f0edd557536c4171887bb3cb5228ef);
+            ).addTo(map_a0d9faffa423fbdcd2c8266fe5f97377);
         
     
-            var icon_3626092d16140992a7389cba48b157db = L.AwesomeMarkers.icon(
+            var icon_6c2f00c90bfc24d6be04a43d168ca58f = L.AwesomeMarkers.icon(
                 {
   "markerColor": "green",
   "iconColor": "white",
@@ -2504,24 +2510,24 @@
             );
         
     
-        var popup_7597293efae70f1ab7c0955fb1e50969 = L.popup({
+        var popup_afe97af78e2aa04ebca79d5e9bd1e8ba = L.popup({
   "maxWidth": 285,
 });
 
         
             
-                var html_f035e9fafa11ac95489b3888fe593a55 = $(`<div id="html_f035e9fafa11ac95489b3888fe593a55" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Боксы фонда «Второе дыхание» (ТРЦ «Планета»)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Энтузиастов, 20</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#27ae60;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Вторсырьё (бумага, пластик, стекло)</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Принимают чистую одежду и домашний текстиль. Боксы указаны в Henderson (уровень 0), MAAG, ECRU, DUB и VILET (уровень −1).</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=56.035865%2C54.757358%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://kudasdat.ru/viewer/points/43158" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
-                popup_7597293efae70f1ab7c0955fb1e50969.setContent(html_f035e9fafa11ac95489b3888fe593a55);
+                var html_645b2cb3546ff417ee81a52d9889b437 = $(`<div id="html_645b2cb3546ff417ee81a52d9889b437" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Боксы фонда «Второе дыхание» (ТРЦ «Планета»)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Энтузиастов, 20</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#27ae60;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Вторсырьё (бумага, пластик, стекло)</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Принимают чистую одежду и домашний текстиль. Боксы указаны в Henderson (уровень 0), MAAG, ECRU, DUB и VILET (уровень −1).</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=56.035865%2C54.757358%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://kudasdat.ru/viewer/points/43158" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
+                popup_afe97af78e2aa04ebca79d5e9bd1e8ba.setContent(html_645b2cb3546ff417ee81a52d9889b437);
             
         
 
-        marker_edd7860e35d114b0c4fcb9de5bccce7d.bindPopup(popup_7597293efae70f1ab7c0955fb1e50969)
+        marker_2f45d99542efb3f6ff963f3697e2392b.bindPopup(popup_afe97af78e2aa04ebca79d5e9bd1e8ba)
         ;
 
         
     
     
-            marker_edd7860e35d114b0c4fcb9de5bccce7d.bindTooltip(
+            marker_2f45d99542efb3f6ff963f3697e2392b.bindTooltip(
                 `<div>
                      Боксы фонда «Второе дыхание» (ТРЦ «Планета»)
                  </div>`,
@@ -2532,7 +2538,7 @@
         
     
                 {
-                    const element = marker_edd7860e35d114b0c4fcb9de5bccce7d.getElement();
+                    const element = marker_2f45d99542efb3f6ff963f3697e2392b.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -2540,17 +2546,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_edd7860e35d114b0c4fcb9de5bccce7d.setIcon(icon_3626092d16140992a7389cba48b157db);
+                marker_2f45d99542efb3f6ff963f3697e2392b.setIcon(icon_6c2f00c90bfc24d6be04a43d168ca58f);
             
     
-            var marker_07feca78700a9fa18c2988de6f806dfb = L.marker(
+            var marker_5ac7d14795669615881a0eb99ac31f51 = L.marker(
                 [54.69364, 55.824699],
                 {
 }
-            ).addTo(map_a3f0edd557536c4171887bb3cb5228ef);
+            ).addTo(map_a0d9faffa423fbdcd2c8266fe5f97377);
         
     
-            var icon_1a641413073b048cbe191f974bcc9fc8 = L.AwesomeMarkers.icon(
+            var icon_7b4ac0886562bdd2d12f32083c699be6 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "blue",
   "iconColor": "white",
@@ -2561,24 +2567,24 @@
             );
         
     
-        var popup_e98b7f34eaea31af9f96292b39df53ac = L.popup({
+        var popup_af589bf805709bbdc46abb0630a46397 = L.popup({
   "maxWidth": 285,
 });
 
         
             
-                var html_10c9cf26fa2e1b395fab67f41e77f31e = $(`<div id="html_10c9cf26fa2e1b395fab67f41e77f31e" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">«ЭкоЦентр» (Дёма)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Центральная, 23</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#2980b9;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Старые телефоны и техника</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Заявлена утилизация оргтехники и прочей электроники. Приём конкретной модели телефона и условия для физлиц стоит уточнить заранее.</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.824699%2C54.69364%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://urbanplaces.su/ru_respublika-bashkortostan/ufa-gorodskoj-okrug-ufa/card-70000001030984442-ekotsentr" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
-                popup_e98b7f34eaea31af9f96292b39df53ac.setContent(html_10c9cf26fa2e1b395fab67f41e77f31e);
+                var html_964bf22ba60a3ef87e1691c92f2ce7fa = $(`<div id="html_964bf22ba60a3ef87e1691c92f2ce7fa" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">«ЭкоЦентр» (Дёма)</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">г. Уфа, ул. Центральная, 23</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#2980b9;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Старые телефоны и техника</span></div><p style="margin:6px 0;font-size:12px;color:#333;">Заявлена утилизация оргтехники и прочей электроники. Приём конкретной модели телефона и условия для физлиц стоит уточнить заранее.</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.824699%2C54.69364%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a> · <a href="https://urbanplaces.su/ru_respublika-bashkortostan/ufa-gorodskoj-okrug-ufa/card-70000001030984442-ekotsentr" target="_blank" rel="noopener noreferrer" style="color:#555;">Источник</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
+                popup_af589bf805709bbdc46abb0630a46397.setContent(html_964bf22ba60a3ef87e1691c92f2ce7fa);
             
         
 
-        marker_07feca78700a9fa18c2988de6f806dfb.bindPopup(popup_e98b7f34eaea31af9f96292b39df53ac)
+        marker_5ac7d14795669615881a0eb99ac31f51.bindPopup(popup_af589bf805709bbdc46abb0630a46397)
         ;
 
         
     
     
-            marker_07feca78700a9fa18c2988de6f806dfb.bindTooltip(
+            marker_5ac7d14795669615881a0eb99ac31f51.bindTooltip(
                 `<div>
                      «ЭкоЦентр» (Дёма)
                  </div>`,
@@ -2589,7 +2595,7 @@
         
     
                 {
-                    const element = marker_07feca78700a9fa18c2988de6f806dfb.getElement();
+                    const element = marker_5ac7d14795669615881a0eb99ac31f51.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -2597,17 +2603,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_07feca78700a9fa18c2988de6f806dfb.setIcon(icon_1a641413073b048cbe191f974bcc9fc8);
+                marker_5ac7d14795669615881a0eb99ac31f51.setIcon(icon_7b4ac0886562bdd2d12f32083c699be6);
             
     
-            var marker_161454237629972e940dc6129ec98cb1 = L.marker(
+            var marker_387075baf89ba216a25bb36c93607b42 = L.marker(
                 [54.717085, 55.91423],
                 {
 }
-            ).addTo(map_a3f0edd557536c4171887bb3cb5228ef);
+            ).addTo(map_a0d9faffa423fbdcd2c8266fe5f97377);
         
     
-            var icon_2ef845b033f6078df8fb9b3243fe48bc = L.AwesomeMarkers.icon(
+            var icon_26ea68ca9020170f513a6683a49a6893 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "orange",
   "iconColor": "white",
@@ -2618,24 +2624,24 @@
             );
         
     
-        var popup_56681f088c89447db615c5b5871243f2 = L.popup({
+        var popup_ba6185a726854a5e907d098fb8b9cc3e = L.popup({
   "maxWidth": 285,
 });
 
         
             
-                var html_523c967a72b56879663bc8a7f887c46b = $(`<div id="html_523c967a72b56879663bc8a7f887c46b" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Река Белая, летом там плавал</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">Река Белая</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#f39c12;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Батарейки и аккумуляторы</span><span style="display:inline-block;background:#2980b9;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Старые телефоны и техника</span><span style="display:inline-block;background:#27ae60;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Вторсырьё (бумага, пластик, стекло)</span><span style="display:inline-block;background:#8e44ad;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Обмен вещами и своп-маркеты</span><span style="display:inline-block;background:#4c6ef5;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Учёт ресурсов и экомониторинг</span></div><p style="margin:6px 0;font-size:12px;color:#333;">на воде</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.91423%2C54.717085%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
-                popup_56681f088c89447db615c5b5871243f2.setContent(html_523c967a72b56879663bc8a7f887c46b);
+                var html_5f83a03ca1558c6bf2b12d66fb0536d5 = $(`<div id="html_5f83a03ca1558c6bf2b12d66fb0536d5" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Река Белая, летом там плавал</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">Река Белая</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#f39c12;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Батарейки и аккумуляторы</span><span style="display:inline-block;background:#2980b9;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Старые телефоны и техника</span><span style="display:inline-block;background:#27ae60;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Вторсырьё (бумага, пластик, стекло)</span><span style="display:inline-block;background:#8e44ad;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Обмен вещами и своп-маркеты</span><span style="display:inline-block;background:#4c6ef5;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Учёт ресурсов и экомониторинг</span></div><p style="margin:6px 0;font-size:12px;color:#333;">на воде</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.91423%2C54.717085%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
+                popup_ba6185a726854a5e907d098fb8b9cc3e.setContent(html_5f83a03ca1558c6bf2b12d66fb0536d5);
             
         
 
-        marker_161454237629972e940dc6129ec98cb1.bindPopup(popup_56681f088c89447db615c5b5871243f2)
+        marker_387075baf89ba216a25bb36c93607b42.bindPopup(popup_ba6185a726854a5e907d098fb8b9cc3e)
         ;
 
         
     
     
-            marker_161454237629972e940dc6129ec98cb1.bindTooltip(
+            marker_387075baf89ba216a25bb36c93607b42.bindTooltip(
                 `<div>
                      Река Белая, летом там плавал
                  </div>`,
@@ -2646,7 +2652,7 @@
         
     
                 {
-                    const element = marker_161454237629972e940dc6129ec98cb1.getElement();
+                    const element = marker_387075baf89ba216a25bb36c93607b42.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -2654,17 +2660,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_161454237629972e940dc6129ec98cb1.setIcon(icon_2ef845b033f6078df8fb9b3243fe48bc);
+                marker_387075baf89ba216a25bb36c93607b42.setIcon(icon_26ea68ca9020170f513a6683a49a6893);
             
     
-            var marker_130ce01f77348f22fed6909a43f31711 = L.marker(
+            var marker_9eb45eaecfb9a63cd3eb3e594bb2f465 = L.marker(
                 [54.695117, 55.962467],
                 {
 }
-            ).addTo(map_a3f0edd557536c4171887bb3cb5228ef);
+            ).addTo(map_a0d9faffa423fbdcd2c8266fe5f97377);
         
     
-            var icon_46110618a3760e18a0d4fad277a1db6b = L.AwesomeMarkers.icon(
+            var icon_44869a99d65f7c15bea3044768eaf728 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "purple",
   "iconColor": "white",
@@ -2675,24 +2681,24 @@
             );
         
     
-        var popup_4bf75bd3b746156ab45f1cc008c23dae = L.popup({
+        var popup_53494c59196139836807cbd21bcafb7e = L.popup({
   "maxWidth": 285,
 });
 
         
             
-                var html_721349244f86f810e1a4357a39491ea0 = $(`<div id="html_721349244f86f810e1a4357a39491ea0" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Остров</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">Остров Атос</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#8e44ad;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Обмен вещами и своп-маркеты</span></div><p style="margin:6px 0;font-size:12px;color:#333;">вход через воду</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.962467%2C54.695117%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
-                popup_4bf75bd3b746156ab45f1cc008c23dae.setContent(html_721349244f86f810e1a4357a39491ea0);
+                var html_ef331a858d92bb1aa20f8e13ecc69f0b = $(`<div id="html_ef331a858d92bb1aa20f8e13ecc69f0b" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Остров</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">Остров Атос</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#8e44ad;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Обмен вещами и своп-маркеты</span></div><p style="margin:6px 0;font-size:12px;color:#333;">вход через воду</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.962467%2C54.695117%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
+                popup_53494c59196139836807cbd21bcafb7e.setContent(html_ef331a858d92bb1aa20f8e13ecc69f0b);
             
         
 
-        marker_130ce01f77348f22fed6909a43f31711.bindPopup(popup_4bf75bd3b746156ab45f1cc008c23dae)
+        marker_9eb45eaecfb9a63cd3eb3e594bb2f465.bindPopup(popup_53494c59196139836807cbd21bcafb7e)
         ;
 
         
     
     
-            marker_130ce01f77348f22fed6909a43f31711.bindTooltip(
+            marker_9eb45eaecfb9a63cd3eb3e594bb2f465.bindTooltip(
                 `<div>
                      Остров
                  </div>`,
@@ -2703,7 +2709,7 @@
         
     
                 {
-                    const element = marker_130ce01f77348f22fed6909a43f31711.getElement();
+                    const element = marker_9eb45eaecfb9a63cd3eb3e594bb2f465.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -2711,17 +2717,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_130ce01f77348f22fed6909a43f31711.setIcon(icon_46110618a3760e18a0d4fad277a1db6b);
+                marker_9eb45eaecfb9a63cd3eb3e594bb2f465.setIcon(icon_44869a99d65f7c15bea3044768eaf728);
             
     
-            var marker_3bd0dadbf78fb992cc86410533640d5a = L.marker(
+            var marker_31b79dbfc7e6e1346495a018a3f0c927 = L.marker(
                 [54.710045, 55.954657],
                 {
 }
-            ).addTo(map_a3f0edd557536c4171887bb3cb5228ef);
+            ).addTo(map_a0d9faffa423fbdcd2c8266fe5f97377);
         
     
-            var icon_90576e6c6bb904d4b76d83ffc714a864 = L.AwesomeMarkers.icon(
+            var icon_014c4ac0e422d513de779a678854288e = L.AwesomeMarkers.icon(
                 {
   "markerColor": "cadetblue",
   "iconColor": "white",
@@ -2732,24 +2738,24 @@
             );
         
     
-        var popup_5440ca087019ff37d203f20699a9eed8 = L.popup({
+        var popup_53edeb403f68846cb96302464f3c78d6 = L.popup({
   "maxWidth": 285,
 });
 
         
             
-                var html_b45d53335dff3c6637dd296a91b216a3 = $(`<div id="html_b45d53335dff3c6637dd296a91b216a3" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Мост</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">Мост Уфа</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#4c6ef5;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Учёт ресурсов и экомониторинг</span></div><p style="margin:6px 0;font-size:12px;color:#333;">с двух сторон</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.954657%2C54.710045%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
-                popup_5440ca087019ff37d203f20699a9eed8.setContent(html_b45d53335dff3c6637dd296a91b216a3);
+                var html_52d9c1058d8a6c3e61add75d4b4f7dfc = $(`<div id="html_52d9c1058d8a6c3e61add75d4b4f7dfc" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Мост</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">Мост Уфа</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#4c6ef5;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Учёт ресурсов и экомониторинг</span></div><p style="margin:6px 0;font-size:12px;color:#333;">с двух сторон</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=55.954657%2C54.710045%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
+                popup_53edeb403f68846cb96302464f3c78d6.setContent(html_52d9c1058d8a6c3e61add75d4b4f7dfc);
             
         
 
-        marker_3bd0dadbf78fb992cc86410533640d5a.bindPopup(popup_5440ca087019ff37d203f20699a9eed8)
+        marker_31b79dbfc7e6e1346495a018a3f0c927.bindPopup(popup_53edeb403f68846cb96302464f3c78d6)
         ;
 
         
     
     
-            marker_3bd0dadbf78fb992cc86410533640d5a.bindTooltip(
+            marker_31b79dbfc7e6e1346495a018a3f0c927.bindTooltip(
                 `<div>
                      Мост
                  </div>`,
@@ -2760,7 +2766,7 @@
         
     
                 {
-                    const element = marker_3bd0dadbf78fb992cc86410533640d5a.getElement();
+                    const element = marker_31b79dbfc7e6e1346495a018a3f0c927.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -2768,17 +2774,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_3bd0dadbf78fb992cc86410533640d5a.setIcon(icon_90576e6c6bb904d4b76d83ffc714a864);
+                marker_31b79dbfc7e6e1346495a018a3f0c927.setIcon(icon_014c4ac0e422d513de779a678854288e);
             
     
-            var marker_9ea8c69931fc4b4f9530d3b9a4123da3 = L.marker(
+            var marker_2c79914cdd017ad57134737aefe8d7d8 = L.marker(
                 [54.789304, 56.072845],
                 {
 }
-            ).addTo(map_a3f0edd557536c4171887bb3cb5228ef);
+            ).addTo(map_a0d9faffa423fbdcd2c8266fe5f97377);
         
     
-            var icon_c4f4d621953eacc512c5ce8cb9042769 = L.AwesomeMarkers.icon(
+            var icon_d0fd2d148f00db568d6816f9ec8665ac = L.AwesomeMarkers.icon(
                 {
   "markerColor": "orange",
   "iconColor": "white",
@@ -2789,24 +2795,24 @@
             );
         
     
-        var popup_5f2f33ba91b6577cebb94119d6ac8b50 = L.popup({
+        var popup_1e8958307fb78918b4bb6ef5b8d2af64 = L.popup({
   "maxWidth": 285,
 });
 
         
             
-                var html_fff76559bdc712127df5593b2e1c00c7 = $(`<div id="html_fff76559bdc712127df5593b2e1c00c7" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Озеро</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">Озеро какоето</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#f39c12;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Батарейки и аккумуляторы</span></div><p style="margin:6px 0;font-size:12px;color:#333;">плавать</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=56.072845%2C54.789304%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
-                popup_5f2f33ba91b6577cebb94119d6ac8b50.setContent(html_fff76559bdc712127df5593b2e1c00c7);
+                var html_8f3adc66a222913dc1976f6a490a33dc = $(`<div id="html_8f3adc66a222913dc1976f6a490a33dc" style="width: 100.0%; height: 100.0%;"><article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;"><strong style="font-size:14px;display:block;margin-bottom:2px;">Озеро</strong><div style="font-size:12px;color:#555;margin-bottom:6px;">Озеро какоето</div><div style="margin-bottom:4px;"><span style="display:inline-block;background:#f39c12;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">Батарейки и аккумуляторы</span></div><p style="margin:6px 0;font-size:12px;color:#333;">плавать</p><div style="margin-top:8px;font-size:12px;"><a href="https://yandex.ru/maps/?pt=56.072845%2C54.789304%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a></div><div style="font-size:11px;color:#777;margin-top:4px;">Проверено: 2026-12-02</div></article></div>`)[0];
+                popup_1e8958307fb78918b4bb6ef5b8d2af64.setContent(html_8f3adc66a222913dc1976f6a490a33dc);
             
         
 
-        marker_9ea8c69931fc4b4f9530d3b9a4123da3.bindPopup(popup_5f2f33ba91b6577cebb94119d6ac8b50)
+        marker_2c79914cdd017ad57134737aefe8d7d8.bindPopup(popup_1e8958307fb78918b4bb6ef5b8d2af64)
         ;
 
         
     
     
-            marker_9ea8c69931fc4b4f9530d3b9a4123da3.bindTooltip(
+            marker_2c79914cdd017ad57134737aefe8d7d8.bindTooltip(
                 `<div>
                      Озеро
                  </div>`,
@@ -2817,7 +2823,7 @@
         
     
                 {
-                    const element = marker_9ea8c69931fc4b4f9530d3b9a4123da3.getElement();
+                    const element = marker_2c79914cdd017ad57134737aefe8d7d8.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -2825,10 +2831,10 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_9ea8c69931fc4b4f9530d3b9a4123da3.setIcon(icon_c4f4d621953eacc512c5ce8cb9042769);
+                marker_2c79914cdd017ad57134737aefe8d7d8.setIcon(icon_d0fd2d148f00db568d6816f9ec8665ac);
             
     
-            map_a3f0edd557536c4171887bb3cb5228ef.fitBounds(
+            map_a0d9faffa423fbdcd2c8266fe5f97377.fitBounds(
                 [[54.795577, 55.869551], [54.771746, 56.058745], [54.738838, 55.955143], [54.727765, 55.968204], [54.712399, 55.994758], [54.736452, 55.960937], [54.744653, 55.990213], [54.748083, 55.968806], [54.837374, 56.091786], [54.73404, 55.958008], [54.81874, 56.125643], [54.696174, 55.971519], [54.7829, 56.0319], [54.724371, 55.944543], [54.7342, 55.9589], [54.742242, 55.987159], [54.725316, 55.94748], [54.735241, 55.951388], [54.720908, 56.000813], [54.7406, 55.9697], [54.687553, 55.792083], [54.701943, 55.828732], [54.790023, 55.880818], [54.6186, 56.1234], [54.787443, 56.129363], [54.8214, 56.0861], [54.769443, 56.062335], [54.781889, 56.074403], [54.764637, 56.04254], [54.757358, 56.035865], [54.69364, 55.824699], [54.717085, 55.91423], [54.695117, 55.962467], [54.710045, 55.954657], [54.789304, 56.072845]],
                 {"maxZoom": 12, "padding": [30, 45]}
             );
