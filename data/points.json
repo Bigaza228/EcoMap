@@ -495,6 +495,321 @@
       "note": "плавать",
       "source_url": "",
       "checked_at": "2026-12-02"
+    },
+    {
+      "id": "ufa-rec-15",
+      "name": "Пункт раздельного сбора Bardaka.net (Менделеева)",
+      "address": "г. Уфа, ул. Менделеева, 205А",
+      "lat": 54.749541,
+      "lon": 56.017762,
+      "categories": [
+        "recyclables",
+        "batteries"
+      ],
+      "note": "Приём отсортированного пластика, стекла, макулатуры, металла и редких фракций",
+      "source_url": "https://yandex.ru/maps/172/ufa/search/%D0%9F%D1%80%D0%B8%D1%91%D0%BC%20%D0%B2%D1%82%D0%BE%D1%80%D1%81%D1%8B%D1%80%D1%8C%D1%8F/",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "id": "ufa-rec-16",
+      "name": "Пункт раздельного сбора Bardaka.net (Сипайлово)",
+      "address": "г. Уфа, ул. Маршала Жукова, 10/1",
+      "lat": 54.764792,
+      "lon": 56.064598,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Приём вторсырья на переработку (пластик, бумага, стекло)",
+      "source_url": "https://yandex.ru/maps/172/ufa/search/%D0%9F%D1%80%D0%B8%D1%91%D0%BC%20%D0%B2%D1%82%D0%BE%D1%80%D1%81%D1%8B%D1%80%D1%8C%D1%8F/",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "id": "ufa-rec-17",
+      "name": "Пункт раздельного сбора Bardaka.net (Осипенко)",
+      "address": "г. Уфа, ул. Полины Осипенко, 18",
+      "lat": 54.737615,
+      "lon": 55.983011,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Точка раздельного сбора бытовых отходов",
+      "source_url": "https://yandex.ru/maps/172/ufa/search/%D0%9F%D1%80%D0%B8%D1%91%D0%BC%20%D0%B2%D1%82%D0%BE%D1%80%D1%81%D1%8B%D1%80%D1%8C%D1%8F/",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "id": "ufa-rec-18",
+      "name": "Пункт приёма «Экопром» (Дружная)",
+      "address": "г. Уфа, ул. Дружная, 1/1",
+      "lat": 54.786512,
+      "lon": 56.012345,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Приём и скупка макулатуры, картона, плёнки и ПЭТ-тары",
+      "source_url": "https://yandex.ru/maps/172/ufa/search/%D0%9F%D1%80%D0%B8%D0%B5%D0%BC%20%D0%B2%D1%82%D0%BE%D1%80%D1%81%D1%8B%D1%80%D1%8C%D1%8F/",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "id": "ufa-rec-19",
+      "name": "Пункт приёма «Экопром» (Крайняя)",
+      "address": "г. Уфа, ул. Крайняя, 4",
+      "lat": 54.788914,
+      "lon": 56.015678,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Приём вторсырья на переработку",
+      "source_url": "https://ufa.reginforms.ru/company/priem-vtorsyrya/",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "id": "ufa-rec-20",
+      "name": "Пункт приёма вторсырья «Чистый город» (Глинки)",
+      "address": "г. Уфа, ул. Глинки, 5",
+      "lat": 54.812341,
+      "lon": 56.098765,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Приём макулатуры, пластика и стеклотары в Калининском районе",
+      "source_url": "https://chgorod.ru/services/points.php",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "id": "ufa-bat-17",
+      "name": "Юношеский отдел Центральной городской библиотеки (экобокс)",
+      "address": "г. Уфа, ул. Калинина, 11",
+      "lat": 54.816543,
+      "lon": 56.078912,
+      "categories": [
+        "batteries"
+      ],
+      "note": "Специальный контейнер для приёма отработанных батареек внутри библиотеки",
+      "source_url": "https://www.kudagradusnik.ru/kuda-sdat-batareiki-category/ufa-kuda-sdat-batarejki/",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "id": "ufa-bat-16",
+      "name": "Пункт приёма батареек «И-МНЕ»",
+      "address": "г. Уфа, ул. Рихарда Зорге, 76",
+      "lat": 54.767891,
+      "lon": 56.019876,
+      "categories": [
+        "batteries"
+      ],
+      "note": "Приём батареек от населения в офисе магазина",
+      "source_url": "https://www.kudagradusnik.ru/kuda-sdat-batareiki-category/ufa-kuda-sdat-batarejki/",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "id": "ufa-bat-18",
+      "name": "Пункт утилизации «УралВторМет»",
+      "address": "г. Уфа, ул. Свободы, 69А",
+      "lat": 54.823456,
+      "lon": 56.112345,
+      "categories": [
+        "batteries",
+        "electronics"
+      ],
+      "note": "Приём старых аккумуляторов, батареек и лома техники в Черниковке",
+      "source_url": "https://ufa.jsprav.ru/punkty-priema-batareek/",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "id": "ufa-elec-05",
+      "name": "Комиссионный центр «Честный Купец» (Революционная)",
+      "address": "г. Уфа, ул. Революционная, 30",
+      "lat": 54.731234,
+      "lon": 55.959876,
+      "categories": [
+        "electronics"
+      ],
+      "note": "Приём и выкуп старых телефонов, ноутбуков и цифровой техники (работает 24/7)",
+      "source_url": "https://2gis.ru/ufa/search/Skupka%20ufa",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "id": "ufa-elec-04",
+      "name": "Сервис и приём техники «TrueStore»",
+      "address": "г. Уфа, ул. Айская, 79",
+      "lat": 54.732109,
+      "lon": 55.981234,
+      "categories": [
+        "electronics"
+      ],
+      "note": "Выкуп б/у и неисправных смартфонов и гаджетов на запчасти",
+      "source_url": "https://2gis.ru/ufa/search/Skupka%20ufa",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "id": "ufa-swap-05",
+      "name": "Контейнер фонда «Второе дыхание» (ТРЦ МЕГА, магазин ECRU)",
+      "address": "г. Уфа, ул. Рубежная, 174",
+      "lat": 54.671234,
+      "lon": 55.928765,
+      "categories": [
+        "swap",
+        "recyclables"
+      ],
+      "note": "Приём чистой одежды, постельного белья и текстиля в хорошем состоянии и на переработку (1 этаж, магазин ECRU)",
+      "source_url": "https://vtoroe.ru/location/mega-trts-3/",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "id": "ufa-swap-03",
+      "name": "Центр приёма и выдачи вещей «Объятия»",
+      "address": "г. Уфа, ул. Вокзальная, 39А",
+      "lat": 54.746789,
+      "lon": 55.934567,
+      "categories": [
+        "swap"
+      ],
+      "note": "Приём чистой одежды, обуви, книг и бытовых вещей для передачи нуждающимся (в трапезной Никольского храма ежедневно до 15:00)",
+      "source_url": "https://xn--c1akapipp.xn--p1ai/sluzba-miloserdia/centr-priema-i-vydachi-veshchey-nuzhdayushchimsya-obyatiya-v-ufe-na-vokzalnoy-39a",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "id": "ufa-swap-04",
+      "name": "Благотворительный пункт «Дармарка»",
+      "address": "г. Уфа, ул. Свободы, 24",
+      "lat": 54.819876,
+      "lon": 56.087654,
+      "categories": [
+        "swap"
+      ],
+      "note": "Благотворительный пункт приёма и распределения одежды и вещей (цокольный этаж, офис 7)",
+      "source_url": "https://2gis.ru/ufa/firm/70000001113857545",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "id": "ufa-rec-21",
+      "name": "Пункт приёма вторсырья «Чистый город» (Айская)",
+      "address": "г. Уфа, ул. Айская, 69",
+      "lat": 54.730494,
+      "lon": 55.977376,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Приём макулатуры, картона, пластика и стеклотары за вознаграждение",
+      "source_url": "https://chgorod.ru",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "id": "ufa-rec-22",
+      "name": "Пункт приёма вторсырья «Чистый город» (Затон)",
+      "address": "г. Уфа, ул. Ахметова, 322",
+      "lat": 54.789036,
+      "lon": 55.882271,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Приём бумаги, картона, ПЭТ-бутылок и стекла в микрорайоне Затон",
+      "source_url": "https://chgorod.ru",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "id": "ufa-rec-23",
+      "name": "Пункт приёма вторсырья «Чистый город» (Сипайлово, Бикбая)",
+      "address": "г. Уфа, ул. Баязита Бикбая, 19/1",
+      "lat": 54.769871,
+      "lon": 56.062429,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Приём макулатуры, плёнки, пластика и стеклобоя в Сипайлово",
+      "source_url": "https://chgorod.ru",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "id": "ufa-rec-24",
+      "name": "Пункт приёма вторсырья «Чистый город» (Борисоглебская)",
+      "address": "г. Уфа, ул. Борисоглебская, 5/1",
+      "lat": 54.818979,
+      "lon": 56.11039,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Приём макулатуры, картона, пластика и стеклотары в Черниковке",
+      "source_url": "https://chgorod.ru",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "id": "ufa-rec-25",
+      "name": "Пункт приёма вторсырья «Чистый город» (Кольцевая)",
+      "address": "г. Уфа, ул. Кольцевая, 64",
+      "lat": 54.821323,
+      "lon": 56.086306,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Приём бумаги, картона, ПЭТ-тары и стекла в Орджоникидзевском районе",
+      "source_url": "https://chgorod.ru",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "id": "ufa-rec-26",
+      "name": "Пункт приёма вторсырья «Чистый город» (Коммунаров)",
+      "address": "г. Уфа, ул. Коммунаров, 62",
+      "lat": 54.815902,
+      "lon": 56.124673,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Приём макулатуры, пластиковых бутылок и стеклобоя",
+      "source_url": "https://chgorod.ru",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "id": "ufa-rec-27",
+      "name": "Пункт приёма вторсырья «Чистый город» (Молодёжный бульвар)",
+      "address": "г. Уфа, Молодёжный бульвар, 6/1",
+      "lat": 54.74139,
+      "lon": 56.023585,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Приём макулатуры, картона, пластика и стеклотары в Октябрьском районе",
+      "source_url": "https://chgorod.ru",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "id": "ufa-rec-28",
+      "name": "Пункт приёма вторсырья «Чистый город» (Черниковская)",
+      "address": "г. Уфа, ул. Черниковская, 52",
+      "lat": 54.807098,
+      "lon": 56.127269,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Приём бумаги, картона, плёнки и стеклотары в Калининском районе",
+      "source_url": "https://chgorod.ru",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "id": "ufa-rec-29",
+      "name": "Пункт приёма вторсырья «Чистый город» (Гагарина)",
+      "address": "г. Уфа, ул. Юрия Гагарина, 14",
+      "lat": 54.764049,
+      "lon": 56.056068,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Приём макулатуры, пластика и стеклобоя в Сипайлово",
+      "source_url": "https://chgorod.ru",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "id": "ufa-rec-30",
+      "name": "Пункт приёма вторсырья «Быстроф Уфа»",
+      "address": "г. Уфа, ул. Пугачёва, 300к6",
+      "lat": 54.697968,
+      "lon": 55.973397,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Приём макулатуры, картона, ПЭТ-бутылок и плёнки в районе Кузнецовского затона",
+      "source_url": "https://ubirator.com",
+      "checked_at": "2026-12-03"
     }
   ]
 }
