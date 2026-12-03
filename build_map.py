@@ -647,6 +647,230 @@ def build_map(data):
     ))
 
     inject_interactive_ui(city_map, data, marker_vars)
+
+    eco_guide_html = """
+    <style>
+      #eco-guide-btn {
+        position: fixed; bottom: 24px; right: 12px; z-index: 1001;
+        background: linear-gradient(135deg, #17634a 0%, #23734f 100%);
+        color: #fff; border: none; border-radius: 12px;
+        padding: 10px 15px; font: 700 13px/1.2 "Segoe UI", sans-serif;
+        cursor: pointer; box-shadow: 0 4px 14px rgba(23, 99, 74, 0.38);
+        display: flex; align-items: center; gap: 8px;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+      #eco-guide-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(23, 99, 74, 0.48);
+      }
+      @media (max-width: 520px) {
+        #eco-guide-btn { padding: 10px 12px; font-size: 12px; bottom: 26px; }
+      }
+      #eco-guide-modal {
+        display: none; position: fixed; inset: 0; z-index: 2500;
+        background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px);
+        align-items: center; justify-content: center; padding: 14px;
+      }
+      .eg-card {
+        background: #ffffff; width: 100%; max-width: 540px; max-height: 88dvh;
+        border-radius: 18px; overflow: hidden; display: flex; flex-direction: column;
+        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+        font-family: "Segoe UI", -apple-system, sans-serif; color: #1e293b;
+        animation: egPop 0.2s ease-out;
+      }
+      @keyframes egPop {
+        from { opacity: 0; transform: scale(0.96) translateY(8px); }
+        to { opacity: 1; transform: scale(1) translateY(0); }
+      }
+      .eg-header {
+        background: linear-gradient(135deg, #14532d 0%, #17634a 60%, #10b981 100%);
+        color: #fff; padding: 18px 20px; display: flex; justify-content: space-between; align-items: flex-start;
+      }
+      .eg-header h2 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.2px; }
+      .eg-header p { margin: 4px 0 0; font-size: 12px; opacity: 0.9; }
+      .eg-close {
+        background: rgba(255,255,255,0.18); border: none; color: #fff;
+        width: 32px; height: 32px; border-radius: 50%; font-size: 18px;
+        cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      }
+      .eg-close:hover { background: rgba(255,255,255,0.3); }
+      .eg-tabs {
+        display: flex; gap: 6px; padding: 12px 16px; background: #f8fafc;
+        border-bottom: 1px solid #e2e8f0; overflow-x: auto; scrollbar-width: none;
+      }
+      .eg-tabs::-webkit-scrollbar { display: none; }
+      .eg-tab {
+        border: 1px solid #cbd5e1; background: #fff; color: #334155;
+        padding: 7px 12px; border-radius: 20px; font-size: 12px; font-weight: 700;
+        cursor: pointer; white-space: nowrap; display: flex; align-items: center; gap: 6px;
+        transition: all 0.15s;
+      }
+      .eg-tab.active {
+        background: #17634a; color: #fff; border-color: #17634a;
+        box-shadow: 0 2px 8px rgba(23, 99, 74, 0.25);
+      }
+      .eg-body { padding: 16px 20px; overflow-y: auto; flex: 1; }
+      .eg-panel { display: none; }
+      .eg-panel.active { display: block; }
+      .eg-banner {
+        background: #f0fdf4; border-left: 4px solid #10b981; padding: 10px 12px;
+        border-radius: 8px; font-size: 13px; color: #14532d; margin-bottom: 14px; line-height: 1.45;
+      }
+      .eg-steps { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+      .eg-step {
+        display: flex; gap: 10px; align-items: flex-start; background: #f8fafc;
+        padding: 10px 12px; border-radius: 10px; border: 1px solid #e2e8f0;
+      }
+      .eg-num {
+        width: 22px; height: 22px; border-radius: 50%; background: #17634a; color: #fff;
+        font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      }
+      .eg-step-text { font-size: 13px; line-height: 1.4; }
+      .eg-step-text strong { display: block; color: #0f172a; margin-bottom: 2px; }
+      .eg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+      @media (max-width: 480px) { .eg-grid { grid-template-columns: 1fr; } }
+      .eg-box-yes { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 10px; padding: 10px 12px; }
+      .eg-box-no { background: #fef2f2; border: 1px solid #fecaca; border-radius: 10px; padding: 10px 12px; }
+      .eg-box-title { font-size: 12px; font-weight: 800; margin-bottom: 6px; display: flex; align-items: center; gap: 5px; }
+      .eg-box-yes .eg-box-title { color: #065f46; }
+      .eg-box-no .eg-box-title { color: #991b1b; }
+      .eg-list { margin: 0; padding-left: 16px; font-size: 12px; line-height: 1.45; color: #334155; }
+      .eg-checklist {
+        background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 12px;
+      }
+      .eg-checklist-title { font-size: 12px; font-weight: 800; color: #92400e; margin-bottom: 8px; }
+      .eg-check-item {
+        display: flex; align-items: center; gap: 8px; font-size: 12px; color: #451a03;
+        margin-bottom: 6px; cursor: pointer; user-select: none;
+      }
+      .eg-check-item:last-child { margin-bottom: 0; }
+      .eg-check-item input { accent-color: #17634a; width: 15px; height: 15px; }
+    </style>
+
+    <button id="eco-guide-btn" type="button">
+      <i class="fa fa-book" aria-hidden="true"></i>
+      <span>Правила сдачи</span>
+    </button>
+
+    <div id="eco-guide-modal" role="dialog" aria-modal="true" aria-labelledby="eg-title">
+      <div class="eg-card">
+        <div class="eg-header">
+          <div>
+            <h2 id="eg-title">Памятка по подготовке вторсырья</h2>
+            <p>Сдайте правильно с первого раза — без отказа на пункте</p>
+          </div>
+          <button type="button" class="eg-close" id="eg-close-btn" aria-label="Закрыть">&times;</button>
+        </div>
+
+        <div class="eg-tabs" role="tablist">
+          <button type="button" class="eg-tab active" data-tab="bat"><i class="fa fa-bolt"></i> Батарейки</button>
+          <button type="button" class="eg-tab" data-tab="elec"><i class="fa fa-mobile"></i> Техника</button>
+          <button type="button" class="eg-tab" data-tab="rec"><i class="fa fa-recycle"></i> Пластик и бумага</button>
+          <button type="button" class="eg-tab" data-tab="swap"><i class="fa fa-shopping-bag"></i> Одежда и своп</button>
+          <button type="button" class="eg-tab" data-tab="danger"><i class="fa fa-exclamation-triangle"></i> Опасное</button>
+        </div>
+
+        <div class="eg-body">
+          <!-- Батарейки -->
+          <div class="eg-panel active" id="eg-panel-bat">
+            <div class="eg-banner">Одна пальчиковая батарейка загрязняет тяжёлыми металлами до <strong>20 м² почвы</strong> или <strong>400 литров воды</strong>.</div>
+            <div class="eg-steps">
+              <div class="eg-step"><div class="eg-num">1</div><div class="eg-step-text"><strong>Заклейте контакты скотчем</strong>Особое внимание — литиевым батарейкам-таблеткам и «Кронам»: при соприкосновении в боксе они могут нагреться и загореться.</div></div>
+              <div class="eg-step"><div class="eg-num">2</div><div class="eg-step-text"><strong>Храните в сухой пластиковой ёмкости</strong>Держите дома в закрытой бутылке или контейнере подальше от батарей отопления и детей.</div></div>
+            </div>
+            <div class="eg-grid">
+              <div class="eg-box-yes"><div class="eg-box-title">✔ Принимают в экобоксах</div><ul class="eg-list"><li>Пальчиковые (AA, AAA)</li><li>Таблетки, «Крона», мизинчиковые</li><li>Аккумуляторы от телефонов</li></ul></div>
+              <div class="eg-box-no"><div class="eg-box-title">✖ Не бросать в обычный бокс</div><ul class="eg-list"><li>Автомобильные АКБ (нужен спецпункт)</li><li>Сильно вздутые или текущие элементы (упаковать в герметичный пакет)</li></ul></div>
+            </div>
+          </div>
+
+          <!-- Техника -->
+          <div class="eg-panel" id="eg-panel-elec">
+            <div class="eg-banner">Старая электроника содержит золото, медь, литий и токсичный свинец — её перерабатывают на специализированных заводах.</div>
+            <div class="eg-steps">
+              <div class="eg-step"><div class="eg-num">1</div><div class="eg-step-text"><strong>Удалите личные данные</strong>Сделайте сброс смартфона или ноутбука до заводских настроек и отвяжите аккаунты (Apple ID / Google).</div></div>
+              <div class="eg-step"><div class="eg-num">2</div><div class="eg-step-text"><strong>Достаньте SIM-карту и флешку</strong>Проверьте все слоты перед передачей устройства приёмщику или в бокс.</div></div>
+              <div class="eg-step"><div class="eg-num">3</div><div class="eg-step-text"><strong>Не разбирайте корпус самостоятельно</strong>Плата и экран безопасны только в собранном виде.</div></div>
+            </div>
+          </div>
+
+          <!-- Пластик и бумага -->
+          <div class="eg-panel" id="eg-panel-rec">
+            <div class="eg-banner">Главное правило переработки: вторсырьё должно быть <strong>чистым, сухим и компактным</strong>.</div>
+            <div class="eg-steps">
+              <div class="eg-step"><div class="eg-num">1</div><div class="eg-step-text"><strong>Сполосните и высушите</strong>Остатки еды и жира портят всю партию пластика или макулатуры при переработке.</div></div>
+              <div class="eg-step"><div class="eg-num">2</div><div class="eg-step-text"><strong>Сожмите бутылки и коробки</strong>Смятая ПЭТ-бутылка занимает в 4 раза меньше места в контейнере.</div></div>
+              <div class="eg-step"><div class="eg-num">3</div><div class="eg-step-text"><strong>Проверьте маркировку в треугольнике</strong>Ищите цифры <strong>1 (PET)</strong>, <strong>2 (HDPE)</strong>, <strong>4 (LDPE)</strong>, <strong>5 (PP)</strong>.</div></div>
+            </div>
+            <div class="eg-grid">
+              <div class="eg-box-yes"><div class="eg-box-title">✔ Берут почти везде</div><ul class="eg-list"><li>Бутылки от воды и напитков (1 PET)</li><li>Флаконы от шампуней (2 HDPE)</li><li>Картон, офисная бумага, книги</li></ul></div>
+              <div class="eg-box-no"><div class="eg-box-title">✖ Не принимают</div><ul class="eg-list"><li>Чеки (это термобумага с бисфенолом)</li><li>Грязные коробки от пиццы</li><li>Пластик с маркировкой 3 (PVC) и 7</li></ul></div>
+            </div>
+          </div>
+
+          <!-- Одежда и своп -->
+          <div class="eg-panel" id="eg-panel-swap">
+            <div class="eg-banner">Вещи в хорошем состоянии передаются нуждающимся или на своп-маркеты, а изношенный текстиль идёт на обтирочную ветошь.</div>
+            <div class="eg-steps">
+              <div class="eg-step"><div class="eg-num">1</div><div class="eg-step-text"><strong>Постирайте и высушите вещи</strong>В контейнеры принимают только чистую сухую одежду без плесени и резких запахов.</div></div>
+              <div class="eg-step"><div class="eg-num">2</div><div class="eg-step-text"><strong>Разделите на два пакета</strong>Отдельно — вещи для носки (целые молнии, без пятен), отдельно — ветошь на переработку.</div></div>
+              <div class="eg-step"><div class="eg-num">3</div><div class="eg-step-text"><strong>Упакуйте в плотный пакет</strong>Завяжите пакет, чтобы вещи не испачкались при выгрузке из контейнера.</div></div>
+            </div>
+          </div>
+
+          <!-- Опасное -->
+          <div class="eg-panel" id="eg-panel-danger">
+            <div class="eg-banner" style="background:#fef2f2;border-left-color:#ef4444;color:#7f1d1d;">Ртутные градусники и энергосберегающие лампы <strong>категорически запрещено</strong> выбрасывать в мусоропровод и обычные урны.</div>
+            <div class="eg-steps">
+              <div class="eg-step"><div class="eg-num">1</div><div class="eg-step-text"><strong>Используйте родной футляр или коробку</strong>Перевозите градусник и лампы в жёсткой упаковке, чтобы колба не разбилась по дороге.</div></div>
+              <div class="eg-step"><div class="eg-num">2</div><div class="eg-step-text"><strong>Сдавайте только в спецпункты</strong>Ищите на карте точки с категорией «Учёт ресурсов и экомониторинг» или обращайтесь в ЕДДС Уфы.</div></div>
+            </div>
+          </div>
+
+          <!-- Интерактивный чек-лист перед выходом -->
+          <div class="eg-checklist">
+            <div class="eg-checklist-title">Мини-чек-лист перед выходом из дома:</div>
+            <label class="eg-check-item"><input type="checkbox"> Контакты у батареек заклеены, пакеты завязаны</label>
+            <label class="eg-check-item"><input type="checkbox"> Вторсырьё чистое, сухое и сжато по объёму</label>
+            <label class="eg-check-item"><input type="checkbox"> Проверил адрес и график работы точки на карте</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      window.addEventListener("load", function() {
+        const guideBtn = document.getElementById("eco-guide-btn");
+        const guideModal = document.getElementById("eco-guide-modal");
+        const closeBtn = document.getElementById("eg-close-btn");
+        const tabs = document.querySelectorAll(".eg-tab");
+        const panels = document.querySelectorAll(".eg-panel");
+
+        guideBtn.addEventListener("click", () => { guideModal.style.display = "flex"; });
+        closeBtn.addEventListener("click", () => { guideModal.style.display = "none"; });
+        guideModal.addEventListener("click", (e) => {
+          if (e.target === guideModal) guideModal.style.display = "none";
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && guideModal.style.display === "flex") {
+            guideModal.style.display = "none";
+          }
+        });
+
+        tabs.forEach(tab => {
+          tab.addEventListener("click", () => {
+            tabs.forEach(t => t.classList.remove("active"));
+            panels.forEach(p => p.classList.remove("active"));
+            tab.classList.add("active");
+            const target = document.getElementById("eg-panel-" + tab.dataset.tab);
+            if (target) target.classList.add("active");
+          });
+        });
+      });
+    </script>
+    """
+    city_map.get_root().html.add_child(folium.Element(eco_guide_html))
+
     return city_map
 
 
