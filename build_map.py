@@ -70,12 +70,26 @@ def point_card(point, categories):
             'rel="noopener noreferrer" style="color:#555;">Источник</a>'
         )
 
+    actions = (
+        '<div class="eco-popup-actions">'
+        f'<button type="button" class="eco-popup-btn" data-eco-share '
+        f'data-point-id="{html_text(point["id"])}" data-point-lat="{point["lat"]}" '
+        f'data-point-lon="{point["lon"]}" data-point-name="{html_text(point["name"])}">'
+        '<i class="fa fa-share-alt" aria-hidden="true"></i> Поделиться</button>'
+        f'<button type="button" class="eco-popup-btn eco-popup-btn-primary" data-eco-route '
+        f'data-point-id="{html_text(point["id"])}" data-point-lat="{point["lat"]}" '
+        f'data-point-lon="{point["lon"]}" data-point-name="{html_text(point["name"])}">'
+        '<i class="fa fa-location-arrow" aria-hidden="true"></i> Маршрут</button>'
+        '</div>'
+    )
+
     return (
         '<article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;">'
         f'<strong style="font-size:14px;display:block;margin-bottom:2px;">{html_text(point["name"])}</strong>'
         f'<div style="font-size:12px;color:#555;margin-bottom:6px;">{html_text(point["address"])}</div>'
         f'<div style="margin-bottom:4px;">{badges}</div>'
         f'{description}'
+        f'{actions}'
         f'<div style="margin-top:8px;font-size:12px;">'
         f'<a href="https://yandex.ru/maps/?{html_text(params)}" '
         f'target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">'
@@ -176,6 +190,25 @@ def inject_interactive_ui(city_map, data, marker_vars):
       .eco-map-action:focus-visible {{ outline:3px solid #42916f; outline-offset:2px; }}
       .eco-map-action.primary {{ background:#17634a; color:white; border-color:#17634a; }}
       .eco-map-action.primary:hover {{ background:#124c39; }}
+      .eco-popup-actions {{ display:flex; gap:7px; margin-top:9px; }}
+      .eco-popup-btn {{ display:inline-flex; align-items:center; justify-content:center; gap:6px;
+        min-height:34px; padding:6px 9px; border:1px solid #c1d2c8; border-radius:8px;
+        background:#fff; color:#205540; font:600 12px/1.2 "Segoe UI",sans-serif; cursor:pointer; }}
+      .eco-popup-btn:hover {{ background:#edf5ef; }}
+      .eco-popup-btn-primary {{ background:#17634a; color:#fff; border-color:#17634a; }}
+      .eco-popup-btn-primary:hover {{ background:#124c39; }}
+      #eco-route-panel {{ position:fixed; top:64px; right:12px; z-index:1400;
+        display:none; width:min(320px, calc(100vw - 24px)); box-sizing:border-box;
+        padding:12px 14px; border:1px solid #c1d2c8; border-radius:12px;
+        background:rgba(255,255,255,.98); color:#173c31; font:13px/1.4 "Segoe UI",sans-serif;
+        box-shadow:0 4px 16px #163d2830; }}
+      #eco-route-panel.visible {{ display:block; }}
+      #eco-route-head {{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }}
+      #eco-route-title {{ font-size:14px; font-weight:800; }}
+      #eco-route-details {{ margin-top:5px; color:#45574d; }}
+      #eco-route-credit {{ display:block; margin-top:8px; color:#718078; font-size:10px; }}
+      #eco-route-close {{ flex:0 0 28px; width:28px; height:28px; border:0; border-radius:50%;
+        background:#edf3ee; color:#205540; font-size:19px; line-height:1; cursor:pointer; }}
       #eco-add-btn {{ top:12px; }}
       #eco-add-btn.active {{ background:#af3737; border-color:#af3737; }}
       #eco-games-btn, #eco-guide-btn {{ min-width:146px; }}
@@ -215,6 +248,9 @@ def inject_interactive_ui(city_map, data, marker_vars):
         }}
         body #eco-guide-modal {{ padding:8px; }}
         #eco-guide-modal .eg-card {{ max-height:calc(100dvh - 16px); }}
+        #eco-route-panel {{ top:62px; right:8px; width:min(310px, calc(100vw - 16px)); }}
+        .eco-popup-actions {{ flex-wrap:wrap; }}
+        .eco-popup-btn {{ flex:1; }}
       }}
 
       #eco-pick-banner {{
@@ -282,6 +318,17 @@ def inject_interactive_ui(city_map, data, marker_vars):
       Нажмите на нужное место на карте или <button type="button" id="eco-gps-pick" style="background:#10b981;color:#fff;border:none;border-radius:10px;padding:3px 8px;margin-left:4px;cursor:pointer;font-weight:bold;">взять мою геопозицию</button>
     </div>
 
+    <section id="eco-route-panel" aria-live="polite">
+      <div id="eco-route-head">
+        <div>
+          <div id="eco-route-title">Маршрут</div>
+          <div id="eco-route-details"></div>
+        </div>
+        <button type="button" id="eco-route-close" aria-label="Закрыть маршрут">×</button>
+      </div>
+      <small id="eco-route-credit"></small>
+    </section>
+
     <div id="eco-modal">
       <div class="eco-dialog">
         <h3>Новая точка на карте</h3>
@@ -312,6 +359,12 @@ def inject_interactive_ui(city_map, data, marker_vars):
         const BASE_POINTS = {search_index_json};
         const FOLIUM_MARKERS = {marker_refs_js};
         const STORAGE_KEY = "ecomap_ufa_local_points_v1";
+        const routeLayer = L.layerGroup().addTo(map);
+        const routePanel = document.getElementById("eco-route-panel");
+        const routeTitle = document.getElementById("eco-route-title");
+        const routeDetails = document.getElementById("eco-route-details");
+        const routeCredit = document.getElementById("eco-route-credit");
+        let activeRouteRequest = 0;
 
         let isServerMode = false;
         let pickMode = false;
@@ -409,6 +462,184 @@ def inject_interactive_ui(city_map, data, marker_vars):
 
         function escapeHtml(str) {{
           return String(str || "").replace(/[&<>"']/g, m => ({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[m]));
+        }}
+
+        function showFeatureMessage(title, details) {{
+          activeRouteRequest++;
+          routeLayer.clearLayers();
+          routeTitle.textContent = title;
+          routeDetails.textContent = details;
+          routeCredit.textContent = "";
+          routePanel.classList.add("visible");
+        }}
+
+        function closeRoutePanel() {{
+          activeRouteRequest++;
+          routeLayer.clearLayers();
+          routePanel.classList.remove("visible");
+        }}
+
+        document.getElementById("eco-route-close").addEventListener("click", closeRoutePanel);
+
+        function readPointFromAction(button) {{
+          const lat = Number(button.dataset.pointLat);
+          const lon = Number(button.dataset.pointLon);
+          if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return null;
+          return {{
+            id: button.dataset.pointId || "shared-point",
+            name: button.dataset.pointName || "Пункт приёма",
+            lat,
+            lon
+          }};
+        }}
+
+        async function sharePoint(point) {{
+          const url = new URL(window.location.href);
+          url.hash = "";
+          url.searchParams.delete("v");
+          url.searchParams.set("eco_point", point.id || "shared-point");
+          url.searchParams.set("eco_lat", String(point.lat));
+          url.searchParams.set("eco_lon", String(point.lon));
+          url.searchParams.set("eco_name", point.name || "Пункт приёма");
+
+          try {{
+            if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("clipboard unavailable");
+            await navigator.clipboard.writeText(url.toString());
+            showFeatureMessage("Ссылка скопирована", "Отправьте её человеку — EcoMap откроется около этой точки.");
+          }} catch (error) {{
+            window.prompt("Скопируйте ссылку на точку:", url.toString());
+          }}
+        }}
+
+        function formatRouteDistance(meters) {{
+          return meters < 1000 ? Math.round(meters) + " м"
+            : (meters / 1000).toLocaleString("ru-RU", {{maximumFractionDigits: 1}}) + " км";
+        }}
+
+        function buildWalkingRoute(point) {{
+          if (!navigator.geolocation) {{
+            showFeatureMessage("Геолокация недоступна", "Этот браузер не поддерживает определение местоположения.");
+            return;
+          }}
+
+          const requestId = ++activeRouteRequest;
+          routeLayer.clearLayers();
+          routeTitle.textContent = "Определяем ваше местоположение…";
+          routeDetails.textContent = "Разрешите доступ к геолокации, когда браузер спросит.";
+          routeCredit.textContent = "";
+          routePanel.classList.add("visible");
+
+          navigator.geolocation.getCurrentPosition(async position => {{
+            if (requestId !== activeRouteRequest) return;
+            const userLat = position.coords.latitude;
+            const userLon = position.coords.longitude;
+            routeTitle.textContent = "Строим пешеходный маршрут…";
+            routeDetails.textContent = "Ищем путь по дорожной сети OpenStreetMap.";
+
+            const coordinates = `${{userLon}},${{userLat}};${{point.lon}},${{point.lat}}`;
+            const routeUrl = "https://routing.openstreetmap.de/routed-foot/route/v1/driving/"
+              + coordinates + "?overview=full&geometries=geojson&steps=false";
+
+            try {{
+              const response = await fetch(routeUrl, {{headers: {{"Accept": "application/json"}}}});
+              if (!response.ok) throw new Error("Сервис маршрутов временно недоступен.");
+              const result = await response.json();
+              if (requestId !== activeRouteRequest) return;
+              if (result.code !== "Ok" || !result.routes || !result.routes.length) {{
+                throw new Error("Не удалось найти пешеходный маршрут до этой точки.");
+              }}
+
+              const route = result.routes[0];
+              const line = L.geoJSON(route.geometry, {{
+                style: {{color: "#17634a", weight: 6, opacity: 0.88, lineCap: "round", lineJoin: "round"}}
+              }}).addTo(routeLayer);
+              L.circleMarker([userLat, userLon], {{
+                radius: 7, color: "#ffffff", weight: 2, fillColor: "#0ea5a4", fillOpacity: 1
+              }}).addTo(routeLayer).bindTooltip("Вы здесь");
+
+              const bounds = line.getBounds();
+              if (bounds.isValid()) map.fitBounds(bounds, {{padding: [55, 55], maxZoom: 16}});
+
+              const minutes = Math.max(1, Math.round(route.duration / 60));
+              routeTitle.textContent = "Маршрут до точки построен";
+              routeDetails.textContent = `${{formatRouteDistance(route.distance)}} · примерно ${{minutes}} мин пешком · ${{point.name}}`;
+              routeCredit.innerHTML = 'Маршрут рассчитан сервисом <a href="https://routing.openstreetmap.de/" target="_blank" rel="noopener noreferrer" style="color:#17634a;">FOSSGIS Routing</a> по данным <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" style="color:#17634a;">OpenStreetMap</a>.';
+            }} catch (error) {{
+              if (requestId !== activeRouteRequest) return;
+              routeTitle.textContent = "Не удалось построить маршрут";
+              routeDetails.textContent = error.message || "Проверьте интернет-соединение и попробуйте ещё раз.";
+              routeCredit.textContent = "Можно повторить попытку кнопкой «Маршрут» в карточке точки.";
+            }}
+          }}, error => {{
+            if (requestId !== activeRouteRequest) return;
+            routeTitle.textContent = "Не удалось определить местоположение";
+            if (error.code === 1) {{
+              routeDetails.textContent = "Доступ запрещён. Разрешите геолокацию для EcoMap в настройках браузера и снова нажмите «Маршрут».";
+            }} else if (error.code === 3) {{
+              routeDetails.textContent = "Браузер не дождался ответа от геолокации. Попробуйте ещё раз.";
+            }} else {{
+              routeDetails.textContent = "Проверьте настройки геолокации устройства и попробуйте ещё раз.";
+            }}
+            routeCredit.textContent = "Для геолокации нужен HTTPS или локальный адрес localhost.";
+          }}, {{enableHighAccuracy: true, timeout: 15000, maximumAge: 30000}});
+        }}
+
+        document.addEventListener("click", event => {{
+          const shareButton = event.target.closest("[data-eco-share]");
+          const routeButton = event.target.closest("[data-eco-route]");
+          if (!shareButton && !routeButton) return;
+          event.preventDefault();
+          event.stopPropagation();
+          const button = shareButton || routeButton;
+          const point = readPointFromAction(button);
+          if (!point) {{
+            showFeatureMessage("Не удалось обработать точку", "Проверьте её координаты и попробуйте ещё раз.");
+            return;
+          }}
+          if (shareButton) sharePoint(point);
+          else buildWalkingRoute(point);
+        }});
+
+        function openPointPopup(point) {{
+          const marker = point.isLocal ? localMarkersMap[point.id] : FOLIUM_MARKERS[point.id];
+          if (marker) {{
+            map.flyTo([point.lat, point.lon], 17, {{duration: 0.7}});
+            window.setTimeout(() => marker.openPopup(), 750);
+          }}
+        }}
+
+        function openSharedPointFromUrl() {{
+          const params = new URLSearchParams(window.location.search);
+          const id = params.get("eco_point");
+          const lat = Number(params.get("eco_lat"));
+          const lon = Number(params.get("eco_lon"));
+          if (!id || !Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return;
+
+          const basePoint = BASE_POINTS.find(point => point.id === id);
+          if (basePoint) {{
+            openPointPopup(basePoint);
+            return;
+          }}
+
+          const localPoint = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]").find(point => point.id === id);
+          if (localPoint) {{
+            openPointPopup({{...localPoint, isLocal: true}});
+            return;
+          }}
+
+          const name = params.get("eco_name") || "Точка, которой поделились";
+          const popupHtml = `
+            <article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;">
+              <strong style="font-size:14px;display:block;margin-bottom:5px;">${{escapeHtml(name)}}</strong>
+              <div style="font-size:12px;color:#647067;margin-bottom:7px;">Метка открыта по ссылке. Запись не добавлена в общую базу EcoMap.</div>
+              <div class="eco-popup-actions">
+                <button type="button" class="eco-popup-btn" data-eco-share data-point-id="${{escapeHtml(id)}}" data-point-lat="${{lat}}" data-point-lon="${{lon}}" data-point-name="${{escapeHtml(name)}}">Поделиться</button>
+                <button type="button" class="eco-popup-btn eco-popup-btn-primary" data-eco-route data-point-id="${{escapeHtml(id)}}" data-point-lat="${{lat}}" data-point-lon="${{lon}}" data-point-name="${{escapeHtml(name)}}">Маршрут</button>
+              </div>
+            </article>`;
+          const sharedMarker = L.marker([lat, lon]).addTo(map).bindPopup(popupHtml, {{maxWidth: 285}});
+          map.flyTo([lat, lon], 17, {{duration: 0.7}});
+          window.setTimeout(() => sharedMarker.openPopup(), 750);
         }}
 
         function getAllSearchablePoints() {{
@@ -514,6 +745,10 @@ def inject_interactive_ui(city_map, data, marker_vars):
               <div style="font-size:12px;color:#555;margin-bottom:6px;">${{escapeHtml(pt.address)}}</div>
               <div style="margin-bottom:4px;">${{badges}}</div>
               ${{pt.note ? `<p style="margin:6px 0;font-size:12px;color:#333;">${{escapeHtml(pt.note)}}</p>` : ""}}
+              <div class="eco-popup-actions">
+                <button type="button" class="eco-popup-btn" data-eco-share data-point-id="${{escapeHtml(pt.id)}}" data-point-lat="${{pt.lat}}" data-point-lon="${{pt.lon}}" data-point-name="${{escapeHtml(pt.name)}}"><i class="fa fa-share-alt" aria-hidden="true"></i> Поделиться</button>
+                <button type="button" class="eco-popup-btn eco-popup-btn-primary" data-eco-route data-point-id="${{escapeHtml(pt.id)}}" data-point-lat="${{pt.lat}}" data-point-lon="${{pt.lon}}" data-point-name="${{escapeHtml(pt.name)}}"><i class="fa fa-location-arrow" aria-hidden="true"></i> Маршрут</button>
+              </div>
               <div style="margin-top:8px;font-size:12px;">
                 <a href="https://yandex.ru/maps/?pt=${{pt.lon}},${{pt.lat}},pm2rdm&z=17" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;text-decoration:none;">Открыть в Яндекс Картах</a>
               </div>
@@ -556,6 +791,7 @@ def inject_interactive_ui(city_map, data, marker_vars):
         fetch("/api/health").then(r => {{ if (r.ok) isServerMode = true; }}).catch(() => {{ isServerMode = false; }});
         reloadLocalPoints();
         updateMarkerVisibility();
+        openSharedPointFromUrl();
 
         function togglePickMode(state) {{
           pickMode = state;
