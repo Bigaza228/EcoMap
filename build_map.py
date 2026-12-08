@@ -7,6 +7,7 @@ import folium
 
 from sorting_game import SORTING_GAME_HTML
 from folium.plugins import LocateControl
+from eco_planner import inject_eco_planner
 
 ROOT = Path(__file__).resolve().parent
 DATA_FILE = ROOT / "data" / "points.json"
@@ -819,6 +820,11 @@ def inject_interactive_ui(city_map, data, marker_vars):
         document.getElementById("eco-cancel-btn").addEventListener("click", () => {{ modal.style.display = "none"; }});
 
         map.on("click", (e) => {{
+          if (window.EcoPlannerState && window.EcoPlannerState.selectingStart) {{
+            window.EcoPlannerState.selectingStart = false;
+            window.EcoPlannerState.onStartSelected(e.latlng);
+            return;
+          }}
           if (pickMode) openModalWithCoords(e.latlng.lat, e.latlng.lng);
         }});
 
@@ -1488,6 +1494,7 @@ def build_map(data):
     city_map.get_root().html.add_child(folium.Element(eco_guide_html))
 
     inject_games(city_map)
+    inject_eco_planner(city_map, data)
 
     return city_map
 
