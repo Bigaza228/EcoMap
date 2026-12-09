@@ -194,7 +194,6 @@ HTML_TEMPLATE = r'''
   #ep-start-pick-banner.visible { display:flex; align-items:center; gap:10px; }
   #ep-start-pick-cancel { border:0; border-radius:7px; padding:5px 8px; background:#ffffff22; color:white; cursor:pointer; }
   @media(max-width:640px) {
-    #eco-planner-open { top:62px; right:8px; min-height:42px; padding:0 11px; }
     #eco-planner-overlay { padding:7px; }
     .ep-window { max-height:calc(100dvh - 14px); border-radius:15px; }
     .ep-header { padding:15px; }
@@ -209,9 +208,19 @@ HTML_TEMPLATE = r'''
     .ep-stat strong { font-size:17px; }
     .ep-stat small { font-size:9px; }
   }
+  @media (max-width:520px) {
+    #eco-planner-open {
+      top:62px; right:8px; width:44px; height:44px; box-sizing:border-box;
+      padding:0; justify-content:center;
+    }
+    #eco-planner-open .ep-open-label { display:none; }
+  }
 </style>
 
-<button id="eco-planner-open" type="button"><span aria-hidden="true">♻</span> EcoPlanner</button>
+<button id="eco-planner-open" type="button" aria-label="EcoPlanner">
+  <i class="fa fa-recycle" aria-hidden="true"></i>
+  <span class="ep-open-label">EcoPlanner</span>
+</button>
 <div id="ep-start-pick-banner" role="status">
   Нажмите на карту, чтобы указать начало маршрута.
   <button id="ep-start-pick-cancel" type="button">Отмена</button>
