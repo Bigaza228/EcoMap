@@ -309,13 +309,7 @@
     }
   ],
   "point_acceptance": {
-    "ufa-bat-01": [
-      "batteries"
-    ],
     "ufa-bat-02": [
-      "batteries"
-    ],
-    "ufa-bat-03": [
       "batteries"
     ],
     "ufa-bat-04": [
@@ -341,69 +335,80 @@
     "ufa-bat-10": [
       "batteries"
     ],
-    "ufa-bat-16": [
-      "batteries"
-    ],
-    "ufa-bat-17": [
-      "batteries"
-    ],
     "ufa-bat-18": [
-      "batteries",
-      "electronics"
+      "metal_scrap"
     ],
     "ufa-bat-19": [
       "batteries"
     ],
-    "ufa-elec-01": [
-      "electronics"
-    ],
-    "ufa-elec-02": [
-      "phones"
-    ],
-    "ufa-elec-04": [
-      "phones"
-    ],
-    "ufa-elec-05": [
-      "phones",
-      "electronics"
-    ],
     "ufa-rec-01": [
       "paper",
-      "cardboard",
-      "pet_bottles",
-      "plastic_film",
-      "glass"
+      "cardboard"
     ],
     "ufa-rec-02": [
       "paper",
-      "other_plastic",
-      "glass",
-      "batteries"
+      "cardboard"
     ],
     "ufa-rec-03": [
       "paper",
-      "other_plastic",
-      "glass"
+      "cardboard"
     ],
     "ufa-rec-04": [
       "paper",
-      "cardboard",
-      "pet_bottles",
-      "other_plastic"
+      "cardboard"
     ],
     "ufa-rec-05": [
       "paper",
       "cardboard",
-      "plastic_film"
+      "pet_bottles",
+      "plastic_film",
+      "other_plastic"
     ],
     "ufa-rec-06": [
       "paper",
-      "glass"
+      "cardboard",
+      "pet_bottles",
+      "other_plastic",
+      "plastic_film",
+      "glass",
+      "aluminum_cans"
+    ],
+    "ufa-rec-07": [
+      "paper",
+      "cardboard",
+      "pet_bottles",
+      "other_plastic",
+      "plastic_film",
+      "glass",
+      "aluminum_cans"
+    ],
+    "ufa-rec-08": [
+      "paper",
+      "cardboard",
+      "pet_bottles",
+      "other_plastic",
+      "plastic_film",
+      "glass",
+      "aluminum_cans"
+    ],
+    "ufa-rec-09": [
+      "paper",
+      "cardboard"
+    ],
+    "ufa-rec-10": [
+      "paper",
+      "cardboard"
+    ],
+    "ufa-rec-11": [
+      "paper",
+      "cardboard"
     ],
     "ufa-rec-12": [
       "paper",
       "cardboard",
       "pet_bottles",
+      "plastic_film",
+      "other_plastic",
       "clothing",
       "textile"
     ],
@@ -417,71 +422,49 @@
     ],
     "ufa-rec-15": [
       "paper",
+      "cardboard",
+      "pet_bottles",
       "other_plastic",
+      "plastic_film",
       "glass",
-      "metal_scrap"
+      "aluminum_cans"
     ],
     "ufa-rec-16": [
       "paper",
+      "cardboard",
+      "pet_bottles",
       "other_plastic",
-      "glass"
-    ],
-    "ufa-rec-20": [
-      "paper",
-      "other_plastic",
-      "glass"
+      "plastic_film",
+      "glass",
+      "aluminum_cans"
     ],
     "ufa-rec-21": [
       "paper",
-      "cardboard",
-      "other_plastic",
-      "glass"
+      "cardboard"
     ],
     "ufa-rec-22": [
       "paper",
-      "cardboard",
-      "pet_bottles",
-      "glass"
-    ],
-    "ufa-rec-23": [
-      "paper",
-      "plastic_film",
-      "other_plastic",
-      "glass"
+      "cardboard"
     ],
     "ufa-rec-24": [
       "paper",
-      "cardboard",
-      "other_plastic",
-      "glass"
-    ],
-    "ufa-rec-25": [
-      "paper",
-      "cardboard",
-      "pet_bottles",
-      "glass"
+      "cardboard"
     ],
     "ufa-rec-26": [
       "paper",
-      "other_plastic",
-      "glass"
+      "cardboard"
     ],
     "ufa-rec-27": [
       "paper",
-      "cardboard",
-      "other_plastic",
-      "glass"
+      "cardboard"
     ],
     "ufa-rec-28": [
       "paper",
-      "cardboard",
-      "plastic_film",
-      "glass"
+      "cardboard"
     ],
     "ufa-rec-29": [
       "paper",
-      "other_plastic",
-      "glass"
+      "cardboard"
     ],
     "ufa-rec-30": [
       "paper",
@@ -492,9 +475,53 @@
     "ufa-rec-31": [
       "metal_scrap"
     ],
-    "ufa-swap-01": [
-      "clothing",
-      "textile"
+    "ufa-rec-33": [
+      "paper",
+      "cardboard"
+    ],
+    "ufa-rec-34": [
+      "paper",
+      "cardboard",
+      "pet_bottles",
+      "other_plastic",
+      "plastic_film",
+      "glass",
+      "aluminum_cans"
+    ],
+    "ufa-rec-35": [
+      "paper",
+      "cardboard",
+      "pet_bottles",
+      "other_plastic",
+      "plastic_film",
+      "glass",
+      "aluminum_cans"
+    ],
+    "ufa-rec-36": [
+      "paper",
+      "cardboard",
+      "pet_bottles",
+      "other_plastic",
+      "plastic_film",
+      "glass",
+      "aluminum_cans"
+    ],
+    "ufa-rec-37": [
+      "paper",
+      "cardboard",
+      "pet_bottles",
+      "other_plastic",
+      "plastic_film",
+      "glass",
+      "aluminum_cans"
+    ],
+    "ufa-rec-38": [
+      "paper",
+      "cardboard"
+    ],
+    "ufa-rec-39": [
+      "paper",
+      "cardboard"
     ],
     "ufa-swap-03": [
       "clothing",
@@ -503,7 +530,9 @@
       "household_items"
     ],
     "ufa-swap-04": [
-      "clothing"
+      "clothing",
+      "shoes",
+      "household_items"
     ],
     "ufa-swap-05": [
       "clothing",
@@ -515,28 +544,19 @@
     ]
   },
   "not_routable_point_ids": [
+    "ufa-bat-01",
+    "ufa-bat-03",
     "ufa-bat-11",
     "ufa-bat-12",
-    "ufa-bat-13",
-    "ufa-bat-14",
-    "ufa-swap-02",
-    "ufa-mon-02",
+    "ufa-bat-16",
+    "ufa-bat-17",
+    "ufa-bat-20",
+    "ufa-elec-01",
     "ufa-elec-03",
-    "ufa-rec-07",
-    "ufa-rec-08",
-    "ufa-rec-09",
-    "ufa-rec-10",
-    "ufa-rec-11",
     "ufa-rec-17",
     "ufa-rec-19",
     "ufa-rec-32",
-    "ufa-rec-33",
-    "ufa-rec-34",
-    "ufa-rec-35",
-    "ufa-rec-36",
-    "ufa-rec-37",
-    "ufa-rec-38",
-    "ufa-rec-39",
-    "ufa-rec-40"
+    "ufa-rec-40",
+    "ufa-swap-01"
   ]
 }

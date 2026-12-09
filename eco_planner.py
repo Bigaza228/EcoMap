@@ -51,7 +51,7 @@ def inject_eco_planner(city_map, map_data):
     for point in map_data.get("points", []):
         point_id = point.get("id")
         accepted_materials = accepted_points.get(point_id, [])
-        if not accepted_materials or point_id in excluded_ids:
+        if not accepted_materials or point_id in excluded_ids or point.get("needs_confirmation"):
             continue
         points.append({
             "id": point_id,

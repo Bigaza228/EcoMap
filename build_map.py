@@ -55,8 +55,12 @@ def point_card(point, categories):
     note = point.get("note", "")
     description = f'<p style="margin:6px 0;font-size:12px;color:#333;">{html_text(note)}</p>' if note else ""
     checked_at = point.get("checked_at", "")
+    review_status = (
+        '<div style="font-size:12px;color:#794505;font-weight:700;">Приём требует подтверждения</div>'
+        if point.get("needs_confirmation") else ""
+    )
     checked_html = (
-        f'<div style="font-size:11px;color:#777;margin-top:4px;">Проверено: {html_text(checked_at)}</div>'
+        f'<div style="font-size:11px;color:#777;margin-top:4px;">Источник сверён: {html_text(checked_at)}</div>'
         if checked_at else ""
     )
 
@@ -88,6 +92,7 @@ def point_card(point, categories):
         f'<strong style="font-size:14px;display:block;margin-bottom:2px;">{html_text(point["name"])}</strong>'
         f'<div style="font-size:12px;color:#555;margin-bottom:6px;">{html_text(point["address"])}</div>'
         f'<div style="margin-bottom:4px;">{badges}</div>'
+        f'{review_status}'
         f'{description}'
         f'{actions}'
         f'<div style="margin-top:8px;font-size:12px;">'
@@ -114,6 +119,7 @@ def inject_interactive_ui(city_map, data, marker_vars):
             "lon": p["lon"],
             "categories": p["categories"],
             "note": p.get("note", ""),
+            "needsConfirmation": p.get("needs_confirmation", False),
         }
         for p in data["points"]
     ]
@@ -123,7 +129,7 @@ def inject_interactive_ui(city_map, data, marker_vars):
     marker_refs_js = "{\n      " + ",\n      ".join(marker_entries) + "\n    }"
 
     short_names = {"batteries": "Батарейки", "electronics": "Телефоны",
-                   "recyclables": "Вторсырьё", "swap": "Обмен вещами", "monitoring": "Мониторинг"}
+                   "recyclables": "Вторсырьё", "swap": "Одежда и своп", "monitoring": "Мониторинг"}
     chips = '<button type="button" data-category="">Все</button>' + "".join(
         f'<button type="button" data-category="{html_text(key)}">'
         f'{html_text(short_names.get(key, style["label"]))}</button>'
@@ -385,7 +391,8 @@ def inject_interactive_ui(city_map, data, marker_vars):
 
         function showNearest() {{
           if (!origin) return;
-          const closest = getAllSearchablePoints().filter(matchesCategory)
+          const closest = getAllSearchablePoints()
+            .filter(point => !point.needsConfirmation && point.categories.some(category => category !== "monitoring") && matchesCategory(point))
             .map(point => ({{point, meters: origin.distanceTo([point.lat, point.lon])}}))
             .sort((a, b) => a.meters - b.meters).slice(0, 3);
           nearby.textContent = closest.length ? "Расстояние по прямой" : "Нет пунктов выбранных категорий";
