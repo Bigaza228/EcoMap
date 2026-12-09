@@ -107,20 +107,22 @@ HTML_TEMPLATE = r'''
   .ep-header p { margin:0; max-width:620px; font-size:12px; line-height:1.45; opacity:.92; }
   #ep-close {
     flex:0 0 34px; width:34px; height:34px; border:0; border-radius:50%;
-    color:white; background:#ffffff26; font-size:22px; cursor:pointer;
+    display:grid; place-items:center; padding:0;
+    color:white; background:#ffffff26; cursor:pointer;
   }
   .ep-tabs {
-    display:flex; gap:6px; padding:10px 16px 0; background:#fff;
-    border-bottom:1px solid #e0e9e2; overflow-x:auto;
+    display:flex; flex:0 0 auto; gap:6px; padding:6px 12px 0; background:#fff;
+    border-bottom:1px solid #e0e9e2; overflow-x:auto; scrollbar-width:thin;
   }
   .ep-tab {
-    border:0; border-bottom:3px solid transparent; padding:11px 14px 10px;
+    flex:0 0 auto; min-height:44px; border:0; border-bottom:3px solid transparent; padding:8px 11px;
     background:transparent; color:#64756b; font:700 13px "Segoe UI",sans-serif; cursor:pointer; white-space:nowrap;
   }
+  .ep-tab:focus-visible { outline:2px solid #17634a; outline-offset:-3px; }
   .ep-tab.active { color:#17634a; border-bottom-color:#17634a; }
   .ep-tab-count { display:inline-flex; min-width:19px; height:19px; margin-left:5px; padding:0 5px;
     align-items:center; justify-content:center; border-radius:20px; background:#e9f2eb; color:#17634a; font-size:10px; }
-  .ep-body { padding:17px 19px 20px; overflow:auto; min-height:270px; }
+  .ep-body { padding:17px 19px 20px; overflow:auto; flex:1 1 auto; min-height:0; }
   .ep-panel { display:none; }
   .ep-panel.active { display:block; }
   .ep-search-wrap { display:flex; align-items:center; gap:9px; background:#fff; border:1px solid #cedbd1; border-radius:11px; padding:0 12px; }
@@ -223,10 +225,10 @@ HTML_TEMPLATE = r'''
         <h2 id="ep-title">EcoPlanner</h2>
         <p>Подберите материалы, соберите корзину и получите маршрут по пунктам, которые принимают выбранные фракции.</p>
       </div>
-      <button id="ep-close" type="button" aria-label="Закрыть">×</button>
+      <button id="ep-close" type="button" aria-label="Закрыть"><span class="eco-cross" aria-hidden="true"></span></button>
     </header>
     <nav class="ep-tabs" aria-label="Разделы EcoPlanner">
-      <button class="ep-tab active" data-tab="catalog" type="button">Каталог</button>
+      <button class="ep-tab active" aria-current="true" data-tab="catalog" type="button">Каталог</button>
       <button class="ep-tab" data-tab="cart" type="button">Корзина <span id="ep-cart-count" class="ep-tab-count">0</span></button>
       <button class="ep-tab" data-tab="history" type="button">История сдачи</button>
     </nav>
@@ -379,11 +381,19 @@ window.addEventListener("load", function () {
   }
 
   function showTab(tabName) {
-    document.querySelectorAll(".ep-tab").forEach(button => button.classList.toggle("active", button.dataset.tab === tabName));
-    document.querySelectorAll(".ep-panel").forEach(panel => panel.classList.toggle("active", panel.id === "ep-panel-" + tabName));
+    const body = overlay.querySelector(".ep-body");
+    const previous = body.querySelector(".ep-panel.active");
+    overlay.querySelectorAll(".ep-tab").forEach(button => {
+      const active = button.dataset.tab === tabName;
+      button.classList.toggle("active", active);
+      if (active) button.setAttribute("aria-current", "true");
+      else button.removeAttribute("aria-current");
+    });
+    body.querySelectorAll(".ep-panel").forEach(panel => panel.classList.toggle("active", panel.id === "ep-panel-" + tabName));
     if (tabName === "catalog") renderCatalog(searchInput.value);
     if (tabName === "cart") renderCart();
     if (tabName === "history") renderHistory();
+    if (previous?.id !== "ep-panel-" + tabName) body.scrollTop = 0;
   }
 
   function addMaterial(materialId) {
