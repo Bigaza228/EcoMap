@@ -1,4 +1,5 @@
 import json
+import tempfile
 from html import escape
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit
@@ -123,7 +124,7 @@ def inject_interactive_ui(city_map, data, marker_vars):
         }
         for p in data["points"]
     ]
-    search_index_json = json.dumps(search_index, ensure_ascii=False)
+    search_index_json = json.dumps(search_index, ensure_ascii=False).replace("</", "<\\/")
 
     marker_entries = [f"{json.dumps(pid)}: {mvar}" for pid, mvar in marker_vars.items()]
     marker_refs_js = "{\n      " + ",\n      ".join(marker_entries) + "\n    }"
@@ -795,7 +796,10 @@ def inject_interactive_ui(city_map, data, marker_vars):
           }}
         }};
 
-        fetch("/api/health").then(r => {{ if (r.ok) isServerMode = true; }}).catch(() => {{ isServerMode = false; }});
+        const serverReady = fetch("/api/health")
+          .then(r => r.ok ? r.json() : null)
+          .then(info => info?.mode === "server")
+          .catch(() => false);
         reloadLocalPoints();
         updateMarkerVisibility();
         openSharedPointFromUrl();
@@ -808,8 +812,9 @@ def inject_interactive_ui(city_map, data, marker_vars):
           map.getContainer().style.cursor = pickMode ? "crosshair" : "";
         }}
 
-        function openModalWithCoords(lat, lon) {{
+        async function openModalWithCoords(lat, lon) {{
           togglePickMode(false);
+          isServerMode = await serverReady;
           document.getElementById("eco-lat").value = lat.toFixed(6);
           document.getElementById("eco-lon").value = lon.toFixed(6);
           if (isServerMode) {{
@@ -1895,7 +1900,10 @@ def main():
         data = load_data()
         city_map = build_map(data)
         MAP_FILE.parent.mkdir(parents=True, exist_ok=True)
-        city_map.save(str(MAP_FILE))
+        with tempfile.TemporaryDirectory(dir=MAP_FILE.parent) as temp:
+            staged = Path(temp) / MAP_FILE.name
+            city_map.save(str(staged))
+            staged.replace(MAP_FILE)
     except (OSError, ValueError, KeyError, TypeError) as error:
         raise SystemExit(f"Не удалось собрать карту: {error}") from error
     print(f'Готово: {MAP_FILE} ({len(data["points"])} меток)')

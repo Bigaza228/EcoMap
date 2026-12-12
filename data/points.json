@@ -7,7 +7,7 @@
   "zoom": 12,
   "categories_meta": {
     "batteries": {
-      "label": "Батарейки и аккумуляторы",
+      "label": "Батарейки",
       "color": "orange",
       "icon": "battery-full"
     },
@@ -26,358 +26,268 @@
       "color": "purple",
       "icon": "exchange"
     },
-    "monitoring": {
-      "label": "Учёт ресурсов и экомониторинг",
+    "auto_akb": {
+      "label": "Автоаккумуляторы",
+      "color": "red",
+      "icon": "car"
+    },
+    "metal_scrap": {
+      "label": "Металлолом",
       "color": "cadetblue",
-      "icon": "tachometer"
+      "icon": "magnet"
     }
   },
   "points": [
     {
-      "id": "ufa-bat-01",
-      "name": "Пункт приёма батареек (мкр. Затон)",
-      "address": "г. Уфа, ул. Лётчиков, 20",
-      "lat": 54.795577,
-      "lon": 55.869551,
-      "categories": [
-        "batteries"
-      ],
-      "note": "Наличие экобокса по этому адресу требует подтверждения.",
-      "source_url": "https://yandex.ru",
-      "checked_at": "2026-12-09",
-      "needs_confirmation": true
-    },
-    {
-      "id": "ufa-bat-02",
-      "name": "Пункт приёма батареек (Сипайлово)",
-      "address": "г. Уфа, ул. Маршала Жукова, 29",
-      "lat": 54.771746,
-      "lon": 56.058745,
-      "categories": [
-        "batteries"
-      ],
-      "note": "На карте здания указан пункт для бытовых батареек.",
-      "source_url": "https://yandex.com/maps/172/ufa/house/ulitsa_marshala_zhukova_29/YU8YdgJoTkECQFtufXt2cHtnYg%3D%3D/inside/?page=3",
-      "checked_at": "2026-12-09"
-    },
-    {
-      "id": "ufa-bat-03",
-      "name": "Агентство недвижимости «САН» (экобокс)",
-      "address": "г. Уфа, ул. Ленина, 104",
-      "lat": 54.738838,
-      "lon": 55.955143,
-      "categories": [
-        "batteries"
-      ],
-      "note": "По справочнику здесь был экобокс для бытовых батареек. Наличие контейнера требует подтверждения.",
-      "source_url": "https://www.kudagradusnik.ru/kuda-sdat-batareiki-category/ufa-kuda-sdat-batarejki/",
-      "checked_at": "2026-12-09",
-      "needs_confirmation": true
-    },
-    {
-      "id": "ufa-elec-01",
-      "name": "Сервисный центр «Доброделов»",
-      "address": "г. Уфа, ул. Кирова, 52",
-      "lat": 54.727765,
-      "lon": 55.968204,
-      "categories": [
-        "electronics"
-      ],
-      "note": "В публикации указан приём старой техники. Действующий приём от жителей по этому адресу требует подтверждения.",
-      "source_url": "https://www.bashinform.ru/longreads/longreads/gde-v-ufe-sdat-musor-na-pererabotku-1995139",
-      "checked_at": "2026-12-09",
-      "needs_confirmation": true
-    },
-    {
       "id": "ufa-rec-01",
       "name": "Пункт приёма вторсырья «Чистый город» (Центр)",
       "address": "г. Уфа, ул. 50-летия Октября, 5/1",
-      "lat": 54.736452,
-      "lon": 55.960937,
+      "lat": 54.736254,
+      "lon": 55.960923,
       "categories": [
         "recyclables"
       ],
-      "note": "Сеть указывает приём макулатуры и картона. Другие материалы и часы приёма уточняйте в этом пункте.",
-      "source_url": "https://chgorod.ru/services/procurement/",
-      "checked_at": "2026-12-09"
+      "note": "Принимают макулатуру и картон. Уточните часы приёма перед поездкой.",
+      "source_url": "https://chgorod.ru/services/points.php",
+      "checked_at": "2026-12-12",
+      "materials_source_url": "https://chgorod.ru/services/procurement/"
     },
     {
       "id": "ufa-rec-02",
       "name": "Пункт приёма вторсырья «Чистый город» (Галле)",
       "address": "г. Уфа, проспект Октября, 15",
-      "lat": 54.744653,
-      "lon": 55.990213,
+      "lat": 54.74479,
+      "lon": 55.990455,
       "categories": [
         "recyclables"
       ],
-      "note": "Сеть указывает приём макулатуры и картона. Другие материалы и часы приёма уточняйте в этом пункте.",
-      "source_url": "https://chgorod.ru/services/procurement/",
-      "checked_at": "2026-12-09"
+      "note": "Принимают макулатуру и картон. Уточните часы приёма перед поездкой.",
+      "source_url": "https://chgorod.ru/services/points.php",
+      "checked_at": "2026-12-12",
+      "materials_source_url": "https://chgorod.ru/services/procurement/"
     },
     {
       "id": "ufa-rec-03",
       "name": "Пункт приёма вторсырья «Чистый город» (Собинова)",
       "address": "г. Уфа, ул. Собинова, 20",
-      "lat": 54.748083,
-      "lon": 55.968806,
+      "lat": 54.748067,
+      "lon": 55.969044,
       "categories": [
         "recyclables"
       ],
-      "note": "Приёмная база из списка оператора. Принимает макулатуру. Уточните минимальный объём и условия приёма других материалов.",
-      "source_url": "https://chgorod.ru/contacts/",
-      "checked_at": "2026-12-09"
+      "note": "Принимают макулатуру и картон. Уточните часы приёма перед поездкой.",
+      "source_url": "https://chgorod.ru/services/points.php",
+      "checked_at": "2026-12-12",
+      "materials_source_url": "https://chgorod.ru/services/procurement/"
     },
     {
       "id": "ufa-rec-04",
       "name": "Пункт приёма вторсырья «Чистый город» (Черниковка)",
       "address": "г. Уфа, ул. Ульяновых, 83",
-      "lat": 54.837374,
-      "lon": 56.091786,
+      "lat": 54.837539,
+      "lon": 56.091188,
       "categories": [
         "recyclables"
       ],
-      "note": "Приёмная база из списка оператора. Принимает макулатуру. Уточните минимальный объём и условия приёма других материалов.",
-      "source_url": "https://chgorod.ru/contacts/",
-      "checked_at": "2026-12-09"
-    },
-    {
-      "id": "ufa-swap-01",
-      "name": "Своп-маркет «Давай меняться!»",
-      "address": "г. Уфа, ул. Цюрупы, 102",
-      "lat": 54.73404,
-      "lon": 55.958008,
-      "categories": [
-        "swap"
-      ],
-      "note": "Регулярный приём вещей по этому адресу требует подтверждения. Перед визитом проверьте, где проходит ближайший обмен.",
-      "source_url": "https://vk.ru",
-      "checked_at": "2026-12-09",
-      "needs_confirmation": true
-    },
-    {
-      "id": "ufa-mon-01",
-      "name": "Станция контроля загрязнения атмосферы (АСКЗА ГБУ РБ УГАК)",
-      "address": "г. Уфа, ул. Вологодская, 79",
-      "lat": 54.81874,
-      "lon": 56.125643,
-      "categories": [
-        "monitoring"
-      ],
-      "note": "Станция мониторинга воздуха. Приём отходов по этому адресу не подтверждён.",
-      "source_url": "https://bashkortostan.ru",
-      "checked_at": "2026-12-09"
+      "note": "Принимают макулатуру и картон. Уточните часы приёма перед поездкой.",
+      "source_url": "https://chgorod.ru/services/points.php",
+      "checked_at": "2026-12-12",
+      "materials_source_url": "https://chgorod.ru/services/procurement/"
     },
     {
       "id": "ufa-bat-04",
       "name": "GP — «Лента» (Бельская)",
       "address": "г. Уфа, ул. Бельская, 70",
-      "lat": 54.696174,
+      "lat": 54.696173,
       "lon": 55.971519,
       "categories": [
         "batteries"
       ],
-      "note": "Контейнер для использованных бытовых батареек на парковке гипермаркета. Метка у здания.",
+      "note": "Пункт сбора отработанных батареек на карте GP.",
       "source_url": "https://gpbatteries.ru/utilization/",
-      "checked_at": "2026-12-02"
+      "checked_at": "2026-12-12"
     },
     {
       "id": "ufa-bat-05",
       "name": "GP — «Перекрёсток» (проспект Октября)",
       "address": "г. Уфа, просп. Октября, 107А",
-      "lat": 54.7829,
-      "lon": 56.0319,
+      "lat": 54.782786,
+      "lon": 56.031437,
       "categories": [
         "batteries"
       ],
-      "note": "Контейнер GP для использованных бытовых батареек. Метка у здания.",
+      "note": "Пункт сбора отработанных батареек на карте GP.",
       "source_url": "https://gpbatteries.ru/utilization/",
-      "checked_at": "2026-12-02"
+      "checked_at": "2026-12-12"
     },
     {
       "id": "ufa-bat-06",
       "name": "GP — «Перекрёсток» (Гостиный Двор)",
       "address": "г. Уфа, Верхнеторговая пл., 1",
-      "lat": 54.724371,
-      "lon": 55.944543,
+      "lat": 54.724833,
+      "lon": 55.944174,
       "categories": [
         "batteries"
       ],
-      "note": "Контейнер GP для использованных бытовых батареек в ТЦ «Гостиный Двор». Метка у здания.",
+      "note": "Пункт сбора отработанных батареек на карте GP.",
       "source_url": "https://gpbatteries.ru/utilization/",
-      "checked_at": "2026-12-02"
+      "checked_at": "2026-12-12"
     },
     {
       "id": "ufa-bat-07",
       "name": "GP — «Перекрёсток» (Революционная)",
       "address": "г. Уфа, ул. Революционная, 52",
-      "lat": 54.7342,
-      "lon": 55.9589,
+      "lat": 54.73417,
+      "lon": 55.958907,
       "categories": [
         "batteries"
       ],
-      "note": "Контейнер GP для использованных бытовых батареек. Метка у здания.",
+      "note": "Пункт сбора отработанных батареек на карте GP.",
       "source_url": "https://gpbatteries.ru/utilization/",
-      "checked_at": "2026-12-02"
+      "checked_at": "2026-12-12"
     },
     {
       "id": "ufa-bat-08",
       "name": "«ВкусВилл» (проспект Октября)",
       "address": "г. Уфа, просп. Октября, 9",
-      "lat": 54.742242,
-      "lon": 55.987159,
+      "lat": 54.74226,
+      "lon": 55.98716,
       "categories": [
         "batteries",
         "recyclables"
       ],
-      "note": "Собирают батарейки и чистые пластиковые крышечки от пищевой упаковки. По карте оператора — до 10 батареек за раз.",
-      "source_url": "https://vkusvill.ru/shops/?shop_id=640526",
-      "checked_at": "2026-12-02"
+      "note": "В магазине есть экообменники для батареек и пластиковых крышечек.",
+      "source_url": "https://vkusvill.ru/shops/ufa/?shop_id=640526",
+      "checked_at": "2026-12-12"
     },
     {
       "id": "ufa-bat-09",
       "name": "«ВкусВилл» (Ленина, 26)",
       "address": "г. Уфа, ул. Ленина, 26",
-      "lat": 54.725316,
-      "lon": 55.94748,
+      "lat": 54.72581,
+      "lon": 55.94771,
       "categories": [
         "batteries",
         "recyclables"
       ],
-      "note": "Собирают батарейки и чистые пластиковые крышечки от пищевой упаковки. По карте оператора — до 10 батареек за раз.",
-      "source_url": "https://vkusvill.ru/shops/?shop_id=243870",
-      "checked_at": "2026-12-02"
+      "note": "В магазине есть экообменники для батареек и пластиковых крышечек.",
+      "source_url": "https://vkusvill.ru/shops/ufa/?shop_id=243870",
+      "checked_at": "2026-12-12"
     },
     {
       "id": "ufa-bat-10",
       "name": "«ВкусВилл» (Ленина, 59)",
       "address": "г. Уфа, ул. Ленина, 59",
-      "lat": 54.735241,
-      "lon": 55.951388,
+      "lat": 54.73524,
+      "lon": 55.95139,
       "categories": [
-        "batteries"
+        "batteries",
+        "recyclables"
       ],
-      "note": "По карте оператора — до 10 использованных батареек за один раз.",
-      "source_url": "https://eco2eco.ru/map/",
-      "checked_at": "2026-12-02"
-    },
-    {
-      "id": "ufa-bat-11",
-      "name": "Бокс для батареек в «М.Видео» (ТРЦ «Аркада»)",
-      "address": "г. Уфа, ул. Минигали Губайдуллина, 6",
-      "lat": 54.71994,
-      "lon": 56.001427,
-      "categories": [
-        "batteries"
-      ],
-      "note": "По справочнику экобокс указан в магазине «М.Видео», на втором этаже ТРЦ «Аркада». Наличие бокса требует подтверждения.",
-      "source_url": "https://totadres.ru/ufa/address/30846/minigali_gubaydullina_ulica/6/p/2",
-      "checked_at": "2026-12-09",
-      "needs_confirmation": true
-    },
-    {
-      "id": "ufa-bat-12",
-      "name": "Бокс для батареек в «Ленте» (Пархоменко)",
-      "address": "г. Уфа, ул. Пархоменко, 156",
-      "lat": 54.7406,
-      "lon": 55.9697,
-      "categories": [
-        "batteries"
-      ],
-      "note": "«Кудасдать» указывает бокс у входа. Карточка обновлялась в августе 2025 года, наличие бокса стоит уточнить перед поездкой.",
-      "source_url": "https://kudasdat.ru/viewer/points/5375",
-      "checked_at": "2026-12-09",
-      "needs_confirmation": true
+      "note": "В магазине есть экообменники для батареек и пластиковых крышечек.",
+      "source_url": "https://vkusvill.ru/shops/ufa/?shop_id=1696898",
+      "checked_at": "2026-12-12"
     },
     {
       "id": "ufa-rec-05",
       "name": "«Экопром» (Дёма)",
       "address": "г. Уфа, ул. Дружная, 1/1",
-      "lat": 54.687553,
-      "lon": 55.792083,
+      "lat": 54.687566,
+      "lon": 55.791829,
       "categories": [
         "recyclables"
       ],
-      "note": "Принимают макулатуру, картон, ПЭТ-бутылки, плёнку и отдельные виды ПНД и ПП. Условия и минимальный вес зависят от материала.",
+      "note": "Макулатура, картон, ПЭТ-бутылки, стрейч-плёнка, канистры ПНД. Уточните минимальный объём.",
       "source_url": "https://ekoprom102.ru/",
-      "checked_at": "2026-12-09"
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://ekoprom102.ru/kontakty"
     },
     {
       "id": "ufa-rec-06",
       "name": "Bardaka.net (Дёма)",
       "address": "г. Уфа, ул. Правды, 21/1А",
-      "lat": 54.701943,
-      "lon": 55.828732,
+      "lat": 54.702212,
+      "lon": 55.827794,
       "categories": [
         "recyclables"
       ],
-      "note": "По прайсу пункта принимают макулатуру, картон, ПЭТ-бутылки, отдельные изделия из ПНД и ПП, плёнку, стеклянные бутылки и банки, алюминиевые банки. Метка ориентировочная, у торгового комплекса на Правды, 21.",
+      "note": "Бумага, книги, картон, ПЭТ-бутылки, флаконы ПНД, сухая плёнка, стеклянные бутылки и банки, алюминиевые банки.",
       "source_url": "https://bardaka.net/price/pravdi",
-      "checked_at": "2026-12-09"
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://urbanplaces.su/ru_respublika-bashkortostan/ufa-gorodskoj-okrug-ufa/card-70000001061686855-bardaka-net",
+      "address_source_url": "https://bardaka.net/"
     },
     {
       "id": "ufa-rec-07",
       "name": "Bardaka.net (Затон)",
       "address": "г. Уфа, ул. Ахметова, 326/1",
-      "lat": 54.790023,
-      "lon": 55.880818,
+      "lat": 54.790189,
+      "lon": 55.881095,
       "categories": [
         "recyclables"
       ],
-      "note": "По прайсу пункта принимают макулатуру, картон, ПЭТ-бутылки, отдельные изделия из ПНД и ПП, плёнку, стеклянные бутылки и банки, алюминиевые банки.",
+      "note": "Бумага, книги, картон, ПЭТ-бутылки, флаконы ПНД, сухая плёнка, стеклянные бутылки и банки, алюминиевые банки.",
       "source_url": "https://bardaka.net/price/zaton",
-      "checked_at": "2026-12-09"
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://yandex.com/maps/172/ufa/house/YUwYfg9hSUwCQFtufXt4cX1rbQ%3D%3D/",
+      "address_source_url": "https://bardaka.net/"
     },
     {
       "id": "ufa-rec-08",
       "name": "Bardaka.net (Нагаево)",
       "address": "г. Уфа, с. Нагаево, ул. Рощинская, 15",
-      "lat": 54.6186,
-      "lon": 56.1234,
+      "lat": 54.618068,
+      "lon": 56.123748,
       "categories": [
         "recyclables"
       ],
-      "note": "По прайсу пункта принимают макулатуру, картон, ПЭТ-бутылки, отдельные изделия из ПНД и ПП, плёнку, стеклянные бутылки и банки, алюминиевые банки. В прайсе также указана упаковка Tetra Pak.",
+      "note": "Ориентир по справочнику — корпус 2. Бумага, книги, картон, ПЭТ-бутылки, флаконы ПНД, сухая плёнка, стеклянные бутылки и банки, алюминиевые банки.",
       "source_url": "https://bardaka.net/price/nagaevo",
-      "checked_at": "2026-12-09"
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://urbanplaces.su/ru_respublika-bashkortostan/ufa-gorodskoj-okrug-ufa/card-70000001089897139-bardaka-net",
+      "address_source_url": "https://bardaka.net/"
     },
     {
       "id": "ufa-rec-09",
       "name": "«Чистый город» (Инорс)",
       "address": "г. Уфа, ул. Глинки, 5",
-      "lat": 54.786924,
-      "lon": 56.129344,
+      "lat": 54.787131,
+      "lon": 56.129376,
       "categories": [
         "recyclables"
       ],
-      "note": "Сеть указывает приём макулатуры и картона. Другие материалы и часы приёма уточняйте в этом пункте.",
-      "source_url": "https://chgorod.ru/services/procurement/",
-      "checked_at": "2026-12-09"
+      "note": "Принимают макулатуру и картон. Уточните часы приёма перед поездкой.",
+      "source_url": "https://chgorod.ru/services/points.php",
+      "checked_at": "2026-12-12",
+      "materials_source_url": "https://chgorod.ru/services/procurement/"
     },
     {
       "id": "ufa-rec-10",
       "name": "«Чистый город» (Черниковка)",
       "address": "г. Уфа, ул. Кольцевая, 64",
-      "lat": 54.821323,
-      "lon": 56.086306,
+      "lat": 54.821233,
+      "lon": 56.086369,
       "categories": [
         "recyclables"
       ],
-      "note": "Сеть указывает приём макулатуры и картона. Другие материалы и часы приёма уточняйте в этом пункте. Пункт у Колхозного рынка.",
-      "source_url": "https://chgorod.ru/services/procurement/",
-      "checked_at": "2026-12-09"
+      "note": "Принимают макулатуру и картон. Уточните часы приёма перед поездкой.",
+      "source_url": "https://chgorod.ru/services/points.php",
+      "checked_at": "2026-12-12",
+      "materials_source_url": "https://chgorod.ru/services/procurement/"
     },
     {
       "id": "ufa-rec-11",
       "name": "«Чистый город» (Сипайлово)",
       "address": "г. Уфа, ул. Баязита Бикбая, 19/1",
-      "lat": 54.769871,
-      "lon": 56.062429,
+      "lat": 54.769994,
+      "lon": 56.062442,
       "categories": [
         "recyclables"
       ],
-      "note": "Сеть указывает приём макулатуры и картона. Другие материалы и часы приёма уточняйте в этом пункте.",
-      "source_url": "https://chgorod.ru/services/procurement/",
-      "checked_at": "2026-12-09"
+      "note": "Принимают макулатуру и картон. Уточните часы приёма перед поездкой.",
+      "source_url": "https://chgorod.ru/services/points.php",
+      "checked_at": "2026-12-12",
+      "materials_source_url": "https://chgorod.ru/services/procurement/"
     },
     {
       "id": "ufa-rec-12",
@@ -389,61 +299,24 @@
         "recyclables",
         "swap"
       ],
-      "note": "Принимают бумагу, картон, ПЭТ-бутылки, плёнку ПВД, полипропилен, лотки из вспененного полистирола, одежду и домашний текстиль.",
+      "note": "Напротив «Магнита». Принимают бумагу, картон, ПЭТ-бутылки, плёнку ПВД, полипропилен, лотки из вспененного полистирола, одежду и домашний текстиль.",
       "source_url": "https://sibur.ru/ru/press-center/news-and-press/sibur-magnit-i-grass-otkryli-v-ufe-ekostantsiyu-dlya-razdelnogo-sbora-vtorsyrya/",
-      "checked_at": "2026-12-09"
-    },
-    {
-      "id": "ufa-rec-13",
-      "name": "Фандомат Ecoplatform в «Ленте»",
-      "address": "г. Уфа, ул. Сипайловская, 1",
-      "lat": 54.764637,
-      "lon": 56.04254,
-      "categories": [
-        "recyclables"
-      ],
-      "note": "Фандомат для пластиковых бутылок и алюминиевых банок. Метка у здания гипермаркета.",
-      "source_url": "https://rting.ru/ufa/co/ecoplatform/4461242",
-      "checked_at": "2026-12-02"
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://yandex.com/maps/172/ufa/house/ulitsa_marshala_zhukova_30/YU8YdgBkTUUEQFtufXt5cHRrbA%3D%3D/inside/"
     },
     {
       "id": "ufa-rec-14",
-      "name": "Боксы фонда «Второе дыхание» (ТРЦ «Планета»)",
+      "name": "«Второе дыхание» (ТРЦ «Планета»)",
       "address": "г. Уфа, ул. Энтузиастов, 20",
       "lat": 54.757358,
       "lon": 56.035865,
       "categories": [
         "swap"
       ],
-      "note": "Контейнеры фонда «Второе дыхание» для чистой одежды и домашнего текстиля. Боксы есть в магазинах MAAG, ECRU, DUB и VILET.",
-      "source_url": "https://ufa1.ru/text/ecology/2026/05/29/74970797/",
-      "checked_at": "2026-12-09"
-    },
-    {
-      "id": "ufa-elec-03",
-      "name": "«ЭкоЦентр» (Дёма)",
-      "address": "г. Уфа, ул. Центральная, 23",
-      "lat": 54.69364,
-      "lon": 55.824699,
-      "categories": [
-        "electronics"
-      ],
-      "note": "Справочник указывает утилизацию оргтехники и приём бытовой техники. Уточните у пункта условия для физлиц и приём вашей модели.",
-      "source_url": "https://urbanplaces.su/ru_respublika-bashkortostan/ufa-gorodskoj-okrug-ufa/card-70000001030984442-ekotsentr",
-      "checked_at": "2026-12-09"
-    },
-    {
-      "id": "ufa-rec-15",
-      "name": "Пункт раздельного сбора Bardaka.net (Менделеева)",
-      "address": "г. Уфа, ул. Менделеева, 205Д",
-      "lat": 54.742071,
-      "lon": 56.026125,
-      "categories": [
-        "recyclables"
-      ],
-      "note": "По прайсу пункта принимают макулатуру, картон, ПЭТ-бутылки, отдельные изделия из ПНД и ПП, плёнку, стеклянные бутылки и банки, алюминиевые банки. Пункт переехал к автомойке на парковке.",
-      "source_url": "https://bardaka.net/price/mendeleeva",
-      "checked_at": "2026-12-09"
+      "note": "Партнёрские пункты в ТРЦ «Планета». Проверьте перечень магазинов на карте фонда.",
+      "source_url": "https://vtoroe.ru/modno-sdat/locations/?city=ufa",
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://yandex.com/maps/172/ufa/house/ulitsa_entuziastov_20/YU8YdgRlQUMCQFtufXt0dn9mbA%3D%3D/inside/"
     },
     {
       "id": "ufa-rec-16",
@@ -454,91 +327,25 @@
       "categories": [
         "recyclables"
       ],
-      "note": "По прайсу пункта принимают макулатуру, картон, ПЭТ-бутылки, отдельные изделия из ПНД и ПП, плёнку, стеклянные бутылки и банки, алюминиевые банки. Пункт напротив ТСК «Сипайловский».",
+      "note": "Бумага, книги, картон, ПЭТ-бутылки, флаконы ПНД, сухая плёнка, стеклянные бутылки и банки, алюминиевые банки.",
       "source_url": "https://bardaka.net/price/zhukovo",
-      "checked_at": "2026-12-09"
-    },
-    {
-      "id": "ufa-rec-17",
-      "name": "Пункт раздельного сбора Bardaka.net (Осипенко)",
-      "address": "г. Уфа, ул. Полины Осипенко, 18",
-      "lat": 54.737615,
-      "lon": 55.983011,
-      "categories": [
-        "recyclables"
-      ],
-      "note": "Метка на Полины Осипенко есть на картах. Оператор публикует адрес соседнего пункта на Ивана Якутова, 7Б. Приём на Осипенко, 18 требует подтверждения.",
-      "source_url": "https://bardaka.net/",
-      "checked_at": "2026-12-09",
-      "needs_confirmation": true
-    },
-    {
-      "id": "ufa-rec-19",
-      "name": "Пункт приёма «Экопром» (Крайняя)",
-      "address": "г. Уфа, ул. Крайняя, 4",
-      "lat": 54.6835,
-      "lon": 55.7967,
-      "categories": [
-        "recyclables"
-      ],
-      "note": "Адрес из справочника. Оператор указывает уфимский пункт на Дружной, 1/1. Приём на Крайней требует подтверждения.",
-      "source_url": "https://ekoprom102.ru/kontakty",
-      "checked_at": "2026-12-09",
-      "needs_confirmation": true
-    },
-    {
-      "id": "ufa-bat-17",
-      "name": "Юношеский отдел Центральной городской библиотеки (экобокс)",
-      "address": "г. Уфа, ул. Калинина, 11",
-      "lat": 54.820758,
-      "lon": 56.076487,
-      "categories": [
-        "batteries"
-      ],
-      "note": "По справочнику экобокс был в юношеском отделе библиотеки. Наличие контейнера требует подтверждения.",
-      "source_url": "https://www.kudagradusnik.ru/kuda-sdat-batareiki-category/ufa-kuda-sdat-batarejki/",
-      "checked_at": "2026-12-09",
-      "needs_confirmation": true
-    },
-    {
-      "id": "ufa-bat-16",
-      "name": "Пункт приёма батареек «И-МНЕ»",
-      "address": "г. Уфа, ул. Рихарда Зорге, 76",
-      "lat": 54.771061,
-      "lon": 56.016183,
-      "categories": [
-        "batteries"
-      ],
-      "note": "По справочнику здесь принимали бытовые батарейки. Наличие экобокса требует подтверждения.",
-      "source_url": "https://www.kudagradusnik.ru/kuda-sdat-batareiki-category/ufa-kuda-sdat-batarejki/",
-      "checked_at": "2026-12-09",
-      "needs_confirmation": true
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://urbanplaces.su/ru_respublika-bashkortostan/ufa-gorodskoj-okrug-ufa/card-70000001055135680-bardaka-net",
+      "address_source_url": "https://bardaka.net/"
     },
     {
       "id": "ufa-bat-18",
       "name": "Приём металлолома «УралВторМет»",
       "address": "г. Уфа, ул. Свободы, 69А",
-      "lat": 54.839111,
-      "lon": 56.130952,
+      "lat": 54.839072,
+      "lon": 56.130771,
       "categories": [
+        "metal_scrap",
         "recyclables"
       ],
-      "note": "Оператор указывает приём металлолома, в том числе меди, латуни и алюминия. Приём бытовых батареек и электроники не подтверждён.",
+      "note": "Приём чёрного и цветного металлолома.",
       "source_url": "https://uralvtormet.clients.site/",
-      "checked_at": "2026-12-09"
-    },
-    {
-      "id": "ufa-swap-05",
-      "name": "Контейнер фонда «Второе дыхание» (ТРЦ МЕГА, магазин ECRU)",
-      "address": "г. Уфа, ул. Рубежная, 174",
-      "lat": 54.674918,
-      "lon": 55.929056,
-      "categories": [
-        "swap"
-      ],
-      "note": "В ECRU указан контейнер фонда «Второе дыхание». Принимают чистую одежду и домашний текстиль. Одежду сортируют для повторного использования или переработки.",
-      "source_url": "https://ufa1.ru/text/ecology/2026/05/29/74970797/",
-      "checked_at": "2026-12-09"
+      "checked_at": "2026-12-12"
     },
     {
       "id": "ufa-swap-03",
@@ -549,9 +356,10 @@
       "categories": [
         "swap"
       ],
-      "note": "Принимают чистую одежду, обувь, книги и бытовые вещи для передачи нуждающимся. Часы работы уточняйте у центра.",
+      "note": "Чистая одежда, обувь, постельное бельё, книги, посуда и игрушки. Согласуйте время передачи с центром.",
       "source_url": "https://xn--c1akapipp.xn--p1ai/sluzba-miloserdia/centr-priema-i-vydachi-veshchey-nuzhdayushchimsya-obyatiya-v-ufe-na-vokzalnoy-39a",
-      "checked_at": "2026-12-09"
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://yandex.com/maps/172/ufa/house/vokzalnaya_ulitsa_39a/YUwYfwNlTkIEQFtufXt1d3pgbQ%3D%3D/panorama/"
     },
     {
       "id": "ufa-swap-04",
@@ -562,126 +370,122 @@
       "categories": [
         "swap"
       ],
-      "note": "Принимают пригодную к использованию одежду, обувь и домашние вещи для благотворительной передачи.",
+      "note": "Обмен одеждой, обувью и книгами в хорошем состоянии. Проверьте расписание «Дармарки» перед визитом.",
       "source_url": "https://gorsovet-ufa.ru/news/detail.php?ID=17970",
-      "checked_at": "2026-12-09"
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://yandex.com/maps/172/ufa/house/ulitsa_svobody_24/YU8YdwdjTU0FQFtufXRwcnlmZg%3D%3D/inside/"
     },
     {
       "id": "ufa-rec-21",
       "name": "Пункт приёма вторсырья «Чистый город» (Айская)",
       "address": "г. Уфа, ул. Айская, 69",
-      "lat": 54.730494,
-      "lon": 55.977376,
+      "lat": 54.730313,
+      "lon": 55.97729,
       "categories": [
         "recyclables"
       ],
-      "note": "Сеть указывает приём макулатуры и картона. Другие материалы и часы приёма уточняйте в этом пункте.",
-      "source_url": "https://chgorod.ru/services/procurement/",
-      "checked_at": "2026-12-09"
+      "note": "Принимают макулатуру и картон. Уточните часы приёма перед поездкой.",
+      "source_url": "https://chgorod.ru/services/points.php",
+      "checked_at": "2026-12-12",
+      "materials_source_url": "https://chgorod.ru/services/procurement/"
     },
     {
       "id": "ufa-rec-22",
       "name": "Пункт приёма вторсырья «Чистый город» (Затон)",
       "address": "г. Уфа, ул. Ахметова, 322",
-      "lat": 54.789036,
-      "lon": 55.882271,
+      "lat": 54.788933,
+      "lon": 55.882713,
       "categories": [
         "recyclables"
       ],
-      "note": "Сеть указывает приём макулатуры и картона. Другие материалы и часы приёма уточняйте в этом пункте.",
-      "source_url": "https://chgorod.ru/services/procurement/",
-      "checked_at": "2026-12-09"
+      "note": "Принимают макулатуру и картон. Уточните часы приёма перед поездкой.",
+      "source_url": "https://chgorod.ru/services/points.php",
+      "checked_at": "2026-12-12",
+      "materials_source_url": "https://chgorod.ru/services/procurement/"
     },
     {
       "id": "ufa-rec-24",
       "name": "Пункт приёма вторсырья «Чистый город» (Борисоглебская)",
       "address": "г. Уфа, ул. Борисоглебская, 5/1",
-      "lat": 54.818979,
-      "lon": 56.11039,
+      "lat": 54.819046,
+      "lon": 56.110506,
       "categories": [
         "recyclables"
       ],
-      "note": "Сеть указывает приём макулатуры и картона. Другие материалы и часы приёма уточняйте в этом пункте.",
-      "source_url": "https://chgorod.ru/services/procurement/",
-      "checked_at": "2026-12-09"
+      "note": "Принимают макулатуру и картон. Уточните часы приёма перед поездкой.",
+      "source_url": "https://chgorod.ru/services/points.php",
+      "checked_at": "2026-12-12",
+      "materials_source_url": "https://chgorod.ru/services/procurement/"
     },
     {
       "id": "ufa-rec-26",
       "name": "Пункт приёма вторсырья «Чистый город» (Коммунаров)",
       "address": "г. Уфа, ул. Коммунаров, 62",
-      "lat": 54.815902,
-      "lon": 56.124673,
+      "lat": 54.815884,
+      "lon": 56.124913,
       "categories": [
         "recyclables"
       ],
-      "note": "Сеть указывает приём макулатуры и картона. Другие материалы и часы приёма уточняйте в этом пункте.",
-      "source_url": "https://chgorod.ru/services/procurement/",
-      "checked_at": "2026-12-09"
+      "note": "Принимают макулатуру и картон. Уточните часы приёма перед поездкой.",
+      "source_url": "https://chgorod.ru/services/points.php",
+      "checked_at": "2026-12-12",
+      "materials_source_url": "https://chgorod.ru/services/procurement/"
     },
     {
       "id": "ufa-rec-27",
       "name": "Пункт приёма вторсырья «Чистый город» (Молодёжный бульвар)",
       "address": "г. Уфа, Молодёжный бульвар, 6/1",
-      "lat": 54.74139,
-      "lon": 56.023585,
+      "lat": 54.741393,
+      "lon": 56.023696,
       "categories": [
         "recyclables"
       ],
-      "note": "Сеть указывает приём макулатуры и картона. Другие материалы и часы приёма уточняйте в этом пункте.",
-      "source_url": "https://chgorod.ru/services/procurement/",
-      "checked_at": "2026-12-09"
+      "note": "Принимают макулатуру и картон. Уточните часы приёма перед поездкой.",
+      "source_url": "https://chgorod.ru/services/points.php",
+      "checked_at": "2026-12-12",
+      "materials_source_url": "https://chgorod.ru/services/procurement/"
     },
     {
       "id": "ufa-rec-28",
       "name": "Пункт приёма вторсырья «Чистый город» (Черниковская)",
       "address": "г. Уфа, ул. Черниковская, 52",
-      "lat": 54.807098,
-      "lon": 56.127269,
+      "lat": 54.807127,
+      "lon": 56.127242,
       "categories": [
         "recyclables"
       ],
-      "note": "Сеть указывает приём макулатуры и картона. Другие материалы и часы приёма уточняйте в этом пункте.",
-      "source_url": "https://chgorod.ru/services/procurement/",
-      "checked_at": "2026-12-09"
+      "note": "Принимают макулатуру и картон. Уточните часы приёма перед поездкой.",
+      "source_url": "https://chgorod.ru/services/points.php",
+      "checked_at": "2026-12-12",
+      "materials_source_url": "https://chgorod.ru/services/procurement/"
     },
     {
       "id": "ufa-rec-29",
       "name": "Пункт приёма вторсырья «Чистый город» (Гагарина)",
       "address": "г. Уфа, ул. Юрия Гагарина, 14",
-      "lat": 54.764049,
-      "lon": 56.056068,
+      "lat": 54.764126,
+      "lon": 56.055966,
       "categories": [
         "recyclables"
       ],
-      "note": "Сеть указывает приём макулатуры и картона. Другие материалы и часы приёма уточняйте в этом пункте.",
-      "source_url": "https://chgorod.ru/services/procurement/",
-      "checked_at": "2026-12-09"
+      "note": "Принимают макулатуру и картон. Уточните часы приёма перед поездкой.",
+      "source_url": "https://chgorod.ru/services/points.php",
+      "checked_at": "2026-12-12",
+      "materials_source_url": "https://chgorod.ru/services/procurement/"
     },
     {
       "id": "ufa-rec-30",
       "name": "Пункт приёма вторсырья «Быстроф Уфа»",
       "address": "г. Уфа, ул. Пугачёва, 300к6",
-      "lat": 54.697968,
-      "lon": 55.973397,
+      "lat": 54.697951,
+      "lon": 55.973395,
       "categories": [
         "recyclables"
       ],
-      "note": "Оператор указывает приём бумаги, картона, плёнки и отдельных видов пластика, включая ПЭТ. Условия и необходимые объёмы уточняйте у пункта.",
+      "note": "Принимают макулатуру, картон, стрейч-плёнку и плёнку ПВД.",
       "source_url": "https://priemka-ufa.ru/",
-      "checked_at": "2026-12-09"
-    },
-    {
-      "id": "ufa-rec-31",
-      "name": "Акрон Скрап (Нижегородка)",
-      "address": "г. Уфа, ул. Большая Шерстомойная, 40",
-      "lat": 54.742299,
-      "lon": 55.925777,
-      "categories": [
-        "recyclables"
-      ],
-      "note": "Принимают металлолом. Метка у адреса, точный въезд уточняйте у оператора.",
-      "source_url": "https://ugural.akron-scrap.ru/kontakty/",
-      "checked_at": "2026-12-09"
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://urbanplaces.su/ru_respublika-bashkortostan/ufa-gorodskoj-okrug-ufa/card-70000001060684144-bystrof-ufa"
     },
     {
       "id": "ufa-rec-32",
@@ -692,140 +496,85 @@
       "categories": [
         "recyclables"
       ],
-      "note": "Пункт есть в списке оператора. Уточните на месте, какие фракции принимают в Зубово.",
-      "source_url": "https://bardaka.net/",
-      "checked_at": "2026-12-09"
+      "note": "Бумага, книги, картон, ПЭТ-бутылки, флаконы ПНД, сухая плёнка, стеклянные бутылки и банки, алюминиевые банки.",
+      "source_url": "https://bardaka.net/price/zubovo",
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://urbanplaces.su/ru_respublika-bashkortostan/ufimskij-rajon-s-zubovo/card-70000001055982149-bardaka-net",
+      "address_source_url": "https://bardaka.net/"
     },
     {
       "id": "ufa-rec-33",
       "name": "Чистый город — Экология РБ (Иглино)",
       "address": "Иглинский район, с. Иглино, ул. Ворошилова, 1",
-      "lat": 54.821464,
-      "lon": 56.396928,
+      "lat": 54.821512,
+      "lon": 56.396873,
       "categories": [
         "recyclables"
       ],
-      "note": "Сеть указывает приём макулатуры и картона. Другие материалы и часы приёма уточняйте в этом пункте.",
-      "source_url": "https://chgorod.ru/services/procurement/",
-      "checked_at": "2026-12-09"
+      "note": "Принимают макулатуру и картон. Уточните часы приёма перед поездкой.",
+      "source_url": "https://chgorod.ru/services/points.php",
+      "checked_at": "2026-12-12",
+      "materials_source_url": "https://chgorod.ru/services/procurement/"
     },
     {
       "id": "ufa-rec-34",
       "name": "Bardaka.net (Инорс)",
       "address": "г. Уфа, ул. Транспортная, 42Б",
-      "lat": 54.779951,
-      "lon": 56.122526,
+      "lat": 54.780029,
+      "lon": 56.122571,
       "categories": [
         "recyclables"
       ],
-      "note": "По прайсу пункта принимают макулатуру, картон, ПЭТ-бутылки, отдельные изделия из ПНД и ПП, плёнку, стеклянные бутылки и банки, алюминиевые банки.",
+      "note": "Бумага, книги, картон, ПЭТ-бутылки, флаконы ПНД, сухая плёнка, стеклянные бутылки и банки, алюминиевые банки.",
       "source_url": "https://bardaka.net/price/transportnaya42",
-      "checked_at": "2026-12-09"
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://urbanplaces.su/ru_respublika-bashkortostan/ufa-gorodskoj-okrug-ufa/card-70000001060581002-bardaka-net",
+      "address_source_url": "https://bardaka.net/"
     },
     {
       "id": "ufa-rec-35",
       "name": "Bardaka.net (ТЦ «Тополя»)",
       "address": "г. Уфа, ул. Коммунаров, 61/1",
-      "lat": 54.816189,
-      "lon": 56.123465,
+      "lat": 54.816141,
+      "lon": 56.123474,
       "categories": [
         "recyclables"
       ],
-      "note": "По прайсу пункта принимают макулатуру, картон, ПЭТ-бутылки, отдельные изделия из ПНД и ПП, плёнку, стеклянные бутылки и банки, алюминиевые банки.",
+      "note": "Бумага, книги, картон, ПЭТ-бутылки, флаконы ПНД, сухая плёнка, стеклянные бутылки и банки, алюминиевые банки.",
       "source_url": "https://bardaka.net/price/kommunarov",
-      "checked_at": "2026-12-09"
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://urbanplaces.su/ru_respublika-bashkortostan/ufa-gorodskoj-okrug-ufa/card-70000001059998305-bardaka-net",
+      "address_source_url": "https://bardaka.net/"
     },
     {
       "id": "ufa-rec-36",
       "name": "Bardaka.net (Зелёная Роща)",
       "address": "г. Уфа, ул. Софьи Перовской, 19/1А",
-      "lat": 54.696955,
-      "lon": 55.996001,
+      "lat": 54.69691,
+      "lon": 55.996046,
       "categories": [
         "recyclables"
       ],
-      "note": "По прайсу пункта принимают макулатуру, картон, ПЭТ-бутылки, отдельные изделия из ПНД и ПП, плёнку, стеклянные бутылки и банки, алюминиевые банки.",
+      "note": "Бумага, книги, картон, ПЭТ-бутылки, флаконы ПНД, сухая плёнка, стеклянные бутылки и банки, алюминиевые банки.",
       "source_url": "https://bardaka.net/price/sofiperovskaya",
-      "checked_at": "2026-12-09"
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://urbanplaces.su/ru_respublika-bashkortostan/ufa-gorodskoj-okrug-ufa/card-70000001061686877-bardaka-net",
+      "address_source_url": "https://bardaka.net/"
     },
     {
       "id": "ufa-rec-37",
       "name": "Bardaka.net (Центральный рынок)",
       "address": "г. Уфа, ул. Ивана Якутова, 7Б",
-      "lat": 54.73775,
-      "lon": 55.956505,
+      "lat": 54.738342,
+      "lon": 55.956936,
       "categories": [
         "recyclables"
       ],
-      "note": "По прайсу пункта принимают макулатуру, картон, ПЭТ-бутылки, отдельные изделия из ПНД и ПП, плёнку, стеклянные бутылки и банки, алюминиевые банки. Метка ориентировочная, у Центрального рынка.",
+      "note": "Бумага, книги, картон, ПЭТ-бутылки, флаконы ПНД, сухая плёнка, стеклянные бутылки и банки, алюминиевые банки.",
       "source_url": "https://bardaka.net/price/ivana-yakutova",
-      "checked_at": "2026-12-09"
-    },
-    {
-      "id": "ufa-rec-38",
-      "name": "Чистый город (Блюхера)",
-      "address": "г. Уфа, ул. Блюхера, 13, гаражный бокс 363",
-      "lat": 54.78898,
-      "lon": 56.02971,
-      "categories": [
-        "recyclables"
-      ],
-      "note": "Сеть указывает приём макулатуры и картона. Другие материалы и часы приёма уточняйте в этом пункте. Метка у дома 13. Пункт находится в гаражном боксе 363.",
-      "source_url": "https://chgorod.ru/services/procurement/",
-      "checked_at": "2026-12-09"
-    },
-    {
-      "id": "ufa-rec-39",
-      "name": "Чистый город (Дуванский бульвар)",
-      "address": "г. Уфа, Дуванский бульвар, 26/1",
-      "lat": 54.709413,
-      "lon": 55.995235,
-      "categories": [
-        "recyclables"
-      ],
-      "note": "Сеть указывает приём макулатуры и картона. Другие материалы и часы приёма уточняйте в этом пункте. Метка ориентировочная, у дома 26.",
-      "source_url": "https://chgorod.ru/services/procurement/",
-      "checked_at": "2026-12-09"
-    },
-    {
-      "id": "ufa-bat-19",
-      "name": "Экобокс «Лента» (ТЦ ULTRA)",
-      "address": "г. Уфа, ул. Бакалинская, 27",
-      "lat": 54.717329,
-      "lon": 55.984608,
-      "categories": [
-        "batteries"
-      ],
-      "note": "Пункт приёма батареек в гипермаркете «Лента».",
-      "source_url": "https://urbanplaces.su/ru_respublika-bashkortostan/ufa-gorodskoj-okrug-ufa/card-1767721-punkt-priema-batareek",
-      "checked_at": "2026-12-07"
-    },
-    {
-      "id": "ufa-bat-20",
-      "name": "Экобокс «М.Видео» (ТРК «Семья»)",
-      "address": "г. Уфа, просп. Октября, 34",
-      "lat": 54.749725,
-      "lon": 55.999978,
-      "categories": [
-        "batteries"
-      ],
-      "note": "По справочнику бокс для батареек находится в «М.Видео» на этаже −1. Наличие бокса стоит уточнить перед поездкой.",
-      "source_url": "https://totadres.ru/ufa/punkty_priema_batareek/address/30651/oktyabrya_prospekt/34",
-      "checked_at": "2026-12-09",
-      "needs_confirmation": true
-    },
-    {
-      "id": "ufa-swap-06",
-      "name": "Второе дыхание (ПВЗ Lamoda)",
-      "address": "г. Уфа, просп. Октября, 110",
-      "lat": 54.76902,
-      "lon": 56.022585,
-      "categories": [
-        "swap"
-      ],
-      "note": "Контейнер для чистой одежды и лёгкого домашнего текстиля в ПВЗ Lamoda по данным УФА1.",
-      "source_url": "https://ufa1.ru/text/ecology/2026/05/29/74970797/",
-      "checked_at": "2026-12-07"
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://urbanplaces.su/ru_respublika-bashkortostan/ufa-gorodskoj-okrug-ufa/card-70000001069088634-bardaka-net",
+      "address_source_url": "https://bardaka.net/"
     },
     {
       "id": "ufa-rec-40",
@@ -836,9 +585,540 @@
       "categories": [
         "recyclables"
       ],
-      "note": "Пункт вторсырья указан на карте. Конкретные материалы и условия приёма уточняйте у пункта.",
-      "source_url": "https://yandex.com/maps/org/vtormarket/28413128058/",
-      "checked_at": "2026-12-09"
+      "note": "Бумага, картон, книги, плёнка и алюминиевые банки. На базе принимают от 1 кг.",
+      "source_url": "https://vtormarket-ufa.ru/kontakty",
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://yandex.com/maps/org/vtormarket/28413128058/"
+    },
+    {
+      "id": "ufa-bat-21",
+      "name": "GP — «МЕТРО» (Рубежная)",
+      "address": "г. Уфа, ул. Рубежная, 170",
+      "lat": 54.668561,
+      "lon": 55.930888,
+      "categories": [
+        "batteries"
+      ],
+      "note": "Пункт сбора отработанных батареек на карте GP.",
+      "source_url": "https://gpbatteries.ru/utilization/",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "id": "ufa-bat-22",
+      "name": "«ВкусВилл» (Революционная)",
+      "address": "г. Уфа, ул. Революционная, 66",
+      "lat": 54.73334,
+      "lon": 55.96573,
+      "categories": [
+        "batteries",
+        "recyclables"
+      ],
+      "note": "В магазине есть экообменники для батареек и пластиковых крышечек.",
+      "source_url": "https://vkusvill.ru/shops/ufa/?shop_id=4338478",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "id": "ufa-rec-41",
+      "name": "Рецикл-Мет (ул. Майкопская, 58)",
+      "address": "г. Уфа, ул. Майкопская, 58",
+      "lat": 54.688191,
+      "lon": 55.796949,
+      "categories": [
+        "metal_scrap",
+        "recyclables",
+        "electronics"
+      ],
+      "note": "Металлолом, комплектная оргтехника и телефоны. Для телефонов действуют условия приёма без аккумулятора и задней крышки. Заранее уточните условия для своей модели.",
+      "source_url": "https://recycle-met.ru/contacts",
+      "checked_at": "2026-12-12",
+      "materials_source_url": "https://recycle-met.ru/elektronnyj-lom"
+    },
+    {
+      "id": "ufa-rec-42",
+      "name": "Рецикл-Мет (ул. Майкопская, 56, бокс 4)",
+      "address": "г. Уфа, ул. Майкопская, 56, бокс 4",
+      "lat": 54.688613,
+      "lon": 55.800866,
+      "categories": [
+        "metal_scrap",
+        "recyclables"
+      ],
+      "note": "Приём металлолома. Вид металла и минимальный вес уточните в пункте.",
+      "source_url": "https://recycle-met.ru/contacts",
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://urbanplaces.su/ru_respublika-bashkortostan/ufa-gorodskoj-okrug-ufa/card-70000001059921520-retsikl-met"
+    },
+    {
+      "id": "ufa-rec-43",
+      "name": "Рецикл-Мет (ул. Чудская, 1/1)",
+      "address": "г. Уфа, ул. Чудская, 1/1",
+      "lat": 54.781563,
+      "lon": 56.053455,
+      "categories": [
+        "metal_scrap",
+        "recyclables"
+      ],
+      "note": "Приём металлолома. Вид металла и минимальный вес уточните в пункте.",
+      "source_url": "https://recycle-met.ru/contacts",
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://urbanplaces.su/ru_respublika-bashkortostan/ufa-gorodskoj-okrug-ufa/card-70000001095705400-retsikl-met"
+    },
+    {
+      "id": "ufa-rec-44",
+      "name": "Рецикл-Мет (ул. Путейская, 26)",
+      "address": "г. Уфа, ул. Путейская, 26",
+      "lat": 54.852496,
+      "lon": 56.115874,
+      "categories": [
+        "metal_scrap",
+        "recyclables"
+      ],
+      "note": "Приём металлолома. Вид металла и минимальный вес уточните в пункте.",
+      "source_url": "https://recycle-met.ru/contacts",
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://urbanplaces.su/ru_respublika-bashkortostan/ufa-gorodskoj-okrug-ufa/card-70000001103631713-retsikl-met"
+    },
+    {
+      "id": "ufa-rec-45",
+      "name": "Рецикл-Мет (ул. Строительная, 1/2Б)",
+      "address": "г. Уфа, ул. Строительная, 1/2Б",
+      "lat": 54.85358,
+      "lon": 56.085207,
+      "categories": [
+        "metal_scrap",
+        "recyclables"
+      ],
+      "note": "Приём металлолома. Вид металла и минимальный вес уточните в пункте.",
+      "source_url": "https://recycle-met.ru/contacts",
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://urbanplaces.su/ru_respublika-bashkortostan/ufa-gorodskoj-okrug-ufa/card-70000001095167666-retsikl-met"
+    },
+    {
+      "id": "ufa-rec-46",
+      "name": "Рецикл-Мет (ул. Пристанская, 14)",
+      "address": "г. Уфа, ул. Пристанская, 14",
+      "lat": 54.838409,
+      "lon": 56.075123,
+      "categories": [
+        "metal_scrap",
+        "recyclables"
+      ],
+      "note": "Приём металлолома. Вид металла и минимальный вес уточните в пункте.",
+      "source_url": "https://recycle-met.ru/contacts",
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://urbanplaces.su/ru_respublika-bashkortostan/ufa-gorodskoj-okrug-ufa/card-70000001059944141-retsikl-met"
+    },
+    {
+      "id": "ufa-rec-47",
+      "name": "Рецикл-Мет (просп. Дружбы Народов, 28/1)",
+      "address": "г. Уфа, просп. Дружбы Народов, 28/1",
+      "lat": 54.771946,
+      "lon": 55.912416,
+      "categories": [
+        "metal_scrap",
+        "recyclables"
+      ],
+      "note": "Приём металлолома. Вид металла и минимальный вес уточните в пункте.",
+      "source_url": "https://recycle-met.ru/contacts",
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://urbanplaces.su/ru_respublika-bashkortostan/ufa-gorodskoj-okrug-ufa/card-70000001104654797-retsikl-met"
+    },
+    {
+      "id": "ufa-rec-48",
+      "name": "Рецикл-Мет (ул. Большая Шерстомойная, 41)",
+      "address": "г. Уфа, ул. Большая Шерстомойная, 41",
+      "lat": 54.743846,
+      "lon": 55.925865,
+      "categories": [
+        "metal_scrap",
+        "recyclables"
+      ],
+      "note": "Приём металлолома. Вид металла и минимальный вес уточните в пункте.",
+      "source_url": "https://recycle-met.ru/contacts",
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://urbanplaces.su/ru_respublika-bashkortostan/ufa-gorodskoj-okrug-ufa/card-70000001095705200-retsikl-met"
+    },
+    {
+      "id": "ufa-rec-49",
+      "name": "Акрон Скрап (ул. Сельская Богородская, 8, корп. 3)",
+      "address": "г. Уфа, ул. Сельская Богородская, 8, корп. 3",
+      "lat": 54.791627,
+      "lon": 56.096945,
+      "categories": [
+        "metal_scrap",
+        "recyclables"
+      ],
+      "note": "Приём металлолома. Вид металла и минимальный вес уточните в пункте.",
+      "source_url": "https://ugural.akron-scrap.ru/kontakty/",
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://urbanplaces.su/ru_respublika-bashkortostan/ufa-gorodskoj-okrug-ufa/card-70000001089678976-akron-skrap-iuzhnyi-ural"
+    },
+    {
+      "id": "ufa-rec-50",
+      "name": "Акрон Скрап (ул. Гвардейская, 57, корп. 4)",
+      "address": "г. Уфа, ул. Гвардейская, 57, корп. 4",
+      "lat": 54.756259,
+      "lon": 56.250387,
+      "categories": [
+        "metal_scrap",
+        "recyclables"
+      ],
+      "note": "Приём металлолома. Вид металла и минимальный вес уточните в пункте.",
+      "source_url": "https://ugural.akron-scrap.ru/kontakty/",
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://urbanplaces.su/ru_respublika-bashkortostan/ufa-gorodskoj-okrug-ufa/card-70000001056349260-akron-skrap"
+    },
+    {
+      "id": "ufa-rec-51",
+      "name": "Акрон Скрап (ул. Сельская Богородская, 27А/1)",
+      "address": "г. Уфа, ул. Сельская Богородская, 27А/1",
+      "lat": 54.788629,
+      "lon": 56.1406,
+      "categories": [
+        "metal_scrap",
+        "recyclables"
+      ],
+      "note": "Приём металлолома. Вид металла и минимальный вес уточните в пункте.",
+      "source_url": "https://ugural.akron-scrap.ru/kontakty/",
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://urbanplaces.su/ru_respublika-bashkortostan/ufa-gorodskoj-okrug-ufa/card-70000001042688616-akron-skrap-iuzhnyi-ural"
+    },
+    {
+      "id": "ufa-rec-52",
+      "name": "Акрон Скрап (Индустриальное шоссе, 118/2)",
+      "address": "г. Уфа, Индустриальное шоссе, 118/2",
+      "lat": 54.796994,
+      "lon": 56.136258,
+      "categories": [
+        "metal_scrap",
+        "recyclables"
+      ],
+      "note": "Приём металлолома. Вид металла и минимальный вес уточните в пункте.",
+      "source_url": "https://ugural.akron-scrap.ru/kontakty/",
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://urbanplaces.su/ru_respublika-bashkortostan/ufa-gorodskoj-okrug-ufa/card-70000001042686490-akron-skrap"
+    },
+    {
+      "id": "ufa-rec-53",
+      "name": "Акрон Скрап (ул. Энергетиков, 30)",
+      "address": "г. Уфа, ул. Энергетиков, 30",
+      "lat": 54.900429,
+      "lon": 56.054333,
+      "categories": [
+        "metal_scrap",
+        "recyclables"
+      ],
+      "note": "Приём металлолома. Вид металла и минимальный вес уточните в пункте.",
+      "source_url": "https://ugural.akron-scrap.ru/kontakty/",
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://urbanplaces.su/ru_respublika-bashkortostan/ufa-gorodskoj-okrug-ufa/card-70000001043699961-akron-skrap"
+    },
+    {
+      "id": "ufa-swap-07",
+      "name": "Буккроссинг — Детская библиотека № 30",
+      "address": "г. Уфа, ул. Вологодская, 7",
+      "lat": 54.808323,
+      "lon": 56.131451,
+      "categories": [
+        "swap"
+      ],
+      "note": "Полка внутри библиотеки. Уточните часы её работы. Здесь можно оставить книгу для других читателей или взять книгу себе.",
+      "source_url": "https://bookcrossing.ru/shelves/253",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "id": "ufa-swap-08",
+      "name": "Буккроссинг — Сад Аксакова",
+      "address": "г. Уфа, ул. Цюрупы, 16А",
+      "lat": 54.719907,
+      "lon": 55.951585,
+      "categories": [
+        "swap"
+      ],
+      "note": "Книжная полка в саду Аксакова. Здесь можно оставить книгу для других читателей или взять книгу себе.",
+      "source_url": "https://bookcrossing.ru/shelves/3104",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "id": "ufa-swap-09",
+      "name": "Буккроссинг — Уличный книжный шкаф",
+      "address": "г. Уфа, ул. Карла Маркса, перед пиццерией",
+      "lat": 54.733164,
+      "lon": 55.94447,
+      "categories": [
+        "swap"
+      ],
+      "note": "Ориентир — шкаф перед пиццерией. Точное положение отмечено на карте буккроссинга. Здесь можно оставить книгу для других читателей или взять книгу себе.",
+      "source_url": "https://bookcrossing.ru/shelves/3357",
+      "checked_at": "2026-12-12"
+    },
+    {
+      "id": "ufa-swap-10",
+      "name": "Гуманитарный центр «БлагоДарим»",
+      "address": "г. Уфа, ул. Ферина, 15, корп. 2",
+      "lat": 54.782629,
+      "lon": 56.131716,
+      "categories": [
+        "swap"
+      ],
+      "note": "Приём и выдача одежды по четвергам с 17:00 до 20:00.",
+      "source_url": "https://www.eparhia-ufa.ru/inst/blago-centr-priema-i-vydachi-odezhdy",
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://totadres.ru/ufa/org/blagodarim/3125297"
+    },
+    {
+      "id": "ufa-akb-01",
+      "name": "Мир аккумуляторов (Менделеева, 149)",
+      "address": "г. Уфа, ул. Менделеева, 149",
+      "lat": 54.715202,
+      "lon": 56.000697,
+      "categories": [
+        "auto_akb"
+      ],
+      "note": "Сеть принимает старые автомобильные АКБ, в том числе без покупки нового. Перед поездкой уточните условия в этом магазине.",
+      "source_url": "https://ufa-akb.ru/contacts/stores/17684/",
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://ufa-akb.ru/contacts/stores/",
+      "materials_source_url": "https://ufa-akb.ru/kak-kupit/"
+    },
+    {
+      "id": "ufa-akb-02",
+      "name": "Мир аккумуляторов (Ахметова, 239)",
+      "address": "г. Уфа, ул. Ахметова, 239",
+      "lat": 54.781607,
+      "lon": 55.887437,
+      "categories": [
+        "auto_akb"
+      ],
+      "note": "Сеть принимает старые автомобильные АКБ, в том числе без покупки нового. Перед поездкой уточните условия в этом магазине.",
+      "source_url": "https://ufa-akb.ru/contacts/stores/24060/",
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://ufa-akb.ru/contacts/stores/",
+      "materials_source_url": "https://ufa-akb.ru/kak-kupit/"
+    },
+    {
+      "id": "ufa-akb-03",
+      "name": "Мир аккумуляторов (Имени города Галле, 34)",
+      "address": "г. Уфа, ул. Имени города Галле, 34",
+      "lat": 54.750073,
+      "lon": 55.978724,
+      "categories": [
+        "auto_akb"
+      ],
+      "note": "Сеть принимает старые автомобильные АКБ, в том числе без покупки нового. Перед поездкой уточните условия в этом магазине.",
+      "source_url": "https://ufa-akb.ru/contacts/stores/22178/",
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://ufa-akb.ru/contacts/stores/",
+      "materials_source_url": "https://ufa-akb.ru/kak-kupit/"
+    },
+    {
+      "id": "ufa-akb-04",
+      "name": "Мир аккумуляторов (Сагита Агиша, 2Г, корп. 1)",
+      "address": "г. Уфа, ул. Сагита Агиша, 2Г, корп. 1",
+      "lat": 54.727775,
+      "lon": 56.002897,
+      "categories": [
+        "auto_akb"
+      ],
+      "note": "Сеть принимает старые автомобильные АКБ, в том числе без покупки нового. Перед поездкой уточните условия в этом магазине.",
+      "source_url": "https://ufa-akb.ru/contacts/stores/17688/",
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://ufa-akb.ru/contacts/stores/",
+      "materials_source_url": "https://ufa-akb.ru/kak-kupit/"
+    },
+    {
+      "id": "ufa-akb-05",
+      "name": "Мир аккумуляторов (Степана Кувыкина, 43/1)",
+      "address": "г. Уфа, ул. Степана Кувыкина, 43/1",
+      "lat": 54.711723,
+      "lon": 56.00049,
+      "categories": [
+        "auto_akb"
+      ],
+      "note": "Сеть принимает старые автомобильные АКБ, в том числе без покупки нового. Перед поездкой уточните условия в этом магазине.",
+      "source_url": "https://ufa-akb.ru/contacts/stores/17685/",
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://ufa-akb.ru/contacts/stores/",
+      "materials_source_url": "https://ufa-akb.ru/kak-kupit/"
+    },
+    {
+      "id": "ufa-akb-06",
+      "name": "Мир аккумуляторов (Цюрупы, 87/1)",
+      "address": "Уфимский район, с. Булгаково, ул. Цюрупы, 87/1",
+      "lat": 54.500695,
+      "lon": 55.902907,
+      "categories": [
+        "auto_akb"
+      ],
+      "note": "Сеть принимает старые автомобильные АКБ, в том числе без покупки нового. Перед поездкой уточните условия в этом магазине.",
+      "source_url": "https://ufa-akb.ru/contacts/stores/17690/",
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://ufa-akb.ru/contacts/stores/",
+      "materials_source_url": "https://ufa-akb.ru/kak-kupit/"
+    },
+    {
+      "id": "ufa-akb-07",
+      "name": "Мир аккумуляторов (Серебряная, 91)",
+      "address": "Уфимский район, с. Зубово, ул. Серебряная, 91",
+      "lat": 54.63253,
+      "lon": 55.919605,
+      "categories": [
+        "auto_akb"
+      ],
+      "note": "Сеть принимает старые автомобильные АКБ, в том числе без покупки нового. Перед поездкой уточните условия в этом магазине.",
+      "source_url": "https://ufa-akb.ru/contacts/stores/17689/",
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://ufa-akb.ru/contacts/stores/",
+      "materials_source_url": "https://ufa-akb.ru/kak-kupit/"
+    },
+    {
+      "id": "ufa-akb-08",
+      "name": "Мир аккумуляторов (Мухаммеда Арсланова, 51)",
+      "address": "г. Уфа, с. Нагаево, ул. Мухаммеда Арсланова, 51",
+      "lat": 54.615997,
+      "lon": 56.127997,
+      "categories": [
+        "auto_akb"
+      ],
+      "note": "Сеть принимает старые автомобильные АКБ, в том числе без покупки нового. Перед поездкой уточните условия в этом магазине.",
+      "source_url": "https://ufa-akb.ru/contacts/stores/17691/",
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://ufa-akb.ru/contacts/stores/",
+      "materials_source_url": "https://ufa-akb.ru/kak-kupit/"
+    },
+    {
+      "id": "ufa-akb-09",
+      "name": "Цефей (Бакалинская)",
+      "address": "г. Уфа, ул. Бакалинская, 29",
+      "lat": 54.718619,
+      "lon": 55.984,
+      "categories": [
+        "auto_akb"
+      ],
+      "note": "Старый автомобильный аккумулятор принимают в счёт покупки нового. Приём без покупки не подтверждён.",
+      "source_url": "https://ufa.cephey.ru/services/accumulators/priem-otrabotannyh-bu-akkumulyatorov/",
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://ufa.cephey.ru/retail-network/"
+    },
+    {
+      "id": "ufa-rec-54",
+      "name": "Рецикл-Мет (Чесноковка)",
+      "address": "Уфимский район, с. Чесноковка, ул. Трактовая, 1В",
+      "lat": 54.618865,
+      "lon": 55.932126,
+      "categories": [
+        "metal_scrap",
+        "recyclables"
+      ],
+      "note": "Приём чёрного и цветного металлолома. Минимальный вес уточните в пункте.",
+      "source_url": "https://recycle-met.ru/contacts",
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://urbanplaces.su/ru_respublika-bashkortostan/ufimskij-rajon-s-chesnokovka/card-70000001112997898-retsikl-met"
+    },
+    {
+      "id": "ufa-metal-3794",
+      "name": "Акрон Скрап (ул. Свободы, 59/3)",
+      "address": "г. Уфа, ул. Свободы, 59/3",
+      "lat": 54.829537,
+      "lon": 56.114268,
+      "categories": [
+        "metal_scrap",
+        "recyclables"
+      ],
+      "note": "Принимают металлолом и алюминиевые банки. Пн–пт с 8:30 до 19:00, сб с 8:30 до 16:00, вс выходной.",
+      "source_url": "https://xn--80ahqiflq.xn--p1ai/contacts/point/3794/",
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://urbanplaces.su/ru_respublika-bashkortostan/ufa-gorodskoj-okrug-ufa/card-70000001076899614-akron-skrap"
+    },
+    {
+      "id": "ufa-metal-3776",
+      "name": "Акрон Скрап (ул. Зелёная Роща, 32, корп. 1)",
+      "address": "г. Уфа, ул. Зелёная Роща, 32, корп. 1",
+      "lat": 54.935757,
+      "lon": 56.078383,
+      "categories": [
+        "metal_scrap",
+        "recyclables"
+      ],
+      "note": "Принимают металлолом и алюминиевые банки. Пн–пт с 8:30 до 19:00, сб с 8:30 до 15:00, вс выходной.",
+      "source_url": "https://xn--80ahqiflq.xn--p1ai/contacts/point/3776/",
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://urbanplaces.su/ru_respublika-bashkortostan/ufa-gorodskoj-okrug-ufa/card-70000001053818725-akron-skrap"
+    },
+    {
+      "id": "ufa-metal-3765",
+      "name": "Акрон Скрап (ул. Трамвайная, 16, корп. 2)",
+      "address": "г. Уфа, ул. Трамвайная, 16, корп. 2",
+      "lat": 54.798577,
+      "lon": 56.100302,
+      "categories": [
+        "metal_scrap",
+        "recyclables"
+      ],
+      "note": "Принимают металлолом и алюминиевые банки. Ежедневно с 8:30 до 19:00.",
+      "source_url": "https://xn--80ahqiflq.xn--p1ai/contacts/point/3765/",
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://urbanplaces.su/ru_respublika-bashkortostan/ufa-gorodskoj-okrug-ufa/card-70000001041396619-akron-skrap"
+    },
+    {
+      "id": "ufa-metal-3760",
+      "name": "Акрон Скрап (Соединительное шоссе, 11)",
+      "address": "г. Уфа, Соединительное шоссе, 11",
+      "lat": 54.859761,
+      "lon": 56.104782,
+      "categories": [
+        "metal_scrap",
+        "recyclables"
+      ],
+      "note": "Принимают металлолом и алюминиевые банки. Ежедневно с 8:30 до 19:00.",
+      "source_url": "https://xn--80ahqiflq.xn--p1ai/contacts/point/3760/",
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://ugural.akron-scrap.ru/kontakty/"
+    },
+    {
+      "id": "ufa-metal-3746",
+      "name": "Акрон Скрап (ул. Грибоедова, 2)",
+      "address": "г. Уфа, ул. Грибоедова, 2",
+      "lat": 54.843206,
+      "lon": 56.076856,
+      "categories": [
+        "metal_scrap",
+        "recyclables"
+      ],
+      "note": "Принимают металлолом и алюминиевые банки. Пн–пт с 8:30 до 19:00, сб с 8:30 до 16:00, вс выходной.",
+      "source_url": "https://xn--80ahqiflq.xn--p1ai/contacts/point/3746/",
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://ugural.akron-scrap.ru/kontakty/"
+    },
+    {
+      "id": "ufa-metal-3745",
+      "name": "Акрон Скрап (ул. Гвардейская, 41, корп. 4)",
+      "address": "г. Уфа, ул. Гвардейская, 41, корп. 4",
+      "lat": 54.765321,
+      "lon": 56.238948,
+      "categories": [
+        "metal_scrap",
+        "recyclables"
+      ],
+      "note": "Принимают металлолом и алюминиевые банки. Пн–пт с 8:30 до 18:00, сб с 8:30 до 16:00, вс выходной.",
+      "source_url": "https://xn--80ahqiflq.xn--p1ai/contacts/point/3745/",
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://urbanplaces.su/ru_respublika-bashkortostan/ufa-gorodskoj-okrug-ufa/card-70000001043319436-akron-skrap"
+    },
+    {
+      "id": "ufa-metal-3740",
+      "name": "Акрон Скрап (ул. Интернациональная, 135/1)",
+      "address": "г. Уфа, ул. Интернациональная, 135/1",
+      "lat": 54.802464,
+      "lon": 56.110641,
+      "categories": [
+        "metal_scrap",
+        "recyclables"
+      ],
+      "note": "Принимают металлолом и алюминиевые банки. Пн–пт с 8:30 до 19:00, сб с 8:30 до 16:00, вс выходной.",
+      "source_url": "https://xn--80ahqiflq.xn--p1ai/contacts/point/3740/",
+      "checked_at": "2026-12-12",
+      "location_source_url": "https://urbanplaces.su/ru_respublika-bashkortostan/ufa-gorodskoj-okrug-ufa/card-70000001038296705-akron-skrap"
     }
   ]
 }
