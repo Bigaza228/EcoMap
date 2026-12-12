@@ -156,6 +156,8 @@ HTML_TEMPLATE = r'''
   .ep-route-options { display:flex; gap:7px; flex-wrap:wrap; margin:14px 0 12px; }
   .ep-mode { border:1px solid #cbd9cf; background:#fff; color:#315241; border-radius:10px; padding:9px 13px; font:700 12px "Segoe UI",sans-serif; cursor:pointer; }
   .ep-mode.active { background:#17634a; color:white; border-color:#17634a; }
+  .ep-route-actions { display:flex; flex-wrap:wrap; gap:8px; }
+  #ep-reset-route:hover { background:#edf5ef; border-color:#17634a; }
   .ep-primary {
     border:0; border-radius:10px; padding:12px 16px; background:#17634a; color:#fff;
     font:800 13px "Segoe UI",sans-serif; cursor:pointer; box-shadow:0 3px 9px #17634a20;
@@ -199,6 +201,7 @@ HTML_TEMPLATE = r'''
     .ep-header { padding:15px; }
     .ep-header h2 { font-size:19px; }
     .ep-body { padding:13px; }
+    .ep-route-actions button { width:100%; min-height:44px; justify-content:center; }
     .ep-materials { grid-template-columns:1fr; }
     .ep-material { padding:9px; }
     .ep-stop { grid-template-columns:28px minmax(0,1fr); }
@@ -254,8 +257,11 @@ HTML_TEMPLATE = r'''
           <button class="ep-mode" type="button" data-mode="auto">🚗 На автомобиле</button>
         </div>
         <div class="ep-notice">EcoPlanner подберёт комбинацию пунктов и порядок посещения. Для этого потребуется разрешить геолокацию или указать начало маршрута на карте.</div>
-        <button id="ep-build-route" class="ep-primary" type="button">Построить экономичный маршрут</button>
-        <button id="ep-select-start-map" class="ep-secondary" type="button" style="display:none;margin-left:8px;">Указать начало на карте</button>
+        <div class="ep-route-actions">
+          <button id="ep-build-route" class="ep-primary" type="button">Построить экономичный маршрут</button>
+          <button id="ep-select-start-map" class="ep-secondary" type="button" hidden>Указать начало на карте</button>
+          <button id="ep-reset-route" class="ep-secondary" type="button" hidden>Сбросить маршрут</button>
+        </div>
         <div id="ep-route-message" aria-live="polite"></div>
         <div id="ep-route-results"></div>
       </section>
@@ -293,6 +299,10 @@ window.addEventListener("load", function () {
   let currentRouteStops = [];
   let currentRouteSummary = {totalKm: NaN, totalMinutes: NaN, optimizationNote: ""};
   let activeRequest = 0;
+  const buildButton = document.getElementById("ep-build-route");
+  const resetButton = document.getElementById("ep-reset-route");
+  const pickButton = document.getElementById("ep-select-start-map");
+  const buildLabel = buildButton.textContent;
 
   function readStorage(key, fallback) {
     try {
@@ -596,8 +606,6 @@ window.addEventListener("load", function () {
   }
 
   async function calculateRoute(start, selected, requestId, unavailableIds = []) {
-    routeLayer.clearLayers();
-    routeResults.innerHTML = "";
     setNotice("Подбираем точки и рассчитываем путь по дорожной сети OpenStreetMap…");
 
     const orderedLocations = [{lat: start.lat, lon: start.lon}, ...selected.map(item => ({
@@ -716,52 +724,63 @@ window.addEventListener("load", function () {
     });
   }
 
-  async function buildRouteFromStart(start) {
-    const choice = chooseStops(start);
-    if (choice.error) {
-      setNotice(choice.error, "error");
-      return;
-    }
-    const requestId = ++activeRequest;
-    const buildButton = document.getElementById("ep-build-route");
-    buildButton.disabled = true;
-    buildButton.textContent = "Строим маршрут…";
-    try {
-      await calculateRoute(start, choice.stops, requestId, choice.unavailable || []);
-    } catch (error) {
-      if (requestId === activeRequest) setNotice(error.message || "Не удалось построить маршрут. Попробуйте ещё раз.", "error");
-    } finally {
-      buildButton.disabled = false;
-      buildButton.textContent = "Построить экономичный маршрут";
-    }
+  function resetRoute() {
+    // Поздние ответы геолокации и маршрутизатора больше не относятся к этой поездке.
+    activeRequest++;
+    window.EcoPlannerState.selectingStart = false;
+    startPickBanner.classList.remove("visible");
+    routeLayer.clearLayers();
+    currentRouteStops = [];
+    currentRouteSummary = {totalKm: NaN, totalMinutes: NaN, optimizationNote: ""};
+    routeResults.replaceChildren();
+    routeMessage.replaceChildren();
+    pickButton.hidden = true;
+    resetButton.hidden = true;
+    buildButton.disabled = false;
+    buildButton.textContent = buildLabel;
   }
 
-  async function buildRoute() {
-    const activeItems = cart.filter(item => !item.completed);
-    if (!activeItems.length) {
+  async function buildRoute(start = null) {
+    if (!cart.some(item => !item.completed)) {
       setNotice("Сначала добавьте материалы в корзину.", "warn");
       return;
     }
-    if (!window.isSecureContext) {
-      setNotice("Геолокация доступна на HTTPS или localhost. Откройте EcoMap через Launcher или опубликованный GitHub Pages.", "error");
-      return;
-    }
-    const button = document.getElementById("ep-build-route");
-    button.disabled = true;
-    button.textContent = "Определяем местоположение…";
+    resetRoute();
+    const requestId = activeRequest;
+    resetButton.hidden = false;
+    buildButton.disabled = true;
     try {
-      const start = await requestLocation();
-      await buildRouteFromStart(start);
+      if (!start) {
+        buildButton.textContent = "Определяем местоположение…";
+        if (!window.isSecureContext) {
+          throw new Error("Геолокация доступна на HTTPS или localhost. Можно указать начало на карте.");
+        }
+        start = await requestLocation();
+        if (requestId !== activeRequest) return;
+      }
+      const choice = chooseStops(start);
+      if (choice.error) {
+        setNotice(choice.error, "error");
+        return;
+      }
+      buildButton.textContent = "Строим маршрут…";
+      await calculateRoute(start, choice.stops, requestId, choice.unavailable || []);
     } catch (error) {
-      const permissionDenied = error && error.code === 1;
-      const message = permissionDenied
-        ? "Доступ к геолокации запрещён. Разрешите его в настройках браузера или выберите начало маршрута на карте."
-        : (error?.message || "Не удалось определить местоположение. Можно выбрать начало маршрута на карте.");
-      setNotice(message, "warn");
-      document.getElementById("ep-select-start-map").style.display = "inline-flex";
+      if (requestId !== activeRequest) return;
+      if (!start) {
+        const message = error?.code === 1
+          ? "Доступ к геолокации запрещён. Разрешите его в настройках браузера или выберите начало маршрута на карте."
+          : (error?.message || "Не удалось определить местоположение. Можно выбрать начало маршрута на карте.");
+        setNotice(message, "warn");
+        pickButton.hidden = false;
+      } else {
+        setNotice(error.message || "Не удалось построить маршрут. Попробуйте ещё раз.", "error");
+      }
     } finally {
-      button.disabled = false;
-      button.textContent = "Построить экономичный маршрут";
+      if (requestId === activeRequest) {
+        buildButton.disabled = false;
+        buildButton.textContent = buildLabel;
+      }
     }
   }
 
@@ -782,8 +801,7 @@ window.addEventListener("load", function () {
     onStartSelected: function (latlng) {
       startPickBanner.classList.remove("visible");
       openPlanner("cart");
-      routeMessage.innerHTML = "";
-      buildRouteFromStart({lat: latlng.lat, lon: latlng.lng});
+      buildRoute({lat: latlng.lat, lon: latlng.lng});
     }
   };
 
@@ -820,11 +838,14 @@ window.addEventListener("load", function () {
   document.querySelectorAll(".ep-mode").forEach(button => button.addEventListener("click", () => {
     travelMode = button.dataset.mode;
     document.querySelectorAll(".ep-mode").forEach(item => item.classList.toggle("active", item === button));
-    routeResults.innerHTML = "";
-    routeLayer.clearLayers();
+    resetRoute();
   }));
-  document.getElementById("ep-build-route").addEventListener("click", buildRoute);
-  document.getElementById("ep-select-start-map").addEventListener("click", selectStartOnMap);
+  buildButton.addEventListener("click", () => buildRoute());
+  resetButton.addEventListener("click", () => {
+    resetRoute();
+    buildButton.focus();
+  });
+  pickButton.addEventListener("click", selectStartOnMap);
   document.getElementById("ep-start-pick-cancel").addEventListener("click", cancelStartPick);
   routeResults.addEventListener("click", event => {
     const button = event.target.closest("[data-mark-stop]");
