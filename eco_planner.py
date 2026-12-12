@@ -276,9 +276,30 @@ HTML_TEMPLATE = r'''
 window.addEventListener("load", function () {
   const map = __MAP_VAR__;
   const MATERIALS = __MATERIALS_JSON__;
-  const ROUTE_POINTS = __POINTS_JSON__;
+  let ROUTE_POINTS = __POINTS_JSON__;
   const materialById = Object.fromEntries(MATERIALS.map(item => [item.id, item]));
   const MATERIALS_BY_ID = materialById;
+  const routePointsById = new Map(ROUTE_POINTS.map(point => [point.id, point]));
+  window.addEventListener("ecomap:discovery-points", event => {
+    const discovered = Array.isArray(event.detail?.points) ? event.detail.points : [];
+    for (const point of discovered) {
+      const accepted = Array.isArray(point.acceptedMaterials)
+        ? point.acceptedMaterials.filter(id => Boolean(MATERIALS_BY_ID[id])) : [];
+      if (!accepted.length || !point.id) continue;
+      routePointsById.set(point.id, {
+        id: point.id,
+        name: point.name || "Пункт приёма",
+        address: point.address || "Адрес не указан",
+        lat: Number(point.lat),
+        lon: Number(point.lon),
+        checked_at: "",
+        note: point.note || "Источник OpenStreetMap; условия приёма не проверены EcoMap.",
+        materials: accepted,
+        isExternal: true
+      });
+    }
+    ROUTE_POINTS = Array.from(routePointsById.values());
+  });
   const CART_KEY = "ecomap.ecoplanner.cart.v1";
   const HISTORY_KEY = "ecomap.ecoplanner.history.v1";
   const ROUTING_BASE = "https://routing.openstreetmap.de";
@@ -661,6 +682,9 @@ window.addEventListener("load", function () {
     const summary = `<div class="ep-route-summary"><strong>${kmText} · ${minText}</strong><span>${stops.length} ${stops.length === 1 ? "остановка" : stops.length < 5 ? "остановки" : "остановок"} · ${travelMode === "auto" ? "автомобильный маршрут" : "пешеходный маршрут"}</span></div>`;
     const noteParts = [];
     if (optimizationNote) noteParts.push(optimizationNote);
+    if (stops.some(stop => stop.point.isExternal)) {
+      noteParts.push("В маршруте есть внешние пункты OpenStreetMap. EcoMap не проверял их актуальность и условия приёма — уточните информацию перед поездкой.");
+    }
     if (unavailableIds.length) {
       const unavailableNames = unavailableIds.map(id => MATERIALS_BY_ID[id]?.name || id).join(", ");
       noteParts.push(`Не включены в маршрут (нет подтверждённых точек приёма): ${unavailableNames}. Эти позиции останутся в корзине.`);
@@ -674,6 +698,7 @@ window.addEventListener("load", function () {
         <div class="ep-stop-info"><strong>${escapeHtml(point.name)}</strong><small>${escapeHtml(point.address)}</small>
           <div class="ep-stop-materials">${materials.map(name => `<span>${escapeHtml(name)}</span>`).join("")}</div>
           ${point.note ? `<small style="margin-top:7px;">${escapeHtml(point.note)}</small>` : ""}
+          ${point.isExternal ? '<small style="display:block;margin-top:5px;color:#8a5a16;font-weight:700;">Внешний источник · требуется перепроверка</small>' : ""}
         </div>
         <button type="button" class="ep-mark-done" data-mark-stop="${index}" ${stop.completed ? "disabled" : ""}>${stop.completed ? "Сдано ✓" : "Отметить сдачу"}</button>
       </article>`;

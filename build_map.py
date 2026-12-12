@@ -23,6 +23,414 @@ MARKER_COLORS = {
 }
 
 
+OSM_DISCOVERY_SCRIPT = r"""
+        // Дополнительные пункты загружаются с OpenStreetMap при приближении к городу.
+        const externalPointsMap = Object.create(null);
+        const externalMarkersMap = Object.create(null);
+        const externalLayer = L.layerGroup().addTo(map);
+        const osmStatus = document.getElementById("eco-global-status");
+        const osmRetryButton = document.getElementById("eco-global-retry");
+        // Региональные экземпляры dresel.systems: CORS открыт, HTTPS.
+        // Важно: у сервиса нет единой мировой базы. Для Казани нужен api-as,
+        // для Москвы/Санкт-Петербурга — api (Europe). Если регион дал пустой
+        // ответ, проверяем резервный соседний регион.
+        const OSM_REGIONAL_ENDPOINTS = {
+          europe: {name: "Overpass Europe", url: "https://ovp.dresel.systems/api/interpreter"},
+          northAmerica: {name: "Overpass North America", url: "https://ovp.dresel.systems/api-na/interpreter"},
+          centralAmerica: {name: "Overpass Central America", url: "https://ovp.dresel.systems/api-ca/interpreter"},
+          southAmerica: {name: "Overpass South America", url: "https://ovp.dresel.systems/api-sa/interpreter"},
+          asia: {name: "Overpass Asia", url: "https://ovp.dresel.systems/api-as/interpreter"},
+          africa: {name: "Overpass Africa", url: "https://ovp.dresel.systems/api-af/interpreter"},
+          oceania: {name: "Overpass Oceania", url: "https://ovp.dresel.systems/api-oc/interpreter"}
+        };
+
+        function osmProvidersForBounds(bounds) {
+          const lat = (bounds.south + bounds.north) / 2;
+          const lon = (bounds.west + bounds.east) / 2;
+          const pick = (...keys) => keys.map(key => OSM_REGIONAL_ENDPOINTS[key]).filter(Boolean);
+
+          // Европейская/азиатская часть России разделена между разными выгрузками.
+          // Проверяем fallback, потому что неверный регион возвращает HTTP 200 и [].
+          if (lat >= 45 && lat <= 82 && lon >= 27 && lon <= 180) {
+            return lon >= 43 ? pick("asia", "europe") : pick("europe", "asia");
+          }
+          if (lon < -30) {
+            if (lat >= 7 && lat <= 18 && lon >= -118 && lon <= -60) {
+              return pick("centralAmerica", "northAmerica");
+            }
+            if (lat < 15) return pick("southAmerica", "centralAmerica");
+            return pick("northAmerica", "centralAmerica");
+          }
+          if (lat <= 0 && lon >= 110 && lon <= 180) return pick("oceania", "asia");
+          if (lat >= -36 && lat <= 38 && lon >= -20 && lon <= 55) {
+            if (lon > 42 && lat > 10) return pick("asia", "africa");
+            return pick("africa", "europe");
+          }
+          if (lon >= 43) return pick("asia", "europe");
+          return pick("europe", "asia");
+        }
+        const OSM_CACHE_KEY = "ecomap.osm-discovery-cache.v1";
+        const OSM_CACHE_TTL = 12 * 60 * 60 * 1000;
+        const OSM_MAX_CACHE_ENTRIES = 24;
+        const OSM_MIN_ZOOM = 10;
+        const OSM_MIN_REQUEST_INTERVAL = 6000;
+        let osmTimer = null;
+        let osmRequestBusy = false;
+        let osmPending = false;
+        let osmLastRequestAt = 0;
+        const osmQueriedAreas = [];
+
+        const OSM_MATERIAL_TAGS = {
+          "recycling:batteries": "batteries",
+          "recycling:car_batteries": "auto_akb",
+          "recycling:mobile_phones": "phones",
+          "recycling:electrical_appliances": "electronics",
+          "recycling:small_electrical_appliances": "electronics",
+          "recycling:computers": "electronics",
+          "recycling:chargers": "chargers",
+          "recycling:paper": "paper",
+          "recycling:cardboard": "cardboard",
+          "recycling:plastic_bottles": "pet_bottles",
+          "recycling:plastic_caps": "plastic_caps",
+          "recycling:plastic_bags": "plastic_film",
+          "recycling:glass": "glass",
+          "recycling:glass_bottles": "glass",
+          "recycling:scrap_metal": "metal_scrap",
+          "recycling:clothes": "clothing",
+          "recycling:textiles": "textile",
+          "recycling:shoes": "shoes",
+          "recycling:books": "books",
+          "recycling:household_items": "household_items"
+        };
+        const OSM_MATERIAL_CATEGORIES = {
+          batteries: "batteries", auto_akb: "auto_akb",
+          phones: "electronics", electronics: "electronics", chargers: "electronics",
+          paper: "recyclables", cardboard: "recyclables", pet_bottles: "recyclables",
+          other_plastic: "recyclables", plastic_film: "recyclables", plastic_caps: "recyclables",
+          glass: "recyclables", aluminum_cans: "recyclables", metal_scrap: "metal_scrap",
+          clothing: "swap", textile: "swap", shoes: "swap", books: "swap", household_items: "swap"
+        };
+
+        function markerForPoint(point) {
+          if (point.isExternal) return externalMarkersMap[point.id];
+          if (point.isLocal) return localMarkersMap[point.id];
+          return FOLIUM_MARKERS[point.id];
+        }
+
+        function layerForPoint(point) {
+          if (point.isExternal) return externalLayer;
+          if (point.isLocal) return dynamicLayer;
+          return map;
+        }
+
+        function osmAcceptedMaterials(tags) {
+          const result = new Set();
+          for (const [tag, materialId] of Object.entries(OSM_MATERIAL_TAGS)) {
+            if (String(tags[tag] || "").toLowerCase() === "yes") result.add(materialId);
+          }
+          return Array.from(result).sort();
+        }
+
+        function osmPointCategories(materialIds) {
+          const categories = Array.from(new Set(materialIds.map(id => OSM_MATERIAL_CATEGORIES[id]).filter(Boolean)));
+          return categories.length ? categories : ["recyclables"];
+        }
+
+        function osmAddress(tags) {
+          const parts = [];
+          if (tags["addr:city"]) parts.push("г. " + tags["addr:city"]);
+          const street = tags["addr:street"] || tags["addr:place"];
+          if (street) parts.push(street);
+          if (tags["addr:housenumber"]) parts.push(tags["addr:housenumber"]);
+          if (!parts.length && tags["addr:suburb"]) parts.push(tags["addr:suburb"]);
+          return parts.length ? parts.join(", ") : "Адрес не указан — ориентируйтесь по метке карты";
+        }
+
+        function osmElementToPoint(element) {
+          const tags = element.tags || {};
+          const amenity = tags.amenity;
+          if (!["recycling", "public_bookcase", "give_box", "freeshop"].includes(amenity)) return null;
+          const position = element.lat !== undefined && element.lon !== undefined
+            ? {lat: Number(element.lat), lon: Number(element.lon)}
+            : element.center && element.center.lat !== undefined && element.center.lon !== undefined
+              ? {lat: Number(element.center.lat), lon: Number(element.center.lon)} : null;
+          if (!position || !Number.isFinite(position.lat) || !Number.isFinite(position.lon)) return null;
+
+          const id = "osm-" + element.type + "-" + element.id;
+          let acceptedMaterials = osmAcceptedMaterials(tags);
+          let categories;
+          let fallbackName;
+          let baseNote;
+          if (amenity === "public_bookcase") {
+            acceptedMaterials = Array.from(new Set([...acceptedMaterials, "books"]));
+            categories = ["swap"];
+            fallbackName = "Общественная книжная полка";
+            baseNote = "Источник: OpenStreetMap. Общественная книжная полка для обмена книгами; актуальность ещё не проверена EcoMap.";
+          } else if (amenity === "give_box") {
+            categories = ["swap"];
+            fallbackName = "Место обмена вещами";
+            baseNote = "Источник: OpenStreetMap. Место обмена небольшими вещами; перечень принимаемых предметов ещё не проверен EcoMap.";
+          } else if (amenity === "freeshop") {
+            categories = ["swap"];
+            fallbackName = "Место свободного обмена вещами";
+            baseNote = "Источник: OpenStreetMap. Место свободного обмена вещами; перечень принимаемых предметов ещё не проверен EcoMap.";
+          } else {
+            categories = osmPointCategories(acceptedMaterials);
+            fallbackName = "Пункт приёма вторсырья";
+            baseNote = "Источник: OpenStreetMap. EcoMap не проверял актуальность пункта и условия приёма.";
+          }
+          const name = tags.name || tags.operator || tags.brand || fallbackName;
+          const noteParts = [baseNote];
+          if (tags.recycling_type) noteParts.push("Тип: " + tags.recycling_type + ".");
+          if (tags.operator) noteParts.push("Оператор: " + tags.operator + ".");
+          if (tags.opening_hours) noteParts.push("Часы работы по OSM: " + tags.opening_hours + ".");
+          return {
+            id, name, address: osmAddress(tags),
+            lat: position.lat, lon: position.lon,
+            categories,
+            note: noteParts.join(" "),
+            source_url: "https://www.openstreetmap.org/" + element.type + "/" + element.id,
+            acceptedMaterials,
+            needsConfirmation: true,
+            isExternal: true
+          };
+        }
+
+        function distanceKm(a, b) {
+          const radians = value => value * Math.PI / 180;
+          const dLat = radians(b.lat - a.lat);
+          const dLon = radians(b.lon - a.lon);
+          const lat1 = radians(a.lat);
+          const lat2 = radians(b.lat);
+          const h = Math.sin(dLat / 2) ** 2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon / 2) ** 2;
+          return 6371 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
+        }
+
+        function isNearKnownPoint(point) {
+          const known = [...BASE_POINTS, ...Object.values(externalPointsMap)];
+          try {
+            const local = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+            known.push(...local);
+          } catch (error) {}
+          return known.some(other => {
+            const sameCategory = !point.categories?.length || !other.categories?.length
+              || point.categories.some(category => other.categories.includes(category));
+            return sameCategory && distanceKm(point, other) < 0.025;
+          });
+        }
+
+        function renderExternalPoint(point) {
+          const primary = CATEGORIES[point.categories[0]] || {color: "green", icon: "recycle", label: "Вторсырьё"};
+          const color = COLORS[primary.color] || "#27ae60";
+          const icon = L.divIcon({
+            className: "eco-custom-pin eco-osm-pin",
+            html: `<div style="position:relative;width:30px;height:30px;border-radius:50%;background:${color};border:2px solid #fff;outline:2px solid #c27a1a;box-shadow:0 2px 6px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;"><i class="fa fa-${escapeHtml(primary.icon || "recycle")}"></i><span style="position:absolute;right:-7px;top:-7px;width:14px;height:14px;border:1px solid #fff;border-radius:50%;background:#c27a1a;color:#fff;font:700 10px/13px Arial;text-align:center;">?</span></div>`,
+            iconSize: [30, 30], iconAnchor: [15, 15], popupAnchor: [0, -15]
+          });
+          const badges = point.categories.map(key => {
+            const info = CATEGORIES[key] || {label: key, color: "green"};
+            return `<span style="display:inline-block;background:${COLORS[info.color] || "#555"};color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0;">${escapeHtml(info.label)}</span>`;
+          }).join("");
+          const popup = `
+            <article style="min-width:190px;max-width:260px;font-family:sans-serif;line-height:1.35;">
+              <div style="font-size:11px;color:#8a5a16;font-weight:700;margin-bottom:4px;">Внешний источник · OpenStreetMap</div>
+              <strong style="font-size:14px;display:block;margin-bottom:2px;">${escapeHtml(point.name)}</strong>
+              <div style="font-size:12px;color:#555;margin-bottom:6px;">${escapeHtml(point.address)}</div>
+              <div style="margin-bottom:4px;">${badges}</div>
+              <p style="margin:6px 0;font-size:12px;color:#444;">${escapeHtml(point.note)}</p>
+              <div class="eco-popup-actions">
+                <button type="button" class="eco-popup-btn" data-eco-share data-point-id="${escapeHtml(point.id)}" data-point-lat="${point.lat}" data-point-lon="${point.lon}" data-point-name="${escapeHtml(point.name)}"><i class="fa fa-share-alt" aria-hidden="true"></i> Поделиться</button>
+                <button type="button" class="eco-popup-btn eco-popup-btn-primary" data-eco-route data-point-id="${escapeHtml(point.id)}" data-point-lat="${point.lat}" data-point-lon="${point.lon}" data-point-name="${escapeHtml(point.name)}"><i class="fa fa-location-arrow" aria-hidden="true"></i> Маршрут</button>
+              </div>
+              <div style="margin-top:8px;font-size:12px;"><a href="${escapeHtml(point.source_url)}" target="_blank" rel="noopener noreferrer" style="font-weight:bold;color:#1a73e8;">Объект OpenStreetMap</a><span style="color:#888;"> · </span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" style="color:#1a73e8;">лицензия ODbL</a></div>
+              ${point.acceptedMaterials.length ? `<div style="margin-top:5px;font-size:11px;color:#53645a;">EcoPlanner: использует материалы, явно указанные в OpenStreetMap.</div>` : `<div style="margin-top:5px;font-size:11px;color:#8a5a16;">Нет точных тегов о материалах — в EcoPlanner не включается.</div>`}
+            </article>`;
+          const marker = L.marker([point.lat, point.lon], {icon})
+            .bindTooltip(escapeHtml(point.name))
+            .bindPopup(popup, {maxWidth: 285});
+          if (matchesCategory(point)) marker.addTo(externalLayer);
+          externalPointsMap[point.id] = point;
+          externalMarkersMap[point.id] = marker;
+        }
+
+        function addExternalPoints(points, fromCache = false) {
+          const addedForPlanner = [];
+          let added = 0;
+          for (const rawPoint of points) {
+            if (!rawPoint || !rawPoint.id || externalPointsMap[rawPoint.id] || isNearKnownPoint(rawPoint)) continue;
+            const point = {...rawPoint, isExternal: true, needsConfirmation: true};
+            renderExternalPoint(point);
+            added += 1;
+            if (point.acceptedMaterials && point.acceptedMaterials.length) addedForPlanner.push(point);
+          }
+          if (addedForPlanner.length) {
+            window.dispatchEvent(new CustomEvent("ecomap:discovery-points", {detail: {points: addedForPlanner}}));
+          }
+          updateMarkerVisibility();
+          if (added) {
+            osmStatus.textContent = `Найдено дополнительных точек: ${added}. Источник OpenStreetMap; сведения не проверены EcoMap.`;
+          } else if (fromCache) {
+            osmStatus.textContent = "Дополнительные точки для этого участка уже загружены из кеша OpenStreetMap.";
+          }
+          return added;
+        }
+
+        function readOsmCache() {
+          try {
+            const parsed = JSON.parse(localStorage.getItem(OSM_CACHE_KEY) || "[]");
+            return Array.isArray(parsed) ? parsed.filter(item => Date.now() - item.savedAt < OSM_CACHE_TTL) : [];
+          } catch (error) { return []; }
+        }
+
+        function writeOsmCache(cache) {
+          try {
+            localStorage.setItem(OSM_CACHE_KEY, JSON.stringify(cache.slice(-OSM_MAX_CACHE_ENTRIES)));
+          } catch (error) {}
+        }
+
+        function getDiscoveryBounds() {
+          const bounds = map.getBounds();
+          const sw = bounds.getSouthWest();
+          const ne = bounds.getNorthEast();
+          return {south: sw.lat, west: sw.lng, north: ne.lat, east: ne.lng};
+        }
+
+        function boundsContains(outer, inner) {
+          return outer.south <= inner.south && outer.west <= inner.west
+            && outer.north >= inner.north && outer.east >= inner.east;
+        }
+
+        function expandedBounds(bounds) {
+          const latPad = (bounds.north - bounds.south) * 0.18;
+          const lonPad = (bounds.east - bounds.west) * 0.18;
+          return {
+            south: Math.max(-85, bounds.south - latPad),
+            west: Math.max(-180, bounds.west - lonPad),
+            north: Math.min(85, bounds.north + latPad),
+            east: Math.min(180, bounds.east + lonPad)
+          };
+        }
+
+        function setOsmStatus(message, canRetry = false) {
+          if (osmStatus) osmStatus.textContent = message;
+          if (osmRetryButton) osmRetryButton.hidden = !canRetry;
+        }
+
+        async function requestFromOsmProviders(query, bounds) {
+          const errors = [];
+          let emptyResult = null;
+          const providers = osmProvidersForBounds(bounds);
+          for (const provider of providers) {
+            const controller = new AbortController();
+            const timeoutId = window.setTimeout(() => controller.abort(), 18000);
+            try {
+              const response = await fetch(provider.url, {
+                method: "POST",
+                headers: {"Content-Type": "application/x-www-form-urlencoded;charset=UTF-8", "Accept": "application/json"},
+                body: "data=" + encodeURIComponent(query),
+                signal: controller.signal
+              });
+              if (!response.ok) throw new Error(`HTTP ${response.status}`);
+              const payload = await response.json();
+              if (!payload || !Array.isArray(payload.elements)) throw new Error("неверный формат ответа");
+              if (payload.remark) throw new Error(String(payload.remark).slice(0, 160));
+              const result = {payload, provider: provider.name};
+              if (payload.elements.length) return result;
+              // Региональный сервер может вернуть HTTP 200 и пустой список,
+              // если область находится в соседней региональной выгрузке.
+              emptyResult = result;
+            } catch (error) {
+              errors.push(`${provider.name}: ${error.name === "AbortError" ? "тайм-аут" : (error.message || "ошибка сети")}`);
+            } finally {
+              window.clearTimeout(timeoutId);
+            }
+          }
+          if (emptyResult && !errors.length) return emptyResult;
+          throw new Error(errors.join("; ") || "Нет доступного регионального источника");
+        }
+
+        async function discoverOsmPoints() {
+          if (osmRequestBusy) {
+            osmPending = true;
+            return;
+          }
+          if (map.getZoom() < OSM_MIN_ZOOM) {
+            setOsmStatus("Приблизьте карту до города или района, чтобы найти дополнительные пункты.");
+            return;
+          }
+          const view = getDiscoveryBounds();
+          if ((view.north - view.south) > 1.8 || (view.east - view.west) > 2.5) {
+            setOsmStatus("Приблизьте карту до города — так поиск будет быстрее и не перегрузит источник данных.");
+            return;
+          }
+          const queryBounds = expandedBounds(view);
+          const cache = readOsmCache();
+          const cached = cache.find(item => boundsContains(item.bounds, queryBounds));
+          if (cached) {
+            const added = addExternalPoints(cached.points || [], true);
+            setOsmStatus(added
+              ? `Из кеша добавлено дополнительных точек: ${added}. Сведения OpenStreetMap не проверены EcoMap.`
+              : "Для этого участка новые точки не найдены. Источник: OpenStreetMap.");
+            return;
+          }
+          if (osmQueriedAreas.some(area => boundsContains(area, queryBounds))) return;
+
+          const waitMs = OSM_MIN_REQUEST_INTERVAL - (Date.now() - osmLastRequestAt);
+          if (waitMs > 0) {
+            setOsmStatus("Поиск дополнительных точек в региональной базе OpenStreetMap…");
+            osmTimer = window.setTimeout(discoverOsmPoints, waitMs);
+            return;
+          }
+
+          osmRequestBusy = true;
+          osmLastRequestAt = Date.now();
+          setOsmStatus("Ищем пункты в OpenStreetMap…");
+          const bbox = `(${queryBounds.south.toFixed(5)},${queryBounds.west.toFixed(5)},${queryBounds.north.toFixed(5)},${queryBounds.east.toFixed(5)})`;
+          const query = `[out:json][timeout:18];nwr["amenity"~"^(recycling|public_bookcase|give_box|freeshop)$"]${bbox};out center tags;`;
+          try {
+            const result = await requestFromOsmProviders(query, queryBounds);
+            const points = result.payload.elements.map(osmElementToPoint).filter(Boolean);
+            osmQueriedAreas.push(queryBounds);
+            if (osmQueriedAreas.length > 100) osmQueriedAreas.shift();
+            cache.push({bounds: queryBounds, savedAt: Date.now(), points});
+            writeOsmCache(cache);
+            const added = addExternalPoints(points);
+            setOsmStatus(added
+              ? `Найдено дополнительных точек: ${added}. Источник: ${result.provider}; данные не проверены EcoMap.`
+              : (points.length
+                ? `В OpenStreetMap найдено объектов: ${points.length}, но новых меток на этом участке нет.`
+                : `На этом участке OpenStreetMap не содержит отмеченных пунктов приёма. Сервер: ${result.provider}.`));
+          } catch (error) {
+            console.warn("EcoMap Global Discovery:", error.message);
+            if (osmStatus) osmStatus.title = error.message;
+            setOsmStatus("Не удалось получить данные из OpenStreetMap. Источники временно недоступны — можно повторить поиск.", true);
+          } finally {
+            osmRequestBusy = false;
+            if (osmPending) {
+              osmPending = false;
+              scheduleOsmDiscovery();
+            }
+          }
+        }
+
+        function scheduleOsmDiscovery() {
+          window.clearTimeout(osmTimer);
+          osmTimer = window.setTimeout(discoverOsmPoints, 650);
+        }
+
+        if (osmRetryButton) {
+          osmRetryButton.addEventListener("click", () => {
+            osmLastRequestAt = 0;
+            osmRetryButton.hidden = true;
+            discoverOsmPoints();
+          });
+        }
+
+        map.on("moveend", scheduleOsmDiscovery);
+        window.setTimeout(scheduleOsmDiscovery, 900);
+"""
+
+
 def html_text(value):
     escaped = escape(str(value), quote=True)
     for character, entity in {"`": "&#96;", "$": "&#36;", "\\": "&#92;"}.items():
@@ -315,6 +723,10 @@ def inject_interactive_ui(city_map, data, marker_vars):
         <button id="eco-search-clear" type="button" title="Очистить" aria-label="Очистить поиск"><span class="eco-cross" aria-hidden="true"></span></button>
       </div>
       <div id="eco-chips" role="group" aria-label="Быстрые фильтры">{chips}</div>
+      <div style="display:flex;align-items:center;gap:8px;padding:3px 11px 7px;font:11px/1.35 'Segoe UI',sans-serif;color:#66756c;">
+        <span id="eco-global-status">Дополнительные пункты появятся при приближении к городу · OpenStreetMap / ODbL</span>
+        <button id="eco-global-retry" type="button" hidden style="border:1px solid #cbd5cf;border-radius:6px;background:#fff;color:#205540;padding:3px 7px;cursor:pointer;white-space:nowrap;">Повторить</button>
+      </div>
       <button id="eco-near" type="button"><i class="fa fa-location-arrow" aria-hidden="true"></i> Ближайший пункт ко мне</button>
       <div id="eco-near-list" aria-live="polite"></div>
       <div id="eco-search-results"></div>
@@ -346,7 +758,7 @@ def inject_interactive_ui(city_map, data, marker_vars):
             <div class="eco-field" style="flex:1;"><label>Долгота</label><input id="eco-lon" readonly required></div>
           </div>
           <div class="eco-field"><label>Название места *</label><input id="eco-name" placeholder="Например: Бокс для батареек в Пятёрочке" required></div>
-          <div class="eco-field"><label>Адрес в Уфе *</label><input id="eco-address" placeholder="г. Уфа, ул. Ленина, 10" required></div>
+          <div class="eco-field"><label>Адрес *</label><input id="eco-address" placeholder="Город, улица, дом" required></div>
           <div class="eco-field"><label>Что принимают *</label><div id="eco-cats-box" class="eco-cats"></div></div>
           <div class="eco-field"><label>Примечание (где стоит контейнер)</label><input id="eco-note" placeholder="У входа справа"></div>
           <div class="eco-field"><label>Ссылка на источник (необязательно)</label><input id="eco-source" type="url" placeholder="https://..."></div>
@@ -447,8 +859,9 @@ def inject_interactive_ui(city_map, data, marker_vars):
           }});
           showNearest();
           for (const point of getAllSearchablePoints()) {{
-            const marker = point.isLocal ? localMarkersMap[point.id] : FOLIUM_MARKERS[point.id];
-            const layer = point.isLocal ? dynamicLayer : map;
+            const marker = markerForPoint(point);
+            const layer = layerForPoint(point);
+            if (!marker) continue;
             if (matchesCategory(point)) layer.addLayer(marker);
             else layer.removeLayer(marker);
           }}
@@ -609,7 +1022,7 @@ def inject_interactive_ui(city_map, data, marker_vars):
         }});
 
         function openPointPopup(point) {{
-          const marker = point.isLocal ? localMarkersMap[point.id] : FOLIUM_MARKERS[point.id];
+          const marker = markerForPoint(point);
           if (marker) {{
             map.flyTo([point.lat, point.lon], 17, {{duration: 0.7}});
             window.setTimeout(() => marker.openPopup(), 750);
@@ -652,7 +1065,7 @@ def inject_interactive_ui(city_map, data, marker_vars):
 
         function getAllSearchablePoints() {{
           const localPts = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]").map(p => ({{ ...p, isLocal: true }}));
-          return [...BASE_POINTS, ...localPts];
+          return [...BASE_POINTS, ...localPts, ...Object.values(externalPointsMap)];
         }}
 
         function runSearch(query) {{
@@ -688,7 +1101,7 @@ def inject_interactive_ui(city_map, data, marker_vars):
               div.addEventListener("click", () => {{
                 searchResults.style.display = "none";
                 map.flyTo([pt.lat, pt.lon], 16, {{ duration: 0.8 }});
-                const marker = pt.isLocal ? localMarkersMap[pt.id] : FOLIUM_MARKERS[pt.id];
+                const marker = markerForPoint(pt);
                 if (marker) {{
                   setTimeout(() => marker.openPopup(), 450);
                 }}
@@ -795,6 +1208,8 @@ def inject_interactive_ui(city_map, data, marker_vars):
             alert("JSON точки скопирован! Отправьте его команде для добавления в общую карту.");
           }}
         }};
+
+        /* ECO_GLOBAL_DISCOVERY */
 
         const serverReady = fetch("/api/health")
           .then(r => r.ok ? r.json() : null)
@@ -903,6 +1318,7 @@ def inject_interactive_ui(city_map, data, marker_vars):
       }});
     </script>
     """
+    ui_html = ui_html.replace("/* ECO_GLOBAL_DISCOVERY */", OSM_DISCOVERY_SCRIPT)
     city_map.get_root().html.add_child(folium.Element(ui_html))
 
 

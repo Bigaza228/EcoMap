@@ -1,0 +1,525 @@
+{
+  "origin": {
+    "city": "Чекмагуш",
+    "lat": 55.1378996,
+    "lon": 54.6534999
+  },
+  "next_radius_km": 80.0,
+  "points": [
+    {
+      "id": "osm-node-3451914981",
+      "name": "Пункт приёма вторсырья",
+      "address": "Адрес не указан — ориентируйтесь по метке карты",
+      "lat": 55.830788,
+      "lon": 49.260865,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Источник: OpenStreetMap. EcoMap ещё не проверял этот пункт — перед поездкой уточните условия приёма. Тип: container.",
+      "source_url": "https://www.openstreetmap.org/node/3451914981",
+      "checked_at": "",
+      "accepted_materials": []
+    },
+    {
+      "id": "osm-node-3953138979",
+      "name": "ИКЕА",
+      "address": "Адрес не указан — ориентируйтесь по метке карты",
+      "lat": 55.781751,
+      "lon": 49.211062,
+      "categories": [
+        "batteries"
+      ],
+      "note": "Источник: OpenStreetMap. EcoMap ещё не проверял этот пункт — перед поездкой уточните условия приёма. Тип: container. Оператор: ИКЕА. Часы работы по OSM: off.",
+      "source_url": "https://www.openstreetmap.org/node/3953138979",
+      "checked_at": "",
+      "accepted_materials": [
+        "batteries"
+      ]
+    },
+    {
+      "id": "osm-node-4151960891",
+      "name": "Макулатура",
+      "address": "Адрес не указан — ориентируйтесь по метке карты",
+      "lat": 55.817874,
+      "lon": 48.891926,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Источник: OpenStreetMap. EcoMap ещё не проверял этот пункт — перед поездкой уточните условия приёма. Тип: centre.",
+      "source_url": "https://www.openstreetmap.org/node/4151960891",
+      "checked_at": "",
+      "accepted_materials": []
+    },
+    {
+      "id": "osm-node-4175500690",
+      "name": "Чистая среда",
+      "address": "Адрес не указан — ориентируйтесь по метке карты",
+      "lat": 55.75445,
+      "lon": 49.189598,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Источник: OpenStreetMap. EcoMap ещё не проверял этот пункт — перед поездкой уточните условия приёма. Тип: centre. Часы работы по OSM: Mo-Fr 08:00-13:00; Sa 08:00-14:00.",
+      "source_url": "https://www.openstreetmap.org/node/4175500690",
+      "checked_at": "",
+      "accepted_materials": []
+    },
+    {
+      "id": "osm-node-6037531586",
+      "name": "Альфа-ВторМет",
+      "address": "Адрес не указан — ориентируйтесь по метке карты",
+      "lat": 55.846758,
+      "lon": 49.091046,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Источник: OpenStreetMap. EcoMap ещё не проверял этот пункт — перед поездкой уточните условия приёма. Оператор: Алексей.",
+      "source_url": "https://www.openstreetmap.org/node/6037531586",
+      "checked_at": "",
+      "accepted_materials": []
+    },
+    {
+      "id": "osm-node-6469835243",
+      "name": "Пункт приёма вторсырья",
+      "address": "Адрес не указан — ориентируйтесь по метке карты",
+      "lat": 55.797077,
+      "lon": 49.209227,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Источник: OpenStreetMap. EcoMap ещё не проверял этот пункт — перед поездкой уточните условия приёма. Тип: container.",
+      "source_url": "https://www.openstreetmap.org/node/6469835243",
+      "checked_at": "",
+      "accepted_materials": [
+        "pet_bottles"
+      ]
+    },
+    {
+      "id": "osm-node-6469835244",
+      "name": "Пункт приёма вторсырья",
+      "address": "ул. улица Фатыха Амирхана, 3",
+      "lat": 55.817271,
+      "lon": 49.131281,
+      "categories": [
+        "batteries"
+      ],
+      "note": "Источник: OpenStreetMap. EcoMap ещё не проверял этот пункт — перед поездкой уточните условия приёма. Тип: container. Часы работы по OSM: 07:00-23:00.",
+      "source_url": "https://www.openstreetmap.org/node/6469835244",
+      "checked_at": "",
+      "accepted_materials": [
+        "batteries"
+      ]
+    },
+    {
+      "id": "osm-node-6684093698",
+      "name": "Пункт приёма вторсырья",
+      "address": "Адрес не указан — ориентируйтесь по метке карты",
+      "lat": 55.779322,
+      "lon": 49.22236,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Источник: OpenStreetMap. EcoMap ещё не проверял этот пункт — перед поездкой уточните условия приёма. Тип: container.",
+      "source_url": "https://www.openstreetmap.org/node/6684093698",
+      "checked_at": "",
+      "accepted_materials": []
+    },
+    {
+      "id": "osm-node-7734052167",
+      "name": "Пункт приёма вторсырья",
+      "address": "Адрес не указан — ориентируйтесь по метке карты",
+      "lat": 55.780865,
+      "lon": 49.217893,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Источник: OpenStreetMap. EcoMap ещё не проверял этот пункт — перед поездкой уточните условия приёма. Тип: container.",
+      "source_url": "https://www.openstreetmap.org/node/7734052167",
+      "checked_at": "",
+      "accepted_materials": []
+    },
+    {
+      "id": "osm-node-7928015785",
+      "name": "Пункт приёма вторсырья",
+      "address": "Адрес не указан — ориентируйтесь по метке карты",
+      "lat": 55.781847,
+      "lon": 49.211552,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Источник: OpenStreetMap. EcoMap ещё не проверял этот пункт — перед поездкой уточните условия приёма. Тип: container.",
+      "source_url": "https://www.openstreetmap.org/node/7928015785",
+      "checked_at": "",
+      "accepted_materials": []
+    },
+    {
+      "id": "osm-node-8058971585",
+      "name": "Вторцветмет",
+      "address": "Адрес не указан — ориентируйтесь по метке карты",
+      "lat": 55.867038,
+      "lon": 49.224345,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Источник: OpenStreetMap. EcoMap ещё не проверял этот пункт — перед поездкой уточните условия приёма. Тип: centre.",
+      "source_url": "https://www.openstreetmap.org/node/8058971585",
+      "checked_at": "",
+      "accepted_materials": []
+    },
+    {
+      "id": "osm-node-8292562418",
+      "name": "Пункт приёма вторсырья",
+      "address": "Адрес не указан — ориентируйтесь по метке карты",
+      "lat": 55.806601,
+      "lon": 49.199238,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Источник: OpenStreetMap. EcoMap ещё не проверял этот пункт — перед поездкой уточните условия приёма. Тип: container.",
+      "source_url": "https://www.openstreetmap.org/node/8292562418",
+      "checked_at": "",
+      "accepted_materials": []
+    },
+    {
+      "id": "osm-node-8359902917",
+      "name": "Цветмет",
+      "address": "Адрес не указан — ориентируйтесь по метке карты",
+      "lat": 55.84315,
+      "lon": 49.201913,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Источник: OpenStreetMap. EcoMap ещё не проверял этот пункт — перед поездкой уточните условия приёма. Тип: centre.",
+      "source_url": "https://www.openstreetmap.org/node/8359902917",
+      "checked_at": "",
+      "accepted_materials": []
+    },
+    {
+      "id": "osm-node-8571339718",
+      "name": "Пункт приёма вторсырья",
+      "address": "Адрес не указан — ориентируйтесь по метке карты",
+      "lat": 55.801734,
+      "lon": 48.997243,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Источник: OpenStreetMap. EcoMap ещё не проверял этот пункт — перед поездкой уточните условия приёма. Тип: container.",
+      "source_url": "https://www.openstreetmap.org/node/8571339718",
+      "checked_at": "",
+      "accepted_materials": []
+    },
+    {
+      "id": "osm-node-8578981157",
+      "name": "Пятёрочка",
+      "address": "проспект Ибрагимова, 45",
+      "lat": 55.829581,
+      "lon": 49.09294,
+      "categories": [
+        "batteries"
+      ],
+      "note": "Источник: OpenStreetMap. EcoMap ещё не проверял этот пункт — перед поездкой уточните условия приёма. Тип: container. Оператор: Пятёрочка. Часы работы по OSM: Mo-Su 08:00-22:00.",
+      "source_url": "https://www.openstreetmap.org/node/8578981157",
+      "checked_at": "",
+      "accepted_materials": [
+        "batteries"
+      ]
+    },
+    {
+      "id": "osm-node-1594501350",
+      "name": "Табигат",
+      "address": "Адрес не указан — ориентируйтесь по метке карты",
+      "lat": 54.713454,
+      "lon": 56.006095,
+      "categories": [
+        "electronics",
+        "recyclables"
+      ],
+      "note": "Источник: OpenStreetMap. EcoMap ещё не проверял этот пункт — перед поездкой уточните условия приёма. Тип: centre.",
+      "source_url": "https://www.openstreetmap.org/node/1594501350",
+      "checked_at": "",
+      "accepted_materials": [
+        "electronics",
+        "paper"
+      ]
+    },
+    {
+      "id": "osm-node-1809794901",
+      "name": "Пункт приёма вторсырья",
+      "address": "Адрес не указан — ориентируйтесь по метке карты",
+      "lat": 54.730024,
+      "lon": 55.976804,
+      "categories": [
+        "metal_scrap",
+        "recyclables"
+      ],
+      "note": "Источник: OpenStreetMap. EcoMap ещё не проверял этот пункт — перед поездкой уточните условия приёма. Тип: centre.",
+      "source_url": "https://www.openstreetmap.org/node/1809794901",
+      "checked_at": "",
+      "accepted_materials": [
+        "glass",
+        "metal_scrap",
+        "paper"
+      ]
+    },
+    {
+      "id": "osm-node-1809794910",
+      "name": "Пункт приёма вторсырья",
+      "address": "Адрес не указан — ориентируйтесь по метке карты",
+      "lat": 54.730162,
+      "lon": 55.975719,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Источник: OpenStreetMap. EcoMap ещё не проверял этот пункт — перед поездкой уточните условия приёма. Тип: container.",
+      "source_url": "https://www.openstreetmap.org/node/1809794910",
+      "checked_at": "",
+      "accepted_materials": []
+    },
+    {
+      "id": "osm-node-3776402822",
+      "name": "Пункт приёма вторсырья",
+      "address": "Адрес не указан — ориентируйтесь по метке карты",
+      "lat": 54.726482,
+      "lon": 55.954963,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Источник: OpenStreetMap. EcoMap ещё не проверял этот пункт — перед поездкой уточните условия приёма. Тип: container.",
+      "source_url": "https://www.openstreetmap.org/node/3776402822",
+      "checked_at": "",
+      "accepted_materials": []
+    },
+    {
+      "id": "osm-node-3778163339",
+      "name": "Пункт приёма вторсырья",
+      "address": "Адрес не указан — ориентируйтесь по метке карты",
+      "lat": 54.726589,
+      "lon": 55.966034,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Источник: OpenStreetMap. EcoMap ещё не проверял этот пункт — перед поездкой уточните условия приёма. Тип: container.",
+      "source_url": "https://www.openstreetmap.org/node/3778163339",
+      "checked_at": "",
+      "accepted_materials": []
+    },
+    {
+      "id": "osm-node-3778163341",
+      "name": "Пункт приёма вторсырья",
+      "address": "Адрес не указан — ориентируйтесь по метке карты",
+      "lat": 54.723105,
+      "lon": 55.961756,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Источник: OpenStreetMap. EcoMap ещё не проверял этот пункт — перед поездкой уточните условия приёма. Тип: container.",
+      "source_url": "https://www.openstreetmap.org/node/3778163341",
+      "checked_at": "",
+      "accepted_materials": []
+    },
+    {
+      "id": "osm-node-3778163342",
+      "name": "Пункт приёма вторсырья",
+      "address": "Адрес не указан — ориентируйтесь по метке карты",
+      "lat": 54.724021,
+      "lon": 55.959678,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Источник: OpenStreetMap. EcoMap ещё не проверял этот пункт — перед поездкой уточните условия приёма. Тип: container.",
+      "source_url": "https://www.openstreetmap.org/node/3778163342",
+      "checked_at": "",
+      "accepted_materials": []
+    },
+    {
+      "id": "osm-node-3778163343",
+      "name": "Пункт приёма вторсырья",
+      "address": "Адрес не указан — ориентируйтесь по метке карты",
+      "lat": 54.722103,
+      "lon": 55.961087,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Источник: OpenStreetMap. EcoMap ещё не проверял этот пункт — перед поездкой уточните условия приёма. Тип: container.",
+      "source_url": "https://www.openstreetmap.org/node/3778163343",
+      "checked_at": "",
+      "accepted_materials": []
+    },
+    {
+      "id": "osm-node-3778163344",
+      "name": "Пункт приёма вторсырья",
+      "address": "Адрес не указан — ориентируйтесь по метке карты",
+      "lat": 54.721702,
+      "lon": 55.963498,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Источник: OpenStreetMap. EcoMap ещё не проверял этот пункт — перед поездкой уточните условия приёма. Тип: container.",
+      "source_url": "https://www.openstreetmap.org/node/3778163344",
+      "checked_at": "",
+      "accepted_materials": []
+    },
+    {
+      "id": "osm-node-3778163345",
+      "name": "Пункт приёма вторсырья",
+      "address": "Адрес не указан — ориентируйтесь по метке карты",
+      "lat": 54.728839,
+      "lon": 55.972168,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Источник: OpenStreetMap. EcoMap ещё не проверял этот пункт — перед поездкой уточните условия приёма. Тип: container.",
+      "source_url": "https://www.openstreetmap.org/node/3778163345",
+      "checked_at": "",
+      "accepted_materials": []
+    },
+    {
+      "id": "osm-node-3778163346",
+      "name": "Пункт приёма вторсырья",
+      "address": "Адрес не указан — ориентируйтесь по метке карты",
+      "lat": 54.784054,
+      "lon": 56.034525,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Источник: OpenStreetMap. EcoMap ещё не проверял этот пункт — перед поездкой уточните условия приёма. Тип: container.",
+      "source_url": "https://www.openstreetmap.org/node/3778163346",
+      "checked_at": "",
+      "accepted_materials": []
+    },
+    {
+      "id": "osm-node-3876477799",
+      "name": "Пункт приёма вторсырья",
+      "address": "Адрес не указан — ориентируйтесь по метке карты",
+      "lat": 54.726056,
+      "lon": 55.95165,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Источник: OpenStreetMap. EcoMap ещё не проверял этот пункт — перед поездкой уточните условия приёма. Тип: container.",
+      "source_url": "https://www.openstreetmap.org/node/3876477799",
+      "checked_at": "",
+      "accepted_materials": []
+    },
+    {
+      "id": "osm-node-8515809317",
+      "name": "Приём металлолома",
+      "address": "Адрес не указан — ориентируйтесь по метке карты",
+      "lat": 54.686247,
+      "lon": 55.796707,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Источник: OpenStreetMap. EcoMap ещё не проверял этот пункт — перед поездкой уточните условия приёма. Тип: centre. Оператор: ООО\"МеталлСбыт\".",
+      "source_url": "https://www.openstreetmap.org/node/8515809317",
+      "checked_at": "",
+      "accepted_materials": []
+    },
+    {
+      "id": "osm-node-9009322117",
+      "name": "Пункт приёма вторсырья",
+      "address": "Адрес не указан — ориентируйтесь по метке карты",
+      "lat": 55.906346,
+      "lon": 53.939839,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Источник: OpenStreetMap. EcoMap ещё не проверял этот пункт — перед поездкой уточните условия приёма. Тип: centre.",
+      "source_url": "https://www.openstreetmap.org/node/9009322117",
+      "checked_at": "",
+      "accepted_materials": [
+        "paper"
+      ]
+    },
+    {
+      "id": "osm-node-9455708217",
+      "name": "Пункт приёма вторсырья",
+      "address": "Адрес не указан — ориентируйтесь по метке карты",
+      "lat": 54.726308,
+      "lon": 55.942489,
+      "categories": [
+        "batteries"
+      ],
+      "note": "Источник: OpenStreetMap. EcoMap ещё не проверял этот пункт — перед поездкой уточните условия приёма. Тип: container.",
+      "source_url": "https://www.openstreetmap.org/node/9455708217",
+      "checked_at": "",
+      "accepted_materials": [
+        "batteries"
+      ]
+    },
+    {
+      "id": "osm-node-10752219500",
+      "name": "Пункт приёма вторсырья",
+      "address": "Адрес не указан — ориентируйтесь по метке карты",
+      "lat": 54.764757,
+      "lon": 56.027964,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Источник: OpenStreetMap. EcoMap ещё не проверял этот пункт — перед поездкой уточните условия приёма. Тип: container.",
+      "source_url": "https://www.openstreetmap.org/node/10752219500",
+      "checked_at": "",
+      "accepted_materials": [
+        "glass",
+        "paper"
+      ]
+    },
+    {
+      "id": "osm-node-10844194406",
+      "name": "Вторчермет нлмк",
+      "address": "Адрес не указан — ориентируйтесь по метке карты",
+      "lat": 54.910703,
+      "lon": 56.079363,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Источник: OpenStreetMap. EcoMap ещё не проверял этот пункт — перед поездкой уточните условия приёма. Тип: centre. Часы работы по OSM: Mo-Fr 08:00-12:00,13:00-16:00.",
+      "source_url": "https://www.openstreetmap.org/node/10844194406",
+      "checked_at": "",
+      "accepted_materials": []
+    },
+    {
+      "id": "osm-node-10844194426",
+      "name": "Башметаллcервис",
+      "address": "Адрес не указан — ориентируйтесь по метке карты",
+      "lat": 54.798737,
+      "lon": 56.098186,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Источник: OpenStreetMap. EcoMap ещё не проверял этот пункт — перед поездкой уточните условия приёма. Тип: centre. Часы работы по OSM: Mo-Fr 09:00-18:00; Sa 09:00-15:00.",
+      "source_url": "https://www.openstreetmap.org/node/10844194426",
+      "checked_at": "",
+      "accepted_materials": []
+    },
+    {
+      "id": "osm-node-10844194432",
+      "name": "ЭкоЦентр",
+      "address": "Адрес не указан — ориентируйтесь по метке карты",
+      "lat": 54.708293,
+      "lon": 55.967778,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Источник: OpenStreetMap. EcoMap ещё не проверял этот пункт — перед поездкой уточните условия приёма. Тип: centre. Часы работы по OSM: Mo-Fr 10:00-13:00,14:00-19:00; Su 10:00-15:00.",
+      "source_url": "https://www.openstreetmap.org/node/10844194432",
+      "checked_at": "",
+      "accepted_materials": []
+    },
+    {
+      "id": "osm-node-10844194500",
+      "name": "Втордрагмет",
+      "address": "Адрес не указан — ориентируйтесь по метке карты",
+      "lat": 54.752235,
+      "lon": 55.985953,
+      "categories": [
+        "recyclables"
+      ],
+      "note": "Источник: OpenStreetMap. EcoMap ещё не проверял этот пункт — перед поездкой уточните условия приёма. Тип: centre. Часы работы по OSM: Mo-Fr 10:00-13:00,14:00-19:00; Sa 10:00-15:00.",
+      "source_url": "https://www.openstreetmap.org/node/10844194500",
+      "checked_at": "",
+      "accepted_materials": []
+    }
+  ],
+  "updated_at": "2026-12-12T11:49:16+00:00"
+}
