@@ -1,4 +1,3 @@
-import datetime
 import http.server
 import json
 import re
@@ -139,7 +138,8 @@ class EcoMapHandler(http.server.SimpleHTTPRequestHandler):
                 "categories": categories,
                 "note": note,
                 "source_url": source_url,
-                "checked_at": datetime.date.today().isoformat(),
+                "checked_at": "",
+                "needs_confirmation": True,
             }
 
             data["points"].append(new_point)

@@ -588,6 +588,7 @@ def inject_interactive_ui(city_map, data, marker_vars):
         padding: 9px 12px; border-bottom: 1px solid #f3f4f6; cursor: pointer;
         transition: background 0.12s;
       }}
+      .eco-city {{ display:block;width:100%;text-align:left;background:#f4faf6;color:#146149;font-size:13px;font-weight:600;border:0;min-height:42px;overflow-wrap:anywhere; }}
       .eco-sr-item:last-child {{ border-bottom: none; }}
       .eco-sr-item:hover {{ background: #f0fdf4; }}
       .eco-sr-title {{ font-size: 13px; font-weight: 700; color: #111827; display: flex; align-items: center; gap: 6px; }}
@@ -630,7 +631,8 @@ def inject_interactive_ui(city_map, data, marker_vars):
       #eco-games-btn {{ bottom:76px; }}
       #eco-guide-btn {{ bottom:24px; }}
       #eco-chips button {{ font:600 13px/1.2 "Segoe UI",sans-serif; border-color:#c1d2c8; }}
-      #category-filters input {{ accent-color:#17634a; }}
+      #eco-map-filters input {{ accent-color:#17634a; flex-shrink:0; }}
+      #eco-search-toggle {{ display:none; }}
       #eco-map-filters {{
         position:fixed; left:12px; bottom:24px; z-index:1000;
         box-sizing:border-box; max-width:calc(100% - 24px);
@@ -642,7 +644,20 @@ def inject_interactive_ui(city_map, data, marker_vars):
         #eco-add-btn span.btn-label {{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }}
         #eco-add-btn {{ top:10px; right:8px; width:44px; padding:0; }}
         #eco-search-wrap {{ top:10px; left:48px; right:60px; width:auto; max-width:none; }}
-        #eco-search-box {{ padding:0 8px; }}
+        #eco-search-box {{ padding:0 0 0 8px; }}
+        #eco-search-toggle {{
+          display:grid; place-items:center; flex:0 0 44px; height:44px;
+          color:#17634a; background:transparent; border:0; padding:0; cursor:pointer;
+        }}
+        #eco-search-toggle::before {{
+          content:""; width:9px; height:9px; border:solid currentColor;
+          border-width:0 2px 2px 0; transform:translateY(2px) rotate(225deg);
+        }}
+        #eco-search-toggle[aria-expanded="false"]::before {{ transform:translateY(-2px) rotate(45deg); }}
+        #eco-search-box:has([aria-expanded="false"]) {{ border-bottom:0; }}
+        #eco-search-wrap {{ max-height:calc(100dvh - 148px); }}
+        #eco-search-clear {{ min-width:30px; min-height:40px; }}
+        #eco-search-input {{ text-overflow:ellipsis; }}
         #eco-chips {{ padding-inline:8px; }}
         #eco-near {{ font-size:12px; text-align:left; }}
         #eco-games-btn, #eco-guide-btn {{
@@ -656,8 +671,12 @@ def inject_interactive_ui(city_map, data, marker_vars):
           max-width:calc(100% - 16px); padding:0 10px;
         }}
         #eco-map-filters summary {{ min-height:44px; line-height:44px; }}
-        #category-filters {{ max-height:27dvh; overflow-y:auto; padding-bottom:8px; }}
-        #category-filters label {{ min-height:30px; }}
+        #category-filters {{
+          max-height:min(34dvh, max(44px, calc(100dvh - 250px - env(safe-area-inset-bottom, 0px))));
+          overflow-y:auto; overscroll-behavior:contain; padding-bottom:4px;
+        }}
+        #category-filters label {{ min-height:40px; }}
+        #eco-map-filters[open] {{ width:min(340px, calc(100vw - 16px)); }}
         body #eco-pick-banner {{
           top:auto; bottom:calc(130px + env(safe-area-inset-bottom, 0px)); width:max-content;
         }}
@@ -719,9 +738,12 @@ def inject_interactive_ui(city_map, data, marker_vars):
     <div id="eco-search-wrap">
       <div id="eco-search-box">
         <i class="fa fa-search" style="color:#9ca3af;margin-right:8px;font-size:13px;"></i>
-        <input id="eco-search-input" aria-label="Поиск пунктов на карте" type="text" placeholder="Поиск: название, улица, батарейки..." autocomplete="off" />
+        <input id="eco-search-input" enterkeyhint="search" aria-label="Поиск городов и пунктов на карте" type="text" placeholder="Город, адрес или материал" autocomplete="off" />
         <button id="eco-search-clear" type="button" title="Очистить" aria-label="Очистить поиск"><span class="eco-cross" aria-hidden="true"></span></button>
+        <button id="eco-search-toggle" type="button" aria-controls="eco-search-tools"
+                aria-expanded="true" aria-label="Свернуть меню карты"></button>
       </div>
+      <div id="eco-search-tools">
       <div id="eco-chips" role="group" aria-label="Быстрые фильтры">{chips}</div>
       <div style="display:flex;align-items:center;gap:8px;padding:3px 11px 7px;font:11px/1.35 'Segoe UI',sans-serif;color:#66756c;">
         <span id="eco-global-status">Дополнительные пункты появятся при приближении к городу · OpenStreetMap / ODbL</span>
@@ -729,6 +751,7 @@ def inject_interactive_ui(city_map, data, marker_vars):
       </div>
       <button id="eco-near" type="button"><i class="fa fa-location-arrow" aria-hidden="true"></i> Ближайший пункт ко мне</button>
       <div id="eco-near-list" aria-live="polite"></div>
+      </div>
       <div id="eco-search-results"></div>
     </div>
 
@@ -871,9 +894,27 @@ def inject_interactive_ui(city_map, data, marker_vars):
         const searchInput = document.getElementById("eco-search-input");
         const mobileLayout = window.matchMedia("(max-width: 520px)");
         const desktopPlaceholder = searchInput.placeholder;
+        const mapFilters = document.getElementById("eco-map-filters");
+        const searchToggle = document.getElementById("eco-search-toggle");
+        const searchTools = document.getElementById("eco-search-tools");
+        function setSearchExpanded(expanded) {{
+          searchTools.hidden = !expanded;
+          searchToggle.setAttribute("aria-expanded", String(expanded));
+          searchToggle.setAttribute("aria-label", expanded ? "Свернуть меню карты" : "Развернуть меню карты");
+          if (expanded && mobileLayout.matches) mapFilters.open = false;
+          if (!expanded) searchResults.style.display = "none";
+        }}
+        searchToggle.addEventListener("click", () => setSearchExpanded(searchTools.hidden));
+        mapFilters.addEventListener("toggle", () => {{
+          if (mobileLayout.matches && mapFilters.open) setSearchExpanded(false);
+        }});
+        searchInput.addEventListener("focus", () => {{
+          if (mobileLayout.matches) mapFilters.open = false;
+        }});
         function updateMapLayout() {{
-          searchInput.placeholder = mobileLayout.matches ? "Поиск пунктов" : desktopPlaceholder;
-          document.getElementById("eco-map-filters").open = !mobileLayout.matches;
+          searchInput.placeholder = mobileLayout.matches ? "Город или пункт" : desktopPlaceholder;
+          mapFilters.open = !mobileLayout.matches;
+          setSearchExpanded(true);
         }}
         mobileLayout.addEventListener("change", updateMapLayout);
         updateMapLayout();
@@ -1068,7 +1109,72 @@ def inject_interactive_ui(city_map, data, marker_vars):
           return [...BASE_POINTS, ...localPts, ...Object.values(externalPointsMap)];
         }}
 
+        const cities = [
+          ["Уфа",54.735,55.959], ["Казань",55.796,49.109], ["Москва",55.753,37.62],
+          ["Санкт-Петербург",59.939,30.316], ["Екатеринбург",56.838,60.605],
+          ["Челябинск",55.16,61.403], ["Самара",53.195,50.101], ["Пермь",58.01,56.25],
+          ["Оренбург",51.768,55.097], ["Новосибирск",55.03,82.92], ["Стерлитамак",53.63,55.95],
+          ["Салават",53.36,55.925], ["Нефтекамск",56.09,54.25], ["Чекмагуш",55.138,54.653]
+        ];
+        let cityRequest;
+        let nextLookup = 0;
+        function cityButton(label, action) {{
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "eco-sr-item eco-city";
+          btn.textContent = label;
+          btn.addEventListener("click", action);
+          return btn;
+        }}
+        function visitCity([name, lat, lon]) {{
+          cityRequest?.abort();
+          searchInput.value = name;
+          searchInput.blur();
+          if (mobileLayout.matches) setSearchExpanded(false);
+          searchResults.style.display = "none";
+          map.closePopup();
+          map.setView([lat, lon], 12, {{animate:false}});
+          scheduleOsmDiscovery();
+        }}
+        async function lookupCity() {{
+          const query = searchInput.value.trim();
+          if (!query) return;
+          const exact = cities.find(([name]) => name.toLowerCase() === query.toLowerCase());
+          if (exact) return visitCity(exact);
+          if (Date.now() < nextLookup) return;
+          nextLookup = Date.now() + 1100;
+          cityRequest?.abort();
+          const controller = cityRequest = new AbortController();
+          const timeout = setTimeout(() => controller.abort("timeout"), 10000);
+          searchResults.style.display = "block";
+          searchResults.textContent = "Ищем город…";
+          try {{
+            const params = new URLSearchParams({{city:query, format:"jsonv2", limit:5, "accept-language":"ru"}});
+            const res = await fetch("https://nominatim.openstreetmap.org/search?" + params, {{signal:controller.signal}});
+            if (!res.ok) throw Error();
+            const rows = await res.json();
+            if (controller.signal.aborted) return;
+            searchResults.replaceChildren();
+            for (const row of rows) {{
+              const city = [row.display_name, Number(row.lat), Number(row.lon)];
+              searchResults.append(cityButton(city[0], () => visitCity(city)));
+            }}
+            if (!rows.length) searchResults.textContent = "Город не найден. Уточните название.";
+          }} catch {{
+            if (!controller.signal.aborted || controller.signal.reason === "timeout")
+              searchResults.textContent = "Не удалось найти город. Попробуйте ещё раз.";
+          }} finally {{
+            clearTimeout(timeout);
+          }}
+        }}
+        searchInput.addEventListener("keydown", event => {{
+          if (event.key === "Enter" && !event.isComposing) {{
+            event.preventDefault();
+            lookupCity();
+          }}
+        }});
         function runSearch(query) {{
+          cityRequest?.abort();
           const q = query.trim().toLowerCase();
           searchClear.style.display = q ? "block" : "none";
           if (!q) {{
@@ -1083,8 +1189,13 @@ def inject_interactive_ui(city_map, data, marker_vars):
           }});
 
           searchResults.innerHTML = "";
-          if (matches.length === 0) {{
-            searchResults.innerHTML = '<div class="eco-sr-empty">Ничего не найдено по вашему запросу</div>';
+          const suggestions = cities.filter(([name]) => name.toLowerCase().startsWith(q));
+          for (const city of suggestions.slice(0, 4))
+            searchResults.append(cityButton("Перейти в город · " + city[0], () => visitCity(city)));
+          if (!suggestions.some(([name]) => name.toLowerCase() === q))
+            searchResults.append(cityButton("Искать город «" + query.trim() + "»", lookupCity));
+          if (!matches.length && !suggestions.length) {{
+            searchResults.insertAdjacentHTML("beforeend", '<div class="eco-sr-empty">Совпадений среди пунктов нет</div>');
           }} else {{
             matches.slice(0, 15).forEach(pt => {{
               const primary = CATEGORIES[pt.categories[0]] || {{ color: "green", label: "Пункт" }};
@@ -1100,10 +1211,11 @@ def inject_interactive_ui(city_map, data, marker_vars):
               `;
               div.addEventListener("click", () => {{
                 searchResults.style.display = "none";
+                if (mobileLayout.matches) setSearchExpanded(false);
                 map.flyTo([pt.lat, pt.lon], 16, {{ duration: 0.8 }});
                 const marker = markerForPoint(pt);
                 if (marker) {{
-                  setTimeout(() => marker.openPopup(), 450);
+                  setTimeout(() => {{ if (matchesCategory(pt)) marker.openPopup(); }}, 450);
                 }}
               }});
               searchResults.appendChild(div);
@@ -1116,6 +1228,7 @@ def inject_interactive_ui(city_map, data, marker_vars):
         searchInput.addEventListener("input", e => runSearch(e.target.value));
         searchInput.addEventListener("focus", e => {{ if (e.target.value.trim()) runSearch(e.target.value); }});
         searchClear.addEventListener("click", () => {{
+          cityRequest?.abort();
           searchInput.value = "";
           searchClear.style.display = "none";
           searchResults.style.display = "none";
@@ -1300,7 +1413,7 @@ def inject_interactive_ui(city_map, data, marker_vars):
             const localPt = {{
               id: "local-" + Date.now(),
               ...payload,
-              checked_at: new Date().toISOString().slice(0, 10)
+              checked_at: "", needs_confirmation: true
             }};
             const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
             saved.push(localPt);
@@ -2080,7 +2193,8 @@ def build_map(data):
     city_map.get_root().html.add_child(folium.Element(
         '<details id="eco-map-filters" open>'
         '<summary>Что показать</summary>'
-        f'<div id="category-filters" style="margin-top:4px;">{filter_items}</div></details>'
+        f'<div id="category-filters" style="margin-top:4px;">{filter_items}</div>'
+        '</details>'
     ))
 
     inject_interactive_ui(city_map, data, marker_vars)
